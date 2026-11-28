@@ -1,0 +1,192 @@
+<anvil-form layout="Dealcraft.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="lp">
+      <section class="lp-hero">
+        <div class="ui-wrap lp-hero-in">
+          <div class="lp-pitch">
+            <h1>Find clients. Grow the business. Sign the deal.</h1>
+            <p class="lead">Free, deeply researched business development training with certificates: choosing the right customers, prospecting that gets replies, discovery, proposals, negotiation, contracts, partnerships, market expansion and forecasting. Every basic fits in one module. The other 31 go deep.</p>
+            <div class="lp-cta" anvil:name="guest_cta">
+              <a class="ui-btn primary lg" href="#auth/signup">Start free <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i>Take the 3-minute check</a>
+            </div>
+            <div class="lp-cta" anvil:name="member_cta">
+              <a class="ui-btn primary lg" href="#home">Your dashboard <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i>Deal Sense Check</a>
+            </div>
+          </div>
+          <div class="lp-diagram">
+            <anvil-component type="Dealcraft.Components.DealBoard" name="dealboard"></anvil-component>
+          </div>
+        </div>
+        <div class="ui-wrap">
+          <dl class="lp-facts">
+            <div><dt>Programs</dt><dd anvil:dom-node="n_tracks">8</dd></div>
+            <div><dt>Modules</dt><dd anvil:dom-node="n_modules">32</dd></div>
+            <div><dt>Drills</dt><dd anvil:dom-node="n_items">288</dd></div>
+            <div><dt>Case files</dt><dd anvil:dom-node="n_cases">24</dd></div>
+            <div><dt>Price</dt><dd>$0</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="lp-section lp-practice" id="practice">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Practise the deal, not just the theory</h2>
+          <p class="lp-sub">Three ways to test yourself the way buyers, partners and your own pipeline will.</p>
+          <div class="lp-pr-grid">
+            <a class="lp-pr" href="#check">
+              <i class="ic ic-target"></i>
+              <b>Deal Sense Check</b>
+              <span>16 &ldquo;smart move or red flag?&rdquo; calls in about three minutes, no account needed. A score, a radar of your eight programs and the modules that close your gaps.</span>
+              <span class="go">Take the check <i class="ic ic-arrow"></i></span>
+            </a>
+            <a class="lp-pr" href="#studio">
+              <i class="ic ic-pen"></i>
+              <b>Pitch Clinic</b>
+              <span>Write a cold email or a mutual action plan and get sourced margin notes in a second: openers about you instead of them, a 30-minute ask in a first touch, a close plan with no one from the buyer&rsquo;s side.</span>
+              <span class="go">Open the clinic <i class="ic ic-arrow"></i></span>
+            </a>
+            <a class="lp-pr" href="#loop">
+              <i class="ic ic-briefcase"></i>
+              <b>Deal Day</b>
+              <span>Run one deal from first call to signature in four timed rounds: discovery, the proposal review, a hard negotiation and eight minutes with the executive who signs.</span>
+              <span class="go">Plan your deal <i class="ic ic-arrow"></i></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="vs">
+        <div class="ui-wrap">
+          <h2 class="lp-h">From busy to effective</h2>
+          <p class="lp-sub">Most people grow a business by working harder on the left column. The ones who sign the big deals work on the right one.</p>
+          <div class="lp-vs" role="table" aria-label="What most people do versus what strong business developers do">
+            <div class="lp-vs-row head" role="row"><span role="columnheader">Busy</span><span role="columnheader">Effective</span><span role="columnheader" class="ui-sr">Where we teach it</span></div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Sells to anyone who will take a call.</span>
+              <span role="cell" class="prod">Knows which customers win fastest and stay longest, and says no to the rest so the pipeline fills with the right ones.</span>
+              <span role="cell"><a href="#tracks/core">BD Foundations</a></span>
+            </div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Sends 500 identical emails and blames the list.</span>
+              <span role="cell" class="prod">Writes 40 emails that name a real trigger, passes the 2024 sender rules, and asks for a reply, not a demo.</span>
+              <span role="cell"><a href="#tracks/pro">Prospecting</a></span>
+            </div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Demos every feature in the first meeting.</span>
+              <span role="cell" class="prod">Spends the first meeting on the buyer&rsquo;s problem and what it costs them, then shows only what solves it.</span>
+              <span role="cell"><a href="#tracks/sel">Consultative Selling</a></span>
+            </div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Offers a discount the moment the buyer hesitates.</span>
+              <span role="cell" class="prod">Knows the walk-away price before the meeting, anchors first, and trades every concession for something back.</span>
+              <span role="cell"><a href="#tracks/neg">Negotiation</a></span>
+            </div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Signs a partner, announces it and hopes.</span>
+              <span role="cell" class="prod">Builds a partnership where the partner earns real money, with a joint plan, an owner on each side and a way out.</span>
+              <span role="cell"><a href="#tracks/par">Partnerships</a></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section alt" id="how">
+        <div class="ui-wrap lp-how">
+          <div>
+            <h2 class="lp-h">How you learn here</h2>
+            <p class="lp-sub">Reading about deals doesn&rsquo;t make you good at them. Every module makes you recall, judge and decide.</p>
+            <ol class="lp-steps">
+              <li><b>Read a short briefing</b><span>The idea, the research, what strong business developers do and avoid, with sources you can check.</span></li>
+              <li><b>Drill it</b><span>Recall cards and &ldquo;smart move or red flag?&rdquo; judgements, scheduled by spaced repetition so you keep them for months.</span></li>
+              <li><b>Take the challenge</b><span>A realistic deal with real numbers. Write your plan, compare it with a model answer, score yourself on the rubric.</span></li>
+              <li><b>Pass the exam, get the certificate</b><span>Each program ends in a recall round and a capstone case. Certificates have a public verification link.</span></li>
+            </ol>
+          </div>
+          <figure class="lp-callcard" aria-label="Example drill">
+            <div class="cc-top"><span class="ui-badge accent"><i class="ic ic-scale"></i>Smart move or red flag?</span><span class="small muted">Negotiation · At the table</span></div>
+            <p class="cc-q">&ldquo;The buyer said our price was too high, so I took 15% off on the call to keep the deal moving.&rdquo;</p>
+            <div class="cc-a"><span class="ui-badge bad"><i class="ic ic-x"></i>Red flag</span>
+              <p>A fast, unconditional discount tells the buyer your price was padded and invites the next ask. Ask what the price is being compared with, and trade any concession for something back: term, volume, timing or a reference.</p></div>
+            <figcaption class="small muted">One of 96 judgement calls across the programs.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="lp-section" id="programs">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Eight programs, one craft</h2>
+          <p class="lp-sub">Start with Foundations: every business development basic in one module, then customers, value and pipeline math. Take the specialist programs in the order your business needs. Foundations plus any four earns the Certified Dealmaker credential.</p>
+          <anvil-component type="RepeatingPanel" name="programs_panel" prop:item_template="Dealcraft.Items.TrackCard" prop:role='["lp-programs"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="lp-section alt" id="labs">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Labs you can play with right now</h2>
+          <p class="lp-sub">No account, nothing to install. Work back from a revenue target, size a market two ways, run a negotiation round, test your unit economics and call a quarter&rsquo;s forecast.</p>
+          <anvil-component type="RepeatingPanel" name="labs_panel" prop:item_template="Dealcraft.Items.LabCard" prop:role='["lb-grid"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="lp-section" id="incidents">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Learn from other companies&rsquo; deals</h2>
+          <p class="lp-sub">Publicly reported deals, launches and alliances, from Intel Inside and Disney buying Pixar to Walmart in Germany and HP and Autonomy, each with the business development lesson, checked against the sources.</p>
+          <anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="Dealcraft.Items.CaseCard" prop:role='["lp-cases"]'></anvil-component>
+          <a class="ui-btn" href="#cases"><i class="ic ic-book"></i>All case files</a>
+        </div>
+      </section>
+
+      <section class="lp-section alt" id="certificate">
+        <div class="ui-wrap lp-cert">
+          <div class="lp-cert-txt">
+            <h2 class="lp-h">A certificate that says what you did</h2>
+            <p class="lp-sub">Every module, every drill learned, every challenge passed, and a final exam. Each certificate lists its modules and has a public verification page anyone can check.</p>
+            <label class="ui-field lp-verify"><span>Check a credential ID</span>
+              <div class="ui-row">
+                <anvil-component type="TextBox" name="code_box" prop:placeholder="e.g. DLC-NEG-2026-T4WX9N" prop:role='["lp-code"]'></anvil-component>
+                <anvil-component type="Button" name="verify_button" prop:text="Verify" prop:role='["btn", "btn-primary", "ic-shield"]'></anvil-component>
+              </div>
+            </label>
+            <p class="small muted">Honest note: Dealcraft certificates are issued on our own authority. They aren&rsquo;t a university degree or an accredited sales certification; their value is that they&rsquo;re hard to earn and easy to check.</p>
+          </div>
+          <div class="lp-cert-img">
+            <anvil-component type="Dealcraft.Components.Certificate" name="sample_cert" prop:decorative="true"></anvil-component>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="honour">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Recently certified</h2>
+          <anvil-component type="RepeatingPanel" name="honour_panel" prop:item_template="Dealcraft.Items.HonourCard" prop:role='["lp-honour"]'></anvil-component>
+          <p class="muted" anvil:name="no_honour">The first graduates will appear here.</p>
+        </div>
+      </section>
+
+      <section class="lp-section alt" id="faq">
+        <div class="ui-wrap ui-narrow">
+          <h2 class="lp-h">Questions</h2>
+          <details class="lp-faq"><summary>Is it really free?</summary><p>Yes. Every program, lab, drill, exam and certificate is free for now. There are no ads and we don&rsquo;t sell your data. If we ever add paid extras, what you&rsquo;ve earned stays yours.</p></details>
+          <details class="lp-faq"><summary>Who is it for?</summary><p>Founders and small-business owners who have to sell, new BD reps and SDRs, account executives moving into bigger deals or partnerships, consultants and agency owners winning their own clients, and managers stepping up to Head or VP of Business Development.</p></details>
+          <details class="lp-faq"><summary>I run a small business, not a software company. Is this for me?</summary><p>Yes. The challenges run across bakeries selling wholesale, logistics firms, clinics, hotels, manufacturers, construction companies, consultancies and software, with deals from $4,000 to several million. The ideas are the same; the examples fit your world.</p></details>
+          <details class="lp-faq"><summary>What is business development, exactly?</summary><p>Everything that grows a business beyond today&rsquo;s customers: finding and winning new clients, entering new markets, building partnerships and channels, and the strategic deals in between. It overlaps with sales and marketing, and the first module explains where the lines are.</p></details>
+          <details class="lp-faq"><summary>Will AI do business development for me?</summary><p>AI already researches accounts, drafts emails and summarizes calls. It also sends thousands of near-identical messages that buyers ignore, and it can&rsquo;t earn trust in a room or judge when to walk away. The work moves toward judgement: choosing who to pursue, understanding the problem, negotiating and keeping partners. That is what this course trains, with the law on AI calls and recordings included.</p></details>
+          <details class="lp-faq"><summary>How long does it take?</summary><p>Each module is about an hour with drills and the challenge; each program is a few evenings. With five hours a week, all eight programs take about four months. Make a plan after you sign up and it&rsquo;ll give you dates.</p></details>
+          <details class="lp-faq"><summary>Where does the content come from?</summary><p>From primary sources and the people who shaped the field: Rackham&rsquo;s SPIN research, Fisher and Ury, Dunford, Moore, Gartner&rsquo;s buying research, the Harvard Program on Negotiation, regulators like the FTC, DOJ and UK SFO, company filings and the original reporting behind each case file. Every module lists its sources and the Library links to the originals.</p></details>
+          <details class="lp-faq"><summary>Is this legal or financial advice?</summary><p>No. The contract, privacy and anti-bribery modules explain how things work so you know what to ask; check anything binding with a lawyer in your jurisdiction.</p></details>
+        </div>
+      </section>
+
+      <section class="lp-section lp-last">
+        <div class="ui-wrap lp-band">
+          <div><h2>Your next client is already out there.</h2><p>Start with Foundations: four modules, a few evenings.</p></div>
+          <a class="ui-btn primary lg" href="#auth/signup" anvil:name="band_guest">Start free</a>
+          <a class="ui-btn primary lg" href="#tracks/core" anvil:name="band_member">Open Foundations</a>
+        </div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

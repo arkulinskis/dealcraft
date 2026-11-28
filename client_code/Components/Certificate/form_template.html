@@ -1,0 +1,19 @@
+---
+custom_component: true
+properties:
+  - name: cert
+    type: object
+    default_value: null
+    description: "The credential: {holder, credential, code, issued, status, demo, modules, track}"
+    default_binding_prop: true
+  - name: decorative
+    type: boolean
+    default_value: false
+    description: Hidden from screen readers (a sample or a thumbnail inside a link that already says what it is)
+toolbox_item:
+  title: Certificate
+  group: Dealcraft
+help_text: |
+  The Dealcraft certificate (PX.cert in theme/assets/px-kit.js), drawn at 1000x707 and scaled to the width it is given.
+---
+<div class="px-cert-host"><div class="px-cert-wrap" anvil:dom-node="wrap"></div></div>

@@ -1,0 +1,102 @@
+<anvil-form layout="Dealcraft.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ck">
+      <anvil-component type="Dealcraft.Components.Hero" name="hero"></anvil-component>
+      <div class="ui-wrap">
+
+        <div class="ck-intro" anvil:name="intro_part">
+          <div class="ui-card ck-how">
+            <h2 class="px-ph">How it works</h2>
+            <ol class="ck-steps">
+              <li><b>Read the statement.</b> Each one is something a founder, rep or BD lead said or did.</li>
+              <li><b>Make the call.</b> Smart move (a strong business developer would do this) or red flag? Press <kbd>1</kbd> for smart move, <kbd>2</kbd> for red flag.</li>
+              <li><b>See why, straight away.</b> Every answer shows the reasoning, drawn from the module that teaches it.</li>
+            </ol>
+            <p class="small muted">Two statements from each of the eight programs, so the result shows where your instincts already match a seasoned dealmaker&rsquo;s and where they don&rsquo;t yet. Your result gets its own link to share. No account needed.</p>
+            <anvil-component type="Button" name="start_button" prop:text="Start the check" prop:role='["btn", "btn-primary", "btn-lg", "ic-arrow"]'></anvil-component>
+          </div>
+          <aside class="ui-card ck-last" anvil:name="last_card">
+            <h2 class="px-ph">Your last result</h2>
+            <p class="muted small">Saved in this browser.</p>
+            <a class="ui-btn" anvil:dom-node="last_link"><i class="ic ic-target"></i><span anvil:dom-node="last_text">Open it</span></a>
+          </aside>
+        </div>
+
+        <div class="ck-run" anvil:name="run_part">
+          <div class="px-drill">
+            <div class="top">
+              <anvil-component type="Dealcraft.Components.Bar" name="bar" prop:label="Statements answered"></anvil-component>
+              <span class="count" anvil:dom-node="count"></span>
+            </div>
+            <article class="px-card advice ck-card">
+              <div class="kind">
+                <span class="ui-badge accent"><i class="ic ic-scale"></i>Smart move or red flag?</span>
+                <span class="ui-badge" anvil:dom-node="b_track"></span>
+              </div>
+              <p class="q quote" anvil:dom-node="q"></p>
+              <p class="prompt">Would a strong business developer do this?</p>
+              <div class="back" anvil:name="back">
+                <span class="verdict" anvil:name="verdict"><i class="ic" anvil:dom-node="verdict_ic"></i><span anvil:dom-node="verdict_t"></span></span>
+                <p class="ck-you" anvil:dom-node="you"></p>
+                <p class="a" anvil:dom-node="why"></p>
+                <p class="note" anvil:dom-node="from"></p>
+              </div>
+              <div class="actions">
+                <anvil-component type="Button" name="would_button" prop:text="Smart move" prop:role='["btn", "btn-lg", "ic-check"]'></anvil-component>
+                <anvil-component type="Button" name="wouldnt_button" prop:text="Red flag" prop:role='["btn", "btn-lg", "ic-x"]'></anvil-component>
+                <anvil-component type="Button" name="next_button" prop:text="Next statement" prop:role='["btn", "btn-primary", "btn-lg", "btn-block", "ic-arrow"]'></anvil-component>
+              </div>
+              <div class="keys" anvil:dom-node="keys"></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="ck-result" anvil:name="result_part">
+          <div class="ck-res-grid">
+            <section class="ui-card ck-score">
+              <div class="ck-big"><b anvil:dom-node="score"></b><span anvil:dom-node="of"></span></div>
+              <h2 class="ck-band" anvil:dom-node="band"></h2>
+              <p class="muted" anvil:dom-node="band_text"></p>
+              <p class="small muted"><span anvil:dom-node="when"></span> <span class="ui-badge" anvil:dom-node="sample" hidden>Sample record</span></p>
+              <div class="ui-row ck-actions">
+                <a class="ui-btn primary" anvil:dom-node="plan_link"><i class="ic ic-calendar"></i>Build my plan</a>
+                <anvil-component type="Button" name="share_button" prop:text="Share" prop:role='["btn", "ic-link"]'></anvil-component>
+                <a class="ui-btn ghost" href="#check" anvil:dom-node="again_link"><i class="ic ic-refresh"></i>Take it again</a>
+              </div>
+              <div class="ui-note ck-claim" anvil:name="claim_box">
+                <span>Keep this result with your progress and see it on your dashboard.</span>
+                <anvil-component type="Button" name="claim_button" prop:text="Save to my account" prop:role='["btn", "btn-sm", "ic-check"]'></anvil-component>
+              </div>
+              <div class="ui-note ck-claim" anvil:name="guest_box">
+                <span>Create a free account to keep this result and get a week-by-week plan for your gaps.</span>
+                <a class="ui-btn sm primary" href="#auth/signup" anvil:dom-node="signup_link">Start free</a>
+              </div>
+            </section>
+            <section class="ui-card ck-radar-card">
+              <h2 class="px-ph">By program</h2>
+              <anvil-component type="Dealcraft.Components.Radar" name="radar"></anvil-component>
+              <p class="small muted ck-legend"><span class="ck-dot weak" aria-hidden="true"></span>Red: a program where you missed a call</p>
+              <anvil-component type="RepeatingPanel" name="tracks_panel" prop:item_template="Dealcraft.Items.CheckTrack" prop:role='["ck-tracks"]'></anvil-component>
+            </section>
+          </div>
+          <section class="ck-gaps-sec">
+            <h2 anvil:dom-node="gaps_head">Where to close the gap</h2>
+            <p class="muted" anvil:dom-node="gaps_lead"></p>
+            <anvil-component type="RepeatingPanel" name="gaps_panel" prop:item_template="Dealcraft.Items.ModuleLink" prop:role='["ck-gaps"]'></anvil-component>
+            <div class="ui-row ck-next" anvil:name="next_steps">
+              <a class="ui-btn" href="#loop"><i class="ic ic-clock"></i>Run a Deal Day</a>
+              <a class="ui-btn" href="#studio"><i class="ic ic-pen"></i>Red-pen a strategy doc</a>
+            </div>
+          </section>
+        </div>
+
+        <div class="ui-narrow" anvil:name="missing_part">
+          <div class="ui-empty"><i class="ic ic-alert"></i><h2>No result with that code</h2>
+            <p>Check the link, or take the check yourself: it takes about three minutes.</p>
+            <a class="ui-btn primary" href="#check">Take the check</a></div>
+        </div>
+
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

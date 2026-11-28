@@ -1,0 +1,143 @@
+<anvil-form layout="Dealcraft.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="sd">
+      <div class="no-print"><anvil-component type="Dealcraft.Components.Hero" name="hero"></anvil-component></div>
+      <div class="ui-wrap">
+
+        <div class="sd-index" anvil:name="index_part">
+          <section class="sd-sec">
+            <h2>Practice briefs</h2>
+            <p class="muted">A realistic deal and a colleague&rsquo;s hurried first draft. Red-pen it, rewrite it, then save it to compare with the model answer.</p>
+            <anvil-component type="RepeatingPanel" name="briefs_panel" prop:item_template="Dealcraft.Items.StudioBrief" prop:role='["sd-briefs"]'></anvil-component>
+            <p class="muted small" anvil:name="briefs_error">The practice briefs couldn&rsquo;t load. Refresh the page to try again.</p>
+          </section>
+          <section class="sd-sec">
+            <h2>Your own document</h2>
+            <p class="muted">Paste a real cold email or close plan. <b>It stays in this browser: nothing is sent to us.</b></p>
+            <div class="sd-own">
+              <a class="ui-card sd-own-card" href="#studio/own/email">
+                <i class="ic ic-mail"></i>
+                <span><b>Cold email</b><small>Subject, opener, their problem, proof, a small offer, one ask and an honest sign-off.</small></span>
+              </a>
+              <a class="ui-card sd-own-card" href="#studio/own/plan">
+                <i class="ic ic-columns"></i>
+                <span><b>Mutual action plan</b><small>Prove the problem, get to a decision, get to signature: each step with an owner, a buyer reason and a date.</small></span>
+              </a>
+            </div>
+          </section>
+          <section class="sd-sec" anvil:name="mine_part">
+            <h2>Your saved practice documents</h2>
+            <anvil-component type="RepeatingPanel" name="docs_panel" prop:item_template="Dealcraft.Items.StudioDocRow" prop:role='["sd-docs"]'></anvil-component>
+            <p class="muted small" anvil:name="no_docs">Nothing saved yet. Save a practice brief to see the model answer and earn 10 XP the first time you reach a B.</p>
+          </section>
+          <section class="sd-sec ui-card sd-how">
+            <h2 class="px-ph">What the red pen checks</h2>
+            <ul class="px-ul">
+              <li>Cold emails: fake &ldquo;Re:&rdquo; subjects, capitals and hype, openers about you instead of them, no trigger, a problem told from your side, proof with no number, a 30-minute demo as the first ask, several asks at once, more than 150 words, &ldquo;just following up&rdquo;, no opt-out line or postal address (FTC CAN-SPAM guide, Gmail sender guidelines, Boomerang, Gong, Lavender, Huthwaite).</li>
+              <li>Mutual action plans: only your side owns steps, one buyer contact, no economic buyer, no procurement, security or legal step, missing dates, reasons like &ldquo;our quarter&rdquo; instead of buyer outcomes, no success criteria, no business event behind the dates (MEDDICC, Highspot, The JOLT Effect, Gartner research via Destination CRM).</li>
+              <li>Every note links its source. It&rsquo;s rule-based, not AI: it catches the classic mistakes, not whether you picked the right account or the right price.</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="sd-edit" anvil:name="edit_part">
+          <div class="ui-card sd-brief no-print" anvil:name="brief_box">
+            <h2 class="px-ph" anvil:dom-node="brief_title"></h2>
+            <p anvil:dom-node="brief_situation"></p>
+            <p class="ask" anvil:dom-node="brief_ask"></p>
+            <div class="ui-row">
+              <anvil-component type="Button" name="draft_button" prop:text="Load the first draft" prop:role='["btn", "btn-sm", "ic-copy"]'></anvil-component>
+              <anvil-component type="Button" name="blank_button" prop:text="Blank page" prop:role='["btn", "btn-sm", "btn-ghost", "ic-edit"]'></anvil-component>
+            </div>
+          </div>
+          <div class="ui-note sd-local no-print" anvil:name="local_note"><i class="ic ic-lock"></i> <span anvil:dom-node="local_text">My own mode: this document stays in this browser. Nothing is sent to us.</span></div>
+
+          <div class="sd-layout no-print">
+            <div class="sd-doc">
+              <label class="ui-field sd-title"><span>Save as</span>
+                <anvil-component type="TextBox" name="title_box" prop:placeholder="Untitled"></anvil-component>
+              </label>
+              <div class="sd-strategy ui-stack" anvil:name="email_part">
+                <label class="ui-field"><span><span anvil:dom-node="c_subject">Subject line</span> <em anvil:dom-node="h_subject"></em></span>
+                  <anvil-component type="TextArea" name="f_subject" prop:role='["sd-ta-xs"]'></anvil-component></label>
+                <label class="ui-field"><span><span anvil:dom-node="c_opener">Opener: why them, why now</span> <em anvil:dom-node="h_opener"></em></span>
+                  <anvil-component type="TextArea" name="f_opener" prop:role='["sd-ta"]'></anvil-component></label>
+                <label class="ui-field"><span><span anvil:dom-node="c_problem">Their likely problem</span> <em anvil:dom-node="h_problem"></em></span>
+                  <anvil-component type="TextArea" name="f_problem" prop:role='["sd-ta"]'></anvil-component></label>
+                <label class="ui-field"><span><span anvil:dom-node="c_proof">Proof</span> <em anvil:dom-node="h_proof"></em></span>
+                  <anvil-component type="TextArea" name="f_proof" prop:role='["sd-ta"]'></anvil-component></label>
+                <label class="ui-field"><span><span anvil:dom-node="c_offer">The offer</span> <em anvil:dom-node="h_offer"></em></span>
+                  <anvil-component type="TextArea" name="f_offer" prop:role='["sd-ta"]'></anvil-component></label>
+                <label class="ui-field"><span><span anvil:dom-node="c_ask">The ask</span> <em anvil:dom-node="h_ask"></em></span>
+                  <anvil-component type="TextArea" name="f_ask" prop:role='["sd-ta-xs"]'></anvil-component></label>
+                <label class="ui-field"><span><span anvil:dom-node="c_signoff">Sign-off</span> <em anvil:dom-node="h_signoff"></em></span>
+                  <anvil-component type="TextArea" name="f_signoff" prop:role='["sd-ta"]'></anvil-component></label>
+              </div>
+              <div class="sd-roadmap" anvil:name="plan_part">
+                <section class="sd-col sd-col-deep">
+                  <h3>Prove the problem <small>what the buyer sees that proves it works</small></h3>
+                  <anvil-component type="RepeatingPanel" name="prove_panel" prop:item_template="Dealcraft.Items.RiskCard" prop:role='["sd-cards"]'></anvil-component>
+                  <anvil-component type="Button" name="add_prove" prop:text="Add a step" prop:role='["btn", "btn-sm", "btn-ghost", "ic-plus"]'></anvil-component>
+                </section>
+                <section class="sd-col sd-col-light">
+                  <h3>Get to a decision <small>who decides, and when</small></h3>
+                  <anvil-component type="RepeatingPanel" name="decide_panel" prop:item_template="Dealcraft.Items.RiskCard" prop:role='["sd-cards"]'></anvil-component>
+                  <anvil-component type="Button" name="add_decide" prop:text="Add a step" prop:role='["btn", "btn-sm", "btn-ghost", "ic-plus"]'></anvil-component>
+                </section>
+                <section class="sd-col sd-col-accept">
+                  <h3>Get to signature <small>procurement, security, legal, the order</small></h3>
+                  <anvil-component type="RepeatingPanel" name="sign_panel" prop:item_template="Dealcraft.Items.RiskCard" prop:role='["sd-cards"]'></anvil-component>
+                  <anvil-component type="Button" name="add_sign" prop:text="Add a step" prop:role='["btn", "btn-sm", "btn-ghost", "ic-plus"]'></anvil-component>
+                </section>
+              </div>
+              <div class="sd-actions">
+                <anvil-component type="Button" name="pen_button" prop:text="Red pen it" prop:role='["btn", "btn-primary", "btn-lg", "ic-pen"]'></anvil-component>
+                <anvil-component type="Button" name="save_button" prop:text="Save and see the model answer" prop:role='["btn", "btn-lg", "ic-check"]'></anvil-component>
+                <a class="ui-btn lg" anvil:dom-node="signin_link" href="#auth/signup"><i class="ic ic-lock"></i>Sign up to save</a>
+                <anvil-component type="Button" name="download_button" prop:text=".md" prop:tooltip="Download as Markdown" prop:role='["btn", "btn-ghost", "ic-download"]'></anvil-component>
+                <anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "btn-ghost", "ic-print"]'></anvil-component>
+                <anvil-component type="Button" name="clear_button" prop:text="Start over" prop:role='["btn", "btn-ghost", "btn-danger", "ic-trash"]'></anvil-component>
+              </div>
+            </div>
+
+            <aside class="sd-margin" aria-label="Red pen notes">
+              <div class="sd-mark" anvil:name="mark_box">
+                <div class="sd-stamp" anvil:dom-node="stamp"><b anvil:dom-node="grade"></b><span anvil:dom-node="score"></span></div>
+                <div>
+                  <h2 class="px-ph" anvil:dom-node="mark_head" aria-live="polite"></h2>
+                  <p class="small muted" anvil:dom-node="mark_sub"></p>
+                </div>
+              </div>
+              <anvil-component type="RepeatingPanel" name="notes_panel" prop:item_template="Dealcraft.Items.PenNote" prop:role='["sd-notes"]'></anvil-component>
+              <div class="sd-empty" anvil:name="no_notes">
+                <i class="ic ic-pen"></i>
+                <p>Write your draft, then press <b>Red pen it</b>. Notes appear here in a second, each with its source.</p>
+              </div>
+            </aside>
+          </div>
+
+          <section class="ui-card sd-model no-print" anvil:name="model_box">
+            <div class="ui-row between">
+              <h2 class="px-ph">The model answer</h2>
+              <span class="ui-badge good" anvil:dom-node="model_grade"></span>
+            </div>
+            <p class="small muted">One strong answer, not the only one. Compare the choices, not the wording.</p>
+            <anvil-component type="RichText" name="model_text" prop:format="markdown" prop:enable_slots="false" prop:role='["sd-md"]'></anvil-component>
+            <p class="small"><a anvil:dom-node="model_ch">Study the module</a></p>
+          </section>
+
+          <div class="sd-print" aria-hidden="true">
+            <anvil-component type="RichText" name="print_text" prop:format="markdown" prop:enable_slots="false"></anvil-component>
+          </div>
+        </div>
+
+        <div class="ui-narrow" anvil:name="missing_part">
+          <div class="ui-empty"><i class="ic ic-alert"></i><h2 anvil:dom-node="missing_head">That document isn&rsquo;t here</h2>
+            <p>It may have been deleted, or it belongs to someone else.</p>
+            <a class="ui-btn primary" href="#studio">Pitch Clinic</a></div>
+        </div>
+
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>
