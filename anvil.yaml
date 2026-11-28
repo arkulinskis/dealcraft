@@ -894,13 +894,36 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: 'Dealcraft: say what it does in one sentence (link previews).'
-  logo_img: asset:icon-512.png
-  title: Dealcraft
+  description: "Free business development course with certificates: prospecting, discovery, proposals, negotiation, contracts, partnerships, market expansion and forecasting."
+  logo_img: "asset:icon-512.png"
+  title: "Dealcraft: free business development training"
 name: Dealcraft
 native_deps:
   head_html: |
     <script src="_/theme/legal-kit.js?v=8f935c259b"></script>
+    <!-- seo:start (APP_MAKER/seo: edit seo/apps/dealcraft.json and run seo.py, not here) -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="keywords" content="free business development course, business development training, how to find clients, B2B sales course free, negotiation training free, partnerships and channel sales, market expansion strategy, cold email course, sales certification free, small business growth course">
+    <meta name="author" content="Arkvital">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Dealcraft">
+    <meta property="og:title" content="Dealcraft: free business development training">
+    <meta property="og:description" content="Free business development course with certificates: prospecting, discovery, proposals, negotiation, contracts, partnerships, market expansion and forecasting.">
+    <meta property="og:locale" content="en_CA">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Dealcraft: free business development training">
+    <meta name="twitter:description" content="Free business development course with certificates: prospecting, discovery, proposals, negotiation, contracts, partnerships, market expansion and forecasting.">
+    <noscript><div class="seo-noscript">
+    <h1>Dealcraft: free business development training</h1>
+    <p>Free business development course with certificates: prospecting, discovery, proposals, negotiation, contracts, partnerships, market expansion and forecasting.</p>
+    <p>Dealcraft is a free training and certification site for business development. Eight programs (Business Development Foundations, Growth Strategy and Market Expansion, Prospecting and Lead Generation, Discovery and Consultative Selling, Negotiation and Closing, Partnerships Channels and Alliances, Revenue Operations and Forecasting, Scaling BD and Strategic Deals) take you from choosing your first ideal customers to negotiating enterprise contracts, building partner channels and leading a BD team. Every basic fits in one module; the rest is advanced and current.</p>
+    <p>Each module has a short, sourced briefing, spaced-repetition drills, &#x27;Smart move or red flag?&#x27; judgement calls and a written deal scenario with real numbers, scored on a rubric. In-browser labs cover pipeline math, market sizing, a negotiation round, unit economics and forecasting; 24 case files cover deals from Intel Inside and Disney buying Pixar to Walmart in Germany and HP and Autonomy. The Pitch Clinic marks cold emails and mutual action plans with sourced, rule-based notes, and Deal Day runs one deal from discovery to signature in four timed rounds. Final exams issue certificates with public verification codes. Dealcraft is its own authority, not an accredited body, and the certificates say so.</p>
+    <p>Who it's for: Founders and small-business owners who have to sell, new BD reps and SDRs, account executives moving into bigger deals or partnerships, consultants and agency owners, and managers stepping up to Head of Business Development</p>
+    <h2>What it does</h2><ul><li>Eight programs, 32 modules, 288 drills and 40 challenges</li><li>Labs: pipeline math, market sizer, negotiation round, unit economics, call the quarter</li><li>24 sourced case files on deals, alliances, launches and expansions</li><li>Pitch Clinic: rule-based margin notes on cold emails and mutual action plans</li><li>Deal Sense Check and Deal Day, a timed four-round simulated deal</li><li>Certificates with public verification codes, and the Certified Dealmaker credential</li></ul>
+    <h2>Questions</h2><h3>Is Dealcraft free?</h3><p>Yes. Every program, lab, drill, exam and certificate is free for now.</p><h3>Is the certificate accredited?</h3><p>No. Dealcraft issues certificates on its own authority. They list exactly what was completed and anyone can verify them.</p><h3>What does it teach?</h3><p>Ideal customer profiles, positioning and value, pipeline math, growth strategy, market sizing, international expansion, pricing, account research, cold outreach and its laws, inbound and referrals, discovery, qualification, buying groups, proposals, negotiation, procurement, contracts, partnerships and channels, cloud marketplaces, CRM, metrics, forecasting, AI in sales, building a BD team, key accounts, M&amp;A and anti-bribery law.</p><h3>Can I try it before signing up?</h3><p>Yes. Programs, briefings, labs, case files, the Library, the Deal Sense Check and the Pitch Clinic are open to everyone.</p>
+    <p><a href="/about">About Dealcraft</a> &middot; <a href="/llms.txt">Dealcraft for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. Dealcraft needs JavaScript in your browser.</p>
+    </div></noscript>
+    <!-- seo:end -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f2f6f6">
     <meta name="apple-mobile-web-app-capable" content="yes">
