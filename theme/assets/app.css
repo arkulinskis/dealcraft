@@ -1143,6 +1143,8 @@ anvil-dropzone { display: contents; }
   .dbd-card .mv { display: none; }
 }
 
+.px-honour .px-sample { justify-self: start; font-size: .75rem; padding: 2px 8px; margin: 2px 0; }
+
 /* dashboard plan */
 .anvil-role-plan-steps > div { display: grid; gap: 8px; }
 .px-step { align-items: center; padding: 12px 14px; text-decoration: none; color: inherit !important; transition: border-color var(--dur-fast) var(--ease-out); }
