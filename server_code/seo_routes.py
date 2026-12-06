@@ -63,8 +63,8 @@ SEO = {
    "Yes. Programs, briefings, labs, case files, the Library, the Deal Sense Check and the Pitch Clinic are open to everyone."
   ]
  ],
- "site": "",
- "updated": "2026-11-28",
+ "site": "https://dealcraft.anvil.app",
+ "updated": "2026-12-05",
  "icon": "icon-512.png",
  "colors": {
   "bg": "#f2f6f6",
