@@ -25,7 +25,7 @@ ROUNDS = [("discovery", "The discovery call", 15), ("proposal", "The proposal re
           ("negotiation", "The negotiation", 12), ("exec", "The executive sign-off", 8)]
 LOOPS: dict = {
     "midmarket": {
-        "title": "Mid-market deal", "company": "A 600-person regional logistics company weighing a $140,000 a year platform deal",
+        "title": "Mid-market deal", "company": "Mid-market deals with a champion, finance and a COO: a different real-looking situation in every round",
         "blurb": "The deal most teams live on: find the real pain, shape a proposal the champion can sell inside, hold your price and win the COO's nod.",
         "rounds": {
             "discovery": (("Marta Kowalski", "Director of Operations, your likely champion",
@@ -43,7 +43,7 @@ LOOPS: dict = {
         },
     },
     "enterprise": {
-        "title": "Enterprise deal", "company": "A large hospital group running a formal tender for a three-year contract",
+        "title": "Enterprise deal", "company": "Enterprise deals through a buying group, procurement, legal and the CFO: a different situation in every round",
         "blurb": "Big-company buying: a buying group of ten, a security questionnaire, an RFP with a scoring sheet, redlined contract terms and a CFO who has seen it all.",
         "rounds": {
             "discovery": (("Dr. Aisha Bello", "VP of Clinical Operations",
@@ -61,7 +61,7 @@ LOOPS: dict = {
         },
     },
     "partner": {
-        "title": "Partnership deal", "company": "A national distributor deciding whether to carry your product line across 400 stores",
+        "title": "Partnership deal", "company": "Deals with distributors and alliance partners, where the other side must earn too: a different situation in every round",
         "blurb": "A deal where the other side is a partner, not a buyer: what they earn, channel conflict, joint plans and an owner who decides on trust.",
         "rounds": {
             "discovery": (("Lucia Ferrante", "Category manager",
