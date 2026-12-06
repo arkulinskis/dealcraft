@@ -10,7 +10,7 @@ with rubrics, in-browser labs, 24 real case files and self-assessed final exams 
 custom components, RepeatingPanels).
 
 - **App repo:** github.com/arkulinskis/dealcraft (branch `master`). Anvil pulls `master`.
-- **Live:** not yet (expected https://dealcraft.anvil.app).
+- **Live:** https://dealcraft.anvil.app (Anvil editor: https://anvil.works/build/apps/XR7JLECE66HGSQAP)
 - **Siblings:** QA Mastery (qamastery), Product Expert, AI Expert. The learning engine (Learning/Exams/Credentials,
   Check, Studio, Loops, Plan, Drill/Rubric components, the labs frame) was ported from QA Mastery; content, look, hero,
   labs, clinic rules, Deal Day, cases and Library are new.
