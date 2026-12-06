@@ -894,10 +894,9 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: 'Free business development course with certificates: prospecting, discovery, proposals, negotiation, contracts,
-    partnerships, market expansion and forecasting.'
-  logo_img: asset:icon-512.png
-  title: 'Dealcraft: free business development training'
+  description: "Free business development course with certificates: prospecting, discovery, proposals, negotiation, contracts, partnerships, market expansion and forecasting."
+  logo_img: "asset:icon-512.png"
+  title: "Dealcraft: free business development training"
 name: Dealcraft
 native_deps:
   head_html: |
