@@ -894,9 +894,10 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: "Free business development course with certificates: prospecting, discovery, proposals, negotiation, contracts, partnerships, market expansion and forecasting."
-  logo_img: "asset:icon-512.png"
-  title: "Dealcraft: free business development training"
+  description: 'Free business development course with certificates: prospecting, discovery, proposals, negotiation, contracts,
+    partnerships, market expansion and forecasting.'
+  logo_img: asset:icon-512.png
+  title: 'Dealcraft: free business development training'
 name: Dealcraft
 native_deps:
   head_html: |
@@ -957,7 +958,7 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="dcxwbk2" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=2f48104c97">
-    <link rel="stylesheet" href="_/theme/app.css?v=adc6d44d23">
+    <link rel="stylesheet" href="_/theme/app.css?v=8835d47885">
     <script src="_/theme/bd-figs.js?v=95c2ee07b2"></script>
     <script src="_/theme/px-kit.js?v=2cf9ef47ad"></script>
     <script src="_/theme/px-labs.js?v=b589b14f5d"></script>

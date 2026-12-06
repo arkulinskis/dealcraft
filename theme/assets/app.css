@@ -1121,19 +1121,18 @@ anvil-dropzone { display: contents; }
   color: var(--c-ink) !important; text-decoration: none; min-height: 44px; overflow: hidden;
   transition: transform var(--dur-hero) var(--ease-expo), border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease; }
 @media (hover: hover) and (pointer: fine) { .dbd-card:hover { border-color: var(--c-brand); box-shadow: var(--shadow); } }
-.dbd-card .co { font: 700 .8125rem/1.25 var(--font-display); overflow-wrap: anywhere; }
+.dbd-card .co { font: 700 .8125rem/1.25 var(--font-display); overflow-wrap: break-word; hyphens: auto; }
 .dbd-card .v { font: 600 .75rem/1.3 var(--font-mono); color: var(--c-brand-text); font-variant-numeric: tabular-nums; }
 .dbd-card .mv { font-size: .75rem; line-height: 1.3; color: var(--c-muted); }
 /* design-ok: tiny-text (an 11px stamp label on a deal card, the stated floor for labels) */
-.dbd-card .stamp { position: absolute; top: 6px; right: 6px; font: 800 .6875rem/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase;
-  color: var(--c-accent-text); border: 1.5px solid var(--c-accent); border-radius: 3px; padding: 2px 4px; transform: rotate(-8deg) scale(.6); opacity: 0;
-  transition: opacity var(--dur-fast) ease, transform var(--dur-hero) var(--ease-expo); }
+.dbd-card .stamp { justify-self: start; order: 4; margin-top: 4px; display: none; font: 800 .6875rem/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--c-accent-text); border: 1.5px solid var(--c-accent); border-radius: 3px; padding: 2px 4px; }
+@keyframes dbd-stamp { from { opacity: 0; transform: rotate(-4deg) scale(.6); } }
 .dbd-card.won { border-color: color-mix(in srgb, var(--c-accent) 45%, var(--c-line)); }
-.dbd-card.won .stamp { opacity: 1; transform: rotate(-8deg); }
-.dbd-card.won .co { padding-right: 46px; }
+.dbd-card.won .stamp { display: inline-block; transform: rotate(-4deg); animation: dbd-stamp var(--dur-hero) var(--ease-expo) both; }
 .dbd-cap { margin: 12px 2px 0; font-size: .875rem; color: var(--c-muted); }
 .dbd.calm { animation: kit-fade var(--dur-slow) ease; }
-@media (prefers-reduced-motion: reduce) { .dbd-card, .dbd-card .stamp { transition: opacity var(--dur-fast) ease; } .dbd-card.won .stamp { transform: rotate(-8deg); } }
+@media (prefers-reduced-motion: reduce) { .dbd-card { transition: opacity var(--dur-fast) ease; } .dbd-card.won .stamp { animation: kit-fade var(--dur-fast) ease both; } }
 @media (max-width: 1100px) and (min-width: 961px) { .dbd-card .mv { display: none; } }
 @media (max-width: 640px) {
   .dbd { padding: 12px; }
