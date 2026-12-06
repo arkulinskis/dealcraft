@@ -43,7 +43,7 @@ LOOPS: dict = {
         },
     },
     "enterprise": {
-        "title": "Enterprise deal", "company": "A 20,000-person hospital group running a formal tender, $1.1M over three years",
+        "title": "Enterprise deal", "company": "A large hospital group running a formal tender for a three-year contract",
         "blurb": "Big-company buying: a buying group of ten, a security questionnaire, an RFP with a scoring sheet, redlined contract terms and a CFO who has seen it all.",
         "rounds": {
             "discovery": (("Dr. Aisha Bello", "VP of Clinical Operations",

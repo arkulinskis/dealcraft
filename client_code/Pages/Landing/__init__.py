@@ -9,6 +9,7 @@ SAMPLE = {"holder": "Priya Raman", "credential": "Certificate in Negotiation and
           "track": "neg", "demo": True,
           "modules": ["Preparing: BATNA, walk-away and the zone", "At the table: anchors and concessions",
                       "Procurement, RFPs and enterprise buying", "Contracts and getting to signed"]}
+SAMPLE_DAYS_AGO = 12   # fallback only: the real date comes from get_catalog (sample_issued)
 SHOWN_CASES = ["intelinside", "disneypixar", "walmartde"]
 
 
@@ -23,9 +24,11 @@ class Landing(LandingTemplate):
         me = state.me()
         self.guest_cta.visible, self.member_cta.visible = not me, bool(me)
         self.band_guest.visible, self.band_member.visible = not me, bool(me)
-        self.sample_cert.cert = dict(SAMPLE, issued=str(window.Date().toISOString()))
+        self.sample_cert.cert = dict(SAMPLE, issued=str(window.Date(window.Date.now() - SAMPLE_DAYS_AGO * 86400000).toISOString()))
         state.set_control_attr(self.code_box, "aria-label", "Credential ID")
         cat = state.call("get_catalog")
+        if cat and cat.get("sample_issued"):
+            self.sample_cert.cert = dict(SAMPLE, issued=cat["sample_issued"])
         if cat:
             self.programs_panel.items = cat["tracks"]
             n = self.dom_nodes

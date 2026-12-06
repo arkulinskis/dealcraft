@@ -177,8 +177,20 @@ def get_catalog():
         states, prog, creds = user_states(me), user_progress(me), user_credentials(me)
         for t in out:
             t["status"] = track_status(t["id"], states, prog, creds)
-    return {"tracks": out, "cases": len(CASES), "signed_in": me is not None,
+    return {"tracks": out, "cases": len(CASES), "signed_in": me is not None, "sample_issued": _sample_issued(),
             "totals": {"modules": len(MODULES), "items": len(ITEMS), "challenges": len(CHALLENGES)}}
+
+
+SAMPLE_CODE = "DLC-NEG-2026-T4WX9N"   # the landing page's sample certificate (a demo credential in DemoData)
+
+
+def _sample_issued():
+    """The sample credential's real issue date, so the landing's sample certificate matches its verification page."""
+    try:
+        r = app_tables.credentials.get(code=SAMPLE_CODE)
+        return C.iso(r["issued"]) if r is not None else None
+    except Exception:
+        return None
 
 
 @anvil.server.callable
