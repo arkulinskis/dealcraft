@@ -47,6 +47,7 @@
        'landing: the deal board moves five deals to Signed ($650k), each card links to its module');
     ok($('.lp-cert-img [data-cert] .holder') && $('.lp-cert-img [data-cert] .holder').textContent === 'Priya Raman', 'landing: the sample certificate is drawn');
     ok($$('.px-pcard').length === 8 && $$('.lp .px-case').length === 3 && $$('.lp .lb-card').length === 5, 'landing: 8 programs, 5 labs and 3 case files from the server');
+    ok($('#watch .ytf-cover[data-yt-film="_32XRPkuZwM"] img') && !$('#watch iframe'), 'landing: Watch section with a local cover, nothing loaded from YouTube before the press');
     ok($$('.lp-vs-row').length === 6 && $('[data-lk-open]'), 'landing: busy vs effective table and Privacy & Terms link');
     ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#check,#tracks,#labs,#library,#cases', 'header: visitors get the Deal Sense Check, Programs, Labs, Library, Cases');
 

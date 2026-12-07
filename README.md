@@ -20,7 +20,7 @@ custom components, RepeatingPanels).
 **For everyone (no account needed):**
 - **Landing page** (`#landing`): the hero is a live deal board: eight fictional deals (a $4,000 bakery account to a
   $1.1M construction contract) slide Prospect, Meeting, Proposal, Signed; five get a brass "Signed" stamp and the
-  quarter counts to $650k. Each card links to the module that teaches the move that won it. Then the three practice
+  quarter counts to $650k. Each card links to the module that teaches the move that won it. Then a Watch section (the pitch video https://youtu.be/_32XRPkuZwM: local cover `yt-cover.jpg`, youtube-nocookie loads only on press, legal-kit provider `youtube_play`), then the three practice
   tools, "busy vs effective", how learning works, the 8 programs, the 5 labs, 3 case files, a sample certificate with
   a credential lookup, the Honour Roll and an FAQ for each audience.
 - **Programs** (`#tracks`, `#tracks/<id>`): 8 programs x 4 modules + a capstone each:

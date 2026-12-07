@@ -900,7 +900,7 @@ metadata:
 name: Dealcraft
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=8f935c259b"></script>
+    <script src="_/theme/legal-kit.js?v=6bd3c45f76"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/dealcraft.json and run seo.py, not here) -->
     <link rel="canonical" href="https://dealcraft.anvil.app/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
