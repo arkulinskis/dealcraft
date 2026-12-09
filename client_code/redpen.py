@@ -771,5 +771,5 @@ def to_markdown(kind, title, doc, result, brief=None):
             if n.get("source"):
                 line += " Source: [%s](%s)" % (n["source"]["label"], n["source"]["url"])
             out.append(line)
-        out += ["", "Marked by Dealcraft's Pitch Clinic (rule-based, no AI): https://dealcraft.anvil.app/#studio"]
+        out += ["", "Marked by Dealcraft's Pitch Clinic (rule-based, no AI): https://dealcraft.yourupskill.com/#studio"]
     return "\n".join(out) + "\n"

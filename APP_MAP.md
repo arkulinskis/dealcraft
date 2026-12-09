@@ -6,7 +6,7 @@
 around them with an offset instead of whole files.
 
 **What it is:** Free business development course with certificates: prospecting, discovery, proposals, negotiation, contracts, partnerships, market expansion and forecasting.
-**Live:** https://dealcraft.anvil.app · **Repo:** github.com/arkulinskis/dealcraft · **Layout:** native Anvil Forms · **Deploy:** master
+**Live:** https://dealcraft.yourupskill.com · **Repo:** github.com/arkulinskis/dealcraft · **Layout:** native Anvil Forms · **Deploy:** master
 **Guide** (workflow, design rules, product knowledge): `.claude/skills/dealcraft/SKILL.md`
 
 ## How to change it

@@ -21,7 +21,7 @@ content, look, hero, labs, clinic rules, cases, Library and Deal Day are new.
 **Where it lives:**
 - Folder `C:\Users\arkvi\Documents\CLAUDE\dealcraft\` = the git clone of **github.com/arkulinskis/dealcraft**,
   branch `master`. "git" layout: the folder *is* the Anvil app. Anvil pulls master; pushing is the deploy. Live:
-  https://dealcraft.anvil.app (Anvil editor https://anvil.works/build/apps/XR7JLECE66HGSQAP).
+  https://dealcraft.yourupskill.com (Anvil editor https://anvil.works/build/apps/XR7JLECE66HGSQAP).
 - Made from `C:\Users\arkvi\Documents\CLAUDE\APP_MAKER\template-forms` (native Anvil Forms, Nov 2026).
 - **README.md** lists every feature. Keep it up to date.
 
