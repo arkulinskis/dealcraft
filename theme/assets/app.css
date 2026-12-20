@@ -1580,5 +1580,15 @@ anvil-dropzone { display: contents; }
 .ytf .ytf-cover:focus-visible { outline: 3px solid var(--c-brand); outline-offset: -3px; }
 .ytf .ytf-len { position: absolute; right: 10px; bottom: 10px; background: rgba(0, 0, 0, .78); color: #fff; font-size: .8125rem; font-weight: 700; line-height: 1.3; padding: 3px 7px; border-radius: 5px; }
 .ytf .ytf-note { font-size: .875rem; color: var(--c-muted); margin: 10px 2px 0; }
+.ytf .ytf-two { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 1120px; }
+.ytf .ytf-two .ytf-copy { text-align: center; max-width: 640px; margin: 0 auto; }
+.ytf .ytf-two .ytf-copy h2 { justify-content: center; }
+.ytf .ytf-two .ytf-copy p { margin: 0; }
+.ytf .ytf-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.ytf .ytf-item { margin: 0; }
+.ytf .ytf-item figcaption { margin: 10px 2px 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; justify-content: space-between; }
+.ytf .ytf-cap { font-weight: 700; color: var(--c-ink, inherit); }
+.ytf .ytf-two .ytf-note { text-align: center; margin: 0; }
+@media (max-width: 760px) { .ytf .ytf-pair { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) { .ytf .ytf-in { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 @media (prefers-reduced-motion: reduce) { .ytf .ytf-cover img, .ytf .ytf-play { transition: none; } }
