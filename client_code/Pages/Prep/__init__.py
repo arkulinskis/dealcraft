@@ -68,7 +68,7 @@ class Prep(PrepTemplate):
         self.terms_panel.add_event_handler("x-term", self._term)
         self.terms_panel.add_event_handler("x-remove", self._remove)
         self.data: dict = {}
-        self._example = False
+        self._example, self._aside = False, False
         self._at: list = []
         self._ts: list = []
         self._walks = (0, 0)
@@ -93,6 +93,8 @@ class Prep(PrepTemplate):
         self.add_button.enabled = len(self.data["terms"]) < MAX_TERMS
 
     def _save(self):
+        if self._aside:   # trying things out in the example: your own plan in this browser is left alone
+            return
         self._example = False
         state.store_set(KEY, json.dumps(self.data))
 
@@ -118,15 +120,21 @@ class Prep(PrepTemplate):
 
     @handle("clear_button", "click")
     def clear_button_click(self, **event_args):
-        if not self._example and not confirm("Your saved plan in this browser is replaced by an empty one.", title="Start an empty plan?", buttons=[("Keep it", False), ("Start empty", True)]):
+        if (self._aside or not self._example) and not confirm("Your saved plan in this browser is replaced by an empty one.", title="Start an empty plan?", buttons=[("Keep it", False), ("Start empty", True)]):
             return
+        self._aside = False
         self._load({"walk": "", "limit": "", "terms": [dict(EMPTY), dict(EMPTY), dict(EMPTY)]})
         self._save()
         self.dom_nodes["example_note"].hidden = True
 
     @handle("example_button", "click")
     def example_button_click(self, **event_args):
-        self._load(EXAMPLE, example=True)   # your saved plan stays in the browser until you change something here
+        if self._aside:
+            self._aside = False
+            self._load(json.loads(state.store_get(KEY)))
+        else:
+            self._aside = True
+            self._load(EXAMPLE, example=True)
 
     @handle("print_button", "click")
     def print_button_click(self, **event_args):
@@ -147,7 +155,10 @@ class Prep(PrepTemplate):
     def _solve(self):
         n = self.dom_nodes
         n["example_note"].hidden = not self._example
-        self.example_button.visible = not self._example
+        self.example_button.visible = self._aside or not self._example
+        self.example_button.text = "Back to my plan" if self._aside else "Show the example"
+        n["example_note"].textContent = "This is an example, a bakery and a hotel. %s" % (
+            "Try things out: your own plan stays as you left it." if self._aside else "Change it, or start with an empty plan.")
         ts = [t for t in self.data["terms"] if t["name"] and (num(t["you"]) or num(t["them"]))]
         ok = len(ts) >= 2
         self.need_box.visible, self.result_box.visible = not ok, ok
