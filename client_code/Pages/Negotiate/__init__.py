@@ -409,4 +409,4 @@ class Negotiate(NegotiateTemplate):
 
     @handle("l_offer", "click")
     def l_offer_click(self, **event_args):
-        lifetime.offer("More Deal Table opponents")
+        lifetime.offer("This opponent")

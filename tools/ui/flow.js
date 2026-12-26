@@ -41,15 +41,15 @@
     // ---- landing (visitors)
     await page('#landing', () => $('.lp-hero h1') && $$('.px-pcard').length >= 7, 'landing');
     ok($('.lp-hero a[href="#auth/signup"]'), 'landing: hero with a Start free link');
-    await until(() => $$('.lp-hero .dbd-card').length === 8, 'deal board hero');
-    await until(() => $('.lp-hero .dbd.done') && $$('.lp-hero .dbd-card.won').length === 5, 'deals reach Signed', 15000);
-    ok($$('.dbd-lane[data-i="3"] .dbd-card').length === 5 && /\$650k/.test($('.dbd-total').textContent) && $('.lp-hero .dbd-card[href="#module/neg-prep"]'),
+    await until(() => $$('.dcn-pipe .dbd-card').length === 8, 'deal board');
+    await until(() => $('.dcn-pipe .dbd.done') && $$('.dcn-pipe .dbd-card.won').length === 5, 'deals reach Signed', 15000);
+    ok($$('.dbd-lane[data-i="3"] .dbd-card').length === 5 && /\$650k/.test($('.dbd-total').textContent) && $('.dcn-pipe .dbd-card[href="#module/neg-prep"]'),
        'landing: the deal board moves five deals to Signed ($650k), each card links to its module');
     ok($('.lp-cert-img [data-cert] .holder') && $('.lp-cert-img [data-cert] .holder').textContent === 'Priya Raman', 'landing: the sample certificate is drawn');
     ok($$('.px-pcard').length === 8 && $$('.lp .px-case').length === 3 && $$('.lp .lb-card').length === 5, 'landing: 8 programs, 5 labs and 3 case files from the server');
     ok($('#watch .ytf-cover[data-yt-film="UXXuJFEhLfw"] img') && $('#watch .ytf-cover[data-yt-film="rRUgepAvXV4"] img') && !$('#watch iframe'), 'landing: Watch section with pitch + how-to on local covers, nothing loaded from YouTube before the press');
     ok($$('.lp-vs-row').length === 6 && $('[data-lk-open]'), 'landing: busy vs effective table and Privacy & Terms link');
-    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#check,#tracks,#labs,#library,#cases', 'header: visitors get the Deal Sense Check, Programs, Labs, Library, Cases');
+    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#table,#tracks,#labs,#library,#cases', 'header: visitors get the Deal Table, Programs, Labs, Library, Cases');
 
     // ---- members-only page sends visitors to sign in, then back
     await page('#credentials', () => true);
@@ -77,7 +77,7 @@
     ok(/Test/.test($('.hm-top h1').textContent), 'dashboard greets the new member by first name');
     ok($$('.hm-track').length === 8, 'dashboard lists the 8 programs');
     ok($('.hm-next a[href="#module/core-toolkit"]'), 'dashboard suggests the first module');
-    ok($$('.ui-nav a').length === 6 && $$('.anvil-role-hm-week .wd').length === 7, 'members get 6 header links; the week strip has 7 days');
+    ok($$('.ui-nav a').length === 7 && $$('.anvil-role-hm-week .wd').length === 7, 'members get 7 header links; the week strip has 7 days');
     ok(vis($('.hm-noplan')) && !vis($('.hm-plan')), 'dashboard invites a new member to make a plan');
 
     // ---- module: read the briefing, then drill

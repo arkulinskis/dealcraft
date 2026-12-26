@@ -34,7 +34,7 @@
 .dcn .lead { font-size: 1.12rem; color: var(--c-muted); max-width: 40em; }
 .dcn .ui-row { margin: 18px 0; }
 .dcn-host { min-width: 0; }
-.dcn-cap { margin: 6px 0 0; text-align: center; }
+.ui .dcn-cap { margin: 6px auto 0; text-align: center; }
 .dcn-top .ui-wrap { padding-bottom: 24px; }
 .dcn-sec { padding-top: 24px; padding-bottom: 32px; }
 .dcn-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(28px, 5vw, 72px); align-items: start; }

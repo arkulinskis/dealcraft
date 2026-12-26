@@ -587,6 +587,7 @@ def save_table_note(deal_id, note):
 
 def latest(me):
     """For Home: the last finished deal with its cards, and how many hands are played."""
+    _claim(me)
     rows = [r for r in _runs(me) if r["deal"] in DEAL_BY_ID]
     done = [r for r in rows if r["finished"]]
     open_run = next((r for r in rows if not r["finished"]), None)

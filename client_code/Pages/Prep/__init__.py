@@ -180,7 +180,7 @@ class Prep(PrepTemplate):
         self._draw()
         if r["zone"]:
             n["r_head"].textContent = "A deal is possible"
-            n["r_text"].textContent = "%s of %s packages are better than no deal for both of you. The largest total is %s to share: the one on the table above." % (
+            n["r_text"].textContent = "%s of %s packages are at least as good as no deal for both of you. The largest total is %s to share: the one on the table above." % (
                 "{:,}".format(r["ok"]), "{:,}".format(r["count"]), money(best["you"] + best["them"]))
             hard = json.loads(window.DC.solve(js, walk, limit * 1.25))
             n["r_robust"].textContent = "If they need 25%% more than you think, %s packages still work." % "{:,}".format(hard["ok"]) if hard["zone"] else \
