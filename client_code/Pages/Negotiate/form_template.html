@@ -1,0 +1,178 @@
+<anvil-form layout="Dealcraft.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="dcn">
+      <div anvil:name="list_part">
+        <section class="dcn-top">
+          <div class="ui-wrap nd-split">
+            <div>
+              <h1>The Deal Table</h1>
+              <p class="lead">Negotiate a whole deal, not one price. Someone sits across from you with interests and a limit you can&rsquo;t see. You have eight moves: ask, offer, trade, sign or walk away. Then both sides&rsquo; cards are turned over.</p>
+              <div class="ui-row"><a class="ui-btn primary lg" anvil:dom-node="first_go">Play the first deal</a><a class="ui-btn lg" href="#prep">Plan your own deal</a></div>
+              <p class="small muted">The people and companies are invented. The arithmetic isn&rsquo;t: every result is computed from fixed rules.</p>
+            </div>
+            <div>
+              <anvil-component type="Dealcraft.Components.DealTable" name="list_table"></anvil-component>
+              <p class="small muted dcn-cap" anvil:dom-node="list_cap"></p>
+            </div>
+          </div>
+        </section>
+        <section class="ui-wrap dcn-sec">
+          <h2>Choose who sits across from you</h2>
+          <p class="muted">Each deal has two hands. The second is the same table with other interests behind it, so what you learned about the person no longer holds. What you learned about negotiating does.</p>
+          <anvil-component type="RepeatingPanel" name="deals_panel" prop:item_template="Dealcraft.Items.TableDeal" prop:role='["dcn-deals"]'></anvil-component>
+        </section>
+        <section class="ui-wrap dcn-sec dcn-two">
+          <div>
+            <h2>How the other side decides</h2>
+            <anvil-component type="RepeatingPanel" name="rules_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component>
+          </div>
+          <div>
+            <h2>What it leaves out</h2>
+            <p>Real people get tired, take offence and change their minds. This is a model: each term is worth a fixed amount to each side, whatever the other terms are, and nobody has a bad day. Use it to train one habit, finding out what matters before you give something away.</p>
+            <p>Thompson and Hastie found that negotiators who learned the other side&rsquo;s interests early earned more, and that most of that learning happens in the first minutes. A review of 32 experiments found how often people with matching interests still miss them.</p>
+            <p class="small"><a href="https://www.kellogg.northwestern.edu/faculty/research/detail/1990/social-perception-in-negotiation" target="_blank" rel="noopener">Thompson and Hastie, 1990</a> &nbsp; <a href="https://www.kellogg.northwestern.edu/academics-research/research/detail/1996/lose-lose-agreements-in-interdependent-decision-making/" target="_blank" rel="noopener">Thompson and Hrebec, 1996</a></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="ui-wrap" anvil:name="brief_part">
+        <a class="dcn-back" href="#table"><i class="ic ic-back"></i>All deals</a>
+        <div class="nd-split dcn-brief">
+          <div>
+            <h1 anvil:dom-node="b_title"></h1>
+            <p class="lead" anvil:dom-node="b_you"></p>
+            <p anvil:dom-node="b_setup"></p>
+            <h2>If there is no deal</h2>
+            <p anvil:dom-node="b_alt"></p>
+            <p class="dcn-hand" anvil:dom-node="b_hand"></p>
+            <div class="ui-row">
+              <anvil-component type="Button" name="start_button" prop:text="Sit down" prop:role='["btn", "btn-primary", "btn-lg", "ic-arrow"]'></anvil-component>
+              <a class="ui-btn lg" anvil:dom-node="b_module"></a>
+            </div>
+            <p class="small muted" anvil:dom-node="b_note"></p>
+          </div>
+          <div>
+            <anvil-component type="Dealcraft.Components.DealTable" name="brief_table"></anvil-component>
+            <p class="small muted dcn-cap">Teal is what each option is worth to you. The grey cards are theirs, face down until you find out.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ui-wrap" anvil:name="play_part">
+        <div class="dcn-bar">
+          <a class="dcn-back" href="#table"><i class="ic ic-back"></i>All deals</a>
+          <h1 anvil:dom-node="p_title"></h1>
+          <span class="mv" anvil:dom-node="p_moves" role="status"></span>
+        </div>
+        <div class="dcn-play">
+          <div class="dcn-left">
+            <div class="dcn-say" anvil:dom-node="say" role="status">
+              <span class="ini" anvil:dom-node="say_ini" aria-hidden="true"></span>
+              <div><b anvil:dom-node="say_who"></b><p anvil:dom-node="say_line"></p><p class="mvd small" anvil:dom-node="say_moved"></p></div>
+            </div>
+            <anvil-component type="Dealcraft.Components.DealTable" name="play_table"></anvil-component>
+            <p class="small muted dcn-cap">Click an option on the table, or use the arrows. Teal: worth to you. Brass: a rough idea of what it is worth to them, once they told you. Grey: unknown.</p>
+          </div>
+          <div class="dcn-right">
+            <div class="dcn-event" anvil:name="event_box">
+              <p class="ln" anvil:dom-node="ev_line"></p>
+              <anvil-component type="Button" name="test_button" prop:role='["btn", "btn-sm"]'></anvil-component>
+              <div anvil:dom-node="ev_reply"><p class="rp" anvil:dom-node="ev_text"></p><p class="small muted" anvil:dom-node="ev_kind"></p></div>
+            </div>
+            <div class="dcn-nib" anvil:name="nibble_box">
+              <h2>You agreed. Then one more thing.</h2>
+              <p class="ln" anvil:dom-node="nb_line"></p>
+              <p class="small muted" anvil:dom-node="nb_cost"></p>
+              <div class="ui-stack">
+                <anvil-component type="Button" name="nib_trade" prop:role='["btn", "btn-primary"]'></anvil-component>
+                <anvil-component type="Button" name="nib_hold" prop:text="Keep the deal exactly as agreed" prop:role='["btn"]'></anvil-component>
+                <anvil-component type="Button" name="nib_give" prop:text="Give it, to close this today" prop:role='["btn"]'></anvil-component>
+              </div>
+            </div>
+            <div anvil:name="offer_box">
+              <h2>Your package</h2>
+              <anvil-component type="RepeatingPanel" name="terms_panel" prop:item_template="Dealcraft.Items.TableTerm" prop:role='["dcn-terms"]'></anvil-component>
+              <p class="dcn-sum" anvil:dom-node="sum" role="status"></p>
+              <div class="ui-row">
+                <anvil-component type="Button" name="offer_button" prop:text="Offer this package" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component>
+                <anvil-component type="Button" name="copy_button" prop:text="Start from their offer" prop:role='["btn"]'></anvil-component>
+              </div>
+              <div class="dcn-close">
+                <p anvil:dom-node="their_sum"></p>
+                <div class="ui-row">
+                  <anvil-component type="Button" name="accept_button" prop:text="Sign their offer" prop:role='["btn"]'></anvil-component>
+                  <anvil-component type="Button" name="walk_button" prop:text="Walk away" prop:role='["btn", "btn-ghost"]'></anvil-component>
+                </div>
+              </div>
+            </div>
+            <div anvil:name="asks_box">
+              <h2>Ask something</h2>
+              <p class="small muted">A question costs a move, like an offer does. Not every question teaches you something.</p>
+              <anvil-component type="RepeatingPanel" name="asks_panel" prop:item_template="Dealcraft.Items.TableAsk" prop:role='["dcn-asks"]'></anvil-component>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ui-wrap" anvil:name="done_part">
+        <a class="dcn-back" href="#table"><i class="ic ic-back"></i>All deals</a>
+        <h1 class="dcn-verdict" anvil:dom-node="d_head"></h1>
+        <p class="lead" anvil:dom-node="d_lead"></p>
+        <dl class="dcn-nums">
+          <div><dt>You, above your alternative</dt><dd anvil:dom-node="d_you"></dd></div>
+          <div><dt anvil:dom-node="d_them_l"></dt><dd anvil:dom-node="d_them"></dd></div>
+          <div><dt>Left on the table</dt><dd anvil:dom-node="d_left"></dd></div>
+          <div><dt>Useful questions asked</dt><dd anvil:dom-node="d_asks"></dd></div>
+        </dl>
+        <div class="dcn-cards">
+          <anvil-component type="Dealcraft.Components.DealTable" name="done_table"></anvil-component>
+          <p class="small muted dcn-cap" anvil:dom-node="d_cap"></p>
+        </div>
+        <div class="dcn-two">
+          <section>
+            <h2>Both sides&rsquo; cards</h2>
+            <anvil-component type="RepeatingPanel" name="cards_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component>
+          </section>
+          <section>
+            <div class="dcn-missed" anvil:name="missed_box">
+              <h2>The question that would have found it</h2>
+              <p class="q" anvil:dom-node="ms_q"></p>
+              <p class="a" anvil:dom-node="ms_a"></p>
+              <p class="small muted" anvil:dom-node="ms_n"></p>
+            </div>
+            <h2>What you did</h2>
+            <anvil-component type="RepeatingPanel" name="habits_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component>
+          </section>
+        </div>
+        <section class="dcn-sec">
+          <h2>How you got there</h2>
+          <p class="muted">Every offer on the table, by what it was worth to both sides. Up is better for you, right is better for them. The shaded part is where both of you are better off than without a deal.</p>
+          <div anvil:dom-node="dance"></div>
+          <anvil-component type="RepeatingPanel" name="path_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines", "dcn-path"]'></anvil-component>
+        </section>
+        <section class="dcn-sec dcn-note" anvil:name="note_box">
+          <label class="ui-field"><span>Which question will you ask first in your next real negotiation? Write it the way you would say it.</span>
+            <anvil-component type="TextArea" name="note_area" prop:role='["dcn-area"]'></anvil-component></label>
+          <anvil-component type="Button" name="note_button" prop:text="Keep this" prop:role='["btn"]'></anvil-component>
+          <p class="small muted">Only you can see it. It waits on your Home page.</p>
+        </section>
+        <div class="dcn-next">
+          <anvil-component type="Button" name="other_button" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component>
+          <a class="ui-btn primary lg" href="#auth/signup" anvil:name="join_link">Keep this result: free account</a>
+          <anvil-component type="Button" name="again_button" prop:text="Play this hand again" prop:role='["btn", "btn-lg"]'></anvil-component>
+          <a class="ui-btn lg" href="#prep">Plan your own deal</a>
+          <a class="ui-btn lg" anvil:dom-node="d_module"></a>
+        </div>
+      </div>
+
+      <div class="ui-wrap ui-narrow" anvil:name="locked_part">
+        <div class="ui-empty"><h1 anvil:dom-node="l_title"></h1><p anvil:dom-node="l_text"></p>
+          <div class="ui-row dcn-mid">
+            <a class="ui-btn primary" href="#auth/signup" anvil:name="l_join">Create a free account</a>
+            <anvil-component type="Button" name="l_offer" prop:text="See lifetime access" prop:role='["btn", "btn-primary"]'></anvil-component>
+            <a class="ui-btn" href="#table">All deals</a>
+          </div></div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

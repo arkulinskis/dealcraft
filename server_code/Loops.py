@@ -131,7 +131,7 @@ def _ch_brief(cid, with_model=False):
 def loop_public(row, with_models=False):
     rounds = list(row["rounds"] or [])
     stage, current = _stage(rounds, row["finished"])
-    f = LOOPS.get(row["fmt"]) or LOOPS["scaleup"]
+    f = LOOPS.get(row["fmt"]) or LOOPS["midmarket"]
     show_models = with_models or stage == "done"
     out_rounds = []
     for i, r in enumerate(rounds):
@@ -172,7 +172,7 @@ def get_loops():
     mine = []
     for row in rows:
         stage, current = _stage(list(row["rounds"] or []), row["finished"])
-        mine.append({"id": row.get_id(), "title": (LOOPS.get(row["fmt"]) or LOOPS["scaleup"])["title"], "stage": stage,
+        mine.append({"id": row.get_id(), "title": (LOOPS.get(row["fmt"]) or LOOPS["midmarket"])["title"], "stage": stage,
                      "current": current, "started": C.iso(row["started"]), "verdict": row["verdict"],
                      "score": int(row["score"] or 0) if row["finished"] else None})
         if len(mine) >= 12:
@@ -291,6 +291,6 @@ def latest(user):
     """The member's most recent finished loop (dashboard), or None."""
     for row in app_tables.loops.search(tables.order_by("started", ascending=False), user=user):
         if row["finished"]:
-            return {"id": row.get_id(), "title": (LOOPS.get(row["fmt"]) or LOOPS["scaleup"])["title"], "verdict": row["verdict"],
+            return {"id": row.get_id(), "title": (LOOPS.get(row["fmt"]) or LOOPS["midmarket"])["title"], "verdict": row["verdict"],
                     "score": int(row["score"] or 0), "finished": C.iso(row["finished"])}
     return None

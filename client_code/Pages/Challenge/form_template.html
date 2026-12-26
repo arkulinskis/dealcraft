@@ -15,14 +15,14 @@
                 <anvil-component type="TextArea" name="answer_box" prop:placeholder="What do you decide, who do you involve, in what order, and why?" prop:role='["ch-answer"]'></anvil-component>
               </label>
               <div class="ui-row between">
-                <span class="small muted">Commit to an answer before you see the examiners&rsquo; notes.</span>
+                <span class="small muted">Commit to an answer before you see the model answer.</span>
                 <anvil-component type="Button" name="submit_button" prop:text="Submit and compare" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component>
               </div>
             </div>
             <div class="ch-model" anvil:name="model_part">
               <h3>Your answer</h3>
               <div class="mine" anvil:dom-node="mine"></div>
-              <h3>The examiners&rsquo; model answer</h3>
+              <h3>The model answer</h3>
               <p class="model" anvil:dom-node="model"></p>
               <h3>Tick what your answer covered</h3>
               <anvil-component type="Dealcraft.Components.Rubric" name="rubric"></anvil-component>

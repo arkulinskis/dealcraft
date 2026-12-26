@@ -1,14 +1,16 @@
 """What lifetime access means in THIS app (Lifetime.py is the same in every app; this file is the app's own).
 
+    PRICE      the one-time price in US dollars
     APP_NAME   shown on the offer and on the Stripe receipt
     FREE       what everyone gets (shown on the offer, so people see what they keep)
-    PAID       what $34 unlocks (shown on the offer); keep each line short
-    CAPS       fair-use limits for lifetime buyers per month, e.g. {"scans": 20} (check with Lifetime.within_cap)
-    FREE_CAPS  the same limits for free users, e.g. {"scans": 3}
-Written by tools/lifetime_rollout.py from APP_MAKER/money/lifetime/plan.json; edit freely afterwards.
+    PAID       what the payment unlocks (shown on the offer); keep each line short
+    CAPS       fair-use limits for lifetime buyers per month (none here: nothing in the app has a cost per use)
 """
+PRICE = 39
 APP_NAME = "Dealcraft"
-FREE = ["Everything you use today"]
-PAID = ["Every paid feature, for good"]
+FREE = ["All eight programs, drills, exams and certificates", "Labs, case files, the Library, Pitch Clinic and Deal Day",
+        "Two Deal Table deals, two hands each", "Your own deal: the planner for a real negotiation"]
+PAID = ["Four more Deal Table opponents: software, distribution, buying and construction",
+        "A second hand at each of them, with other interests behind it"]
 CAPS = {}
 FREE_CAPS = {}

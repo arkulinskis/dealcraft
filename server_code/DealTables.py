@@ -28,7 +28,7 @@ from . import common as C
 from . import Curriculum as K
 from . import Learning as L
 from . import Lifetime
-from .content_tables import DEALS, DEAL_BY_ID
+from .content_tables import DEALS, DEAL_BY_ID, EXAMPLE
 
 TURNS, TIME, RECIPROCITY, FLOOR = 8, 0.06, 0.5, 0.08
 XP_DEAL = 30
@@ -84,9 +84,9 @@ def packages(deal, hand, unlocked=True):
 
 def best_for_me(deal, hand, at_least, unlocked=True):
     """The package that is worth most to you among those worth at least `at_least` (surplus) to them. Ties: more for them."""
-    top = None
+    top: tuple = ()
     for p, m, th in packages(deal, hand, unlocked):
-        if th >= at_least - EPS and (top is None or (m, th) > (top[1] + EPS, top[2]) or (abs(m - top[1]) < EPS and th > top[2])):
+        if th >= at_least - EPS and (not top or m > top[1] + EPS or (abs(m - top[1]) < EPS and th > top[2])):
             top = (p, m, th)
     return top
 
@@ -341,6 +341,7 @@ def debrief(st):
         left, top = 0.0, None
     # which question would have found it: put only its terms where the better package has them, and see what that adds
     missed = None
+    most = 0.05
     if top:
         for a in d["asks"]:
             if a["id"] in st["asked"] or not a["terms"]:
@@ -355,11 +356,12 @@ def debrief(st):
                 last = st["offers"][-1]["pkg"]
                 stuck = [m + th for p, m, th in good if all(p[tid] == last[tid] for tid in a["terms"])]
                 gain = joint - max(stuck or [0.0])
-            if gain > 0.05 and (missed is None or gain > missed["gain"]):
+            if gain > most:
+                most = gain
                 missed = {"id": a["id"], "q": a["q"], "answer": h["answers"][a["id"]], "gain": gain,
                           "terms": [t["name"] for t in d["terms"] if t["id"] in a["terms"]]}
         if missed:
-            missed["gain"] = _dollars(missed["gain"]) if r["deal"] else 0
+            missed["gain"] = _dollars(most) if r["deal"] else 0
     cards = []
     for t in d["terms"]:
         v = h["them"][t["id"]]
@@ -441,6 +443,18 @@ def _claim(me):
         _finish_row(row, st, L.today())
 
 
+def example():
+    """The bakery and the hotel: both columns open, for the landing page and the list."""
+    return {"title": EXAMPLE["title"], "walk": _dollars(EXAMPLE["walk"]), "limit": _dollars(EXAMPLE["limit"]), "presets": EXAMPLE["presets"],
+            "terms": [{"id": t["id"], "name": t["name"], "short": t["short"], "options": [o[0] for o in t["options"]], "mine": [_dollars(o[1]) for o in t["options"]],
+                       "them": [_dollars(x) for x in t["them"]]} for t in EXAMPLE["terms"]]}
+
+
+@anvil.server.callable
+def get_table_example():
+    return example()
+
+
 @anvil.server.callable
 def get_tables():
     """The list: every deal, what this person has played and whether it is open to them."""
@@ -460,7 +474,7 @@ def get_tables():
         x["open_run"] = any(r["deal"] == d["id"] and not r["finished"] for r in rows)
         x["locked"] = bool(me is not None and _allowed(me, d))
         out.append(x)
-    return {"deals": out, "signed_in": me is not None, "rules": RULES}
+    return {"deals": out, "signed_in": me is not None, "rules": RULES, "example": example()}
 
 
 @anvil.server.callable

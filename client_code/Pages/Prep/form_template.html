@@ -1,0 +1,69 @@
+<anvil-form layout="Dealcraft.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="dcn dcn-prep">
+      <div class="ui-wrap">
+        <div class="nd-split">
+          <div>
+            <h1>Plan your own deal</h1>
+            <p class="lead">Put your terms in dollars, guess theirs, and see whether a deal is possible, what to trade, and three packages to open with.</p>
+            <p class="ui-note"><i class="ic ic-lock"></i> What you type stays in this browser. We never receive it.</p>
+            <p class="small muted" anvil:dom-node="example_note">This is an example, a bakery and a hotel. Change it, or start with an empty plan.</p>
+            <div class="ui-row no-print">
+              <anvil-component type="Button" name="clear_button" prop:text="Start an empty plan" prop:role='["btn", "btn-primary"]'></anvil-component>
+              <anvil-component type="Button" name="example_button" prop:text="Show the example" prop:role='["btn"]'></anvil-component>
+              <anvil-component type="Button" name="print_button" prop:text="Print or save as PDF" prop:role='["btn"]'></anvil-component>
+            </div>
+          </div>
+          <div>
+            <anvil-component type="Dealcraft.Components.DealTable" name="table"></anvil-component>
+            <p class="dcn-sum" anvil:dom-node="pkg_sum" role="status"></p>
+            <p class="small muted dcn-cap">Click an option to move a piece. Teal: worth to you. Brass: your guess of what it is worth to them.</p>
+          </div>
+        </div>
+
+        <section class="dcn-sec">
+          <h2>The terms</h2>
+          <p class="muted">For each one: what would it be worth, in dollars, to get your end instead of theirs? If you have only one term, find another. A deal with one term can only be split.</p>
+          <anvil-component type="RepeatingPanel" name="terms_panel" prop:item_template="Dealcraft.Items.PrepTerm" prop:role='["dcn-pts"]'></anvil-component>
+          <anvil-component type="Button" name="add_button" prop:text="Add a term" prop:role='["btn", "ic-plus"]'></anvil-component>
+          <div class="dcn-walks">
+            <label class="ui-field"><span>The least you need from all of this, $</span>
+              <anvil-component type="TextBox" name="walk_box"></anvil-component>
+              <span class="small muted" anvil:dom-node="walk_note"></span></label>
+            <label class="ui-field"><span>Your guess of the least they need, $</span>
+              <anvil-component type="TextBox" name="limit_box"></anvil-component>
+              <span class="small muted" anvil:dom-node="limit_note"></span></label>
+          </div>
+        </section>
+
+        <div role="status"><p class="ui-note" anvil:name="need_box">Fill in at least two terms, each with a name and a dollar value for one of you, to see the plan.</p></div>
+        <div anvil:name="result_box">
+          <section class="dcn-sec">
+            <h2 anvil:dom-node="r_head"></h2>
+            <p class="lead" anvil:dom-node="r_text"></p>
+            <p anvil:dom-node="r_robust"></p>
+          </section>
+          <div class="dcn-two">
+            <section>
+              <h2>What to trade</h2>
+              <anvil-component type="RepeatingPanel" name="trades_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component>
+            </section>
+            <section>
+              <h2>Ask before you offer</h2>
+              <p class="muted">Your numbers for them are guesses. These are the ones the plan depends on most.</p>
+              <anvil-component type="RepeatingPanel" name="asks_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component>
+            </section>
+          </div>
+          <section class="dcn-sec" anvil:name="three_box">
+            <h2 anvil:dom-node="three_head"></h2>
+            <p class="muted">They are worth about the same to you. Which one they lean towards tells you what they value, without a question. In six experiments, offering several equal packages at once did better than one single package, partly because the other side saw a more sincere attempt to agree.</p>
+            <p class="small"><a href="https://ideas.repec.org/a/eee/jobhdp/v152y2019icp64-83.html" target="_blank" rel="noopener">Leonardelli, Gu, McRuer, Medvec and Galinsky, 2019</a></p>
+            <div class="dcn-packs" tabindex="0" role="region" aria-label="The packages side by side" anvil:dom-node="packs"></div>
+          </section>
+          <p class="small muted">A simplified model: each term counts on its own and steps in between are spaced evenly. It is a way to think before you meet, not advice about your contract.</p>
+        </div>
+        <div class="ui-row dcn-next no-print"><a class="ui-btn primary" href="#table">Practise at the Deal Table</a><a class="ui-btn" href="#module/neg-prep">Read: preparing a negotiation</a></div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

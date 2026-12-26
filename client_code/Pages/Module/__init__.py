@@ -44,6 +44,11 @@ class Module(ModuleTemplate):
         self.reading_panel.items = m.get("reading") or []
         self.reading_sec.visible = bool(m.get("reading"))
         self.dom_nodes["library_link"].setAttribute("href", "#library/" + t["id"])
+        deals = m.get("deals") or []
+        self.deal_card.visible = bool(deals)
+        if deals:
+            self.dom_nodes["deal_link"].setAttribute("href", "#table/" + deals[0]["id"])
+            px.set_text(self.dom_nodes["deal_text"], "%s, at the Deal Table" % deals[0]["title"])
         lab = m.get("lab")
         self.lab_card.visible = bool(lab)
         if lab:

@@ -15,7 +15,20 @@ DEALS: list of dicts, in the order they are shown.
 Values are simplified on purpose: each term is worth what it is worth, whatever the others are (the page says so).
 """
 
-DEALS = [
+# The worked example on the landing page and the list: both sides are open from the start, so it gives no real deal away.
+EXAMPLE: dict = {
+    "title": "Example: a bakery and a hotel", "you": "the bakery", "who": "the hotel", "walk": 14, "limit": 12,
+    "terms": [
+        {"id": "price", "name": "Price per loaf", "short": "Price", "options": [("$3.00", 0), ("$3.20", 3), ("$3.40", 6), ("$3.60", 9), ("$3.80", 12)], "them": [12, 9, 6, 3, 0]},
+        {"id": "pay", "name": "Payment", "short": "Payment", "options": [("45 days", 0), ("14 days", 3), ("Every week", 4)], "them": [2, 1.5, 0]},
+        {"id": "drop", "name": "Delivery", "short": "Delivery", "options": [("Before 5 am", 0), ("Before 7 am", 4), ("Before 9 am", 6)], "them": [8, 7.5, 0]},
+        {"id": "term", "name": "Contract", "short": "Contract", "options": [("3 months", 0), ("6 months", 3), ("12 months", 7)], "them": [2, 1.5, 1]},
+        {"id": "menu", "name": "Your name on the menu", "short": "Menu", "options": [("No", 0), ("Yes", 4)], "them": [0, -0.5]},
+    ],
+    "presets": {"give": [1, 0, 0, 0, 0], "split": [2, 1, 1, 1, 0], "trade": [1, 1, 1, 2, 1]},
+}
+
+DEALS: list = [
     {
         "id": "roastery", "title": "Coffee for fourteen cafes", "free": True, "guest": True, "minutes": 10, "module": "neg-prep",
         "you": "You own Halden Roasters, a coffee roastery with eleven people.",
@@ -487,4 +500,4 @@ DEALS = [
         },
     },
 ]
-DEAL_BY_ID = {d["id"]: d for d in DEALS}
+DEAL_BY_ID: dict = {d["id"]: d for d in DEALS}

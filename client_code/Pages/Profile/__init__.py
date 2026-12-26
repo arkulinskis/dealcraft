@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import ProfileTemplate
-from ... import auth, router, state
+from ... import lifetime, auth, router, state
 
 
 class Profile(ProfileTemplate):
@@ -10,6 +10,7 @@ class Profile(ProfileTemplate):
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
+        self.lifetime_link.visible = lifetime.gate_on()
         state.heading(self.name_title, 1)
         state.set_control_attr(self.name_box, "autocomplete", "name")
         state.set_control_attr(self.name_box, "maxlength", "60")
@@ -18,10 +19,13 @@ class Profile(ProfileTemplate):
         self._show_me()
         self._show_theme()
 
+    def lifetime_click(self, event):
+        lifetime.offer()
+
     def _show_me(self):
         me = state.me()
-        self.initials.text = state.initials(me.get("name"))
-        self.name_title.text = me.get("name") or ""
+        self.initials.text = state.initials(me.get("name") or me.get("email"))
+        self.name_title.text = me.get("name") or "Your profile"
         self.rank_line.text = "%s · %d XP" % (me.get("rank") or "", me.get("xp") or 0)
         joined = state.month_year(me.get("joined"))
         self.email_line.text = (me.get("email") or "") + (" · member since " + joined if joined else "")

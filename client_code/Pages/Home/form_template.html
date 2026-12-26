@@ -15,6 +15,20 @@
           </div>
         </div>
       </section>
+      <section class="ui-wrap dcn-now">
+        <div class="nd-split">
+          <div>
+            <h2 anvil:dom-node="now_title"></h2>
+            <p class="lead" anvil:dom-node="now_text"></p>
+            <blockquote class="dcn-quote" anvil:dom-node="now_note"></blockquote>
+            <div class="ui-row"><a class="ui-btn primary lg" anvil:dom-node="now_go"></a><a class="ui-btn lg" anvil:dom-node="now_two"></a></div>
+          </div>
+          <div>
+            <anvil-component type="Dealcraft.Components.DealTable" name="deal_scene"></anvil-component>
+            <p class="small muted dcn-cap" anvil:dom-node="scene_cap"></p>
+          </div>
+        </div>
+      </section>
       <div class="ui-wrap hm-body">
         <div class="hm-grid">
           <div class="hm-col">
@@ -71,6 +85,15 @@
             <section class="px-panel">
               <header><h2>Practise like a dealmaker</h2></header>
               <div class="body hm-pr">
+                <a class="hm-pr-row" href="#table">
+                  <i class="ic ic-scale"></i>
+                  <span class="grow"><b>Deal Table</b><small anvil:dom-node="table_sub">Six opponents, two hands each.</small></span>
+                  <span class="hm-pr-val" anvil:dom-node="table_val"></span>
+                </a>
+                <a class="hm-pr-row" href="#prep">
+                  <i class="ic ic-columns"></i>
+                  <span class="grow"><b>Your own deal</b><small>Find the trades before you meet them. Stays in this browser.</small></span>
+                </a>
                 <a class="hm-pr-row" href="#check" anvil:dom-node="check_link">
                   <i class="ic ic-target"></i>
                   <span class="grow"><b>Deal Sense Check</b><small anvil:dom-node="check_sub">16 calls in 3 minutes: see where your deal judgement stands.</small></span>

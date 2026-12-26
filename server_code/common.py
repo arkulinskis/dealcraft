@@ -72,7 +72,16 @@ def require_admin():
     return u
 
 
+def typed_name(user):
+    """The name the member typed, or "". Use this for anything other people can see."""
+    return ((user["display_name"] if user is not None else "") or "").strip()
+
+
+NO_NAME = "Dealcraft member"
+
+
 def name_of(user):
+    """For admin screens only (it can fall back to the start of the email address). Never show it to other people."""
     if user is None:
         return "Someone"
     return user["display_name"] or (user["email"] or "Someone").split("@")[0].capitalize()

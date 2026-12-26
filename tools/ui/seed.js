@@ -17,7 +17,7 @@
     location.hash = '#auth/signup';
     await until(() => window.UI_READY && $$('.au-card input').length >= 3, 'sign-up');
     const inputs = $$('.au-card input[type=text], .au-card input[type=email], .au-card input[type=password]');
-    type(inputs[0], 'Alexandria Montgomery-Okonkwo Vandersteenhuyzen'); type(inputs[1], 'shots' + Date.now() + '@example.com'); type(inputs[2], 'Hb-' + Math.random().toString(36).slice(2) + '-Kq7');
+    type(inputs[0], 'Alexandria Montgomery-Okonkwo Vandersteenhuyzen'); type(inputs[1], 'shots' + Date.now() + Math.random().toString(36).slice(2, 7) + '@example.com'); type(inputs[2], 'Hb-' + Math.random().toString(36).slice(2) + '-Kq7');
     const tick = $('.au-card input[type=checkbox]'); if (tick && !tick.checked) tick.click();
     $$('.anvil-role-btn-block button').find((b) => /Create account/.test(b.textContent)).click();
     await until(() => location.hash === '#home' && window.UI_READY, 'home', 60000);
@@ -30,9 +30,25 @@
     await until(() => window.UI_READY && $$('.md-steps .anvil-role-btn button').length, 'module');
     $('.md-steps .anvil-role-btn button').click();
     await sleep(2500);
+    // one finished deal at the Deal Table (two questions, an offer, signed) and a second one still open
+    const see = (e) => e && e.getClientRects().length, btn = (t) => $$('.dcn .anvil-role-btn button').find((b) => see(b) && !b.disabled && b.textContent.trim().indexOf(t) === 0);
+    const moves = () => ($('.dcn-bar .mv') || {}).textContent;
+    async function step(el, what) { const was = moves(); el.click(); await until(() => moves() !== was || see($('.dcn-verdict')) || see($('.dcn-nib')), what); await sleep(300); }
+    for (const id of ['roastery', 'agency']) {
+      window.UI_READY = false; location.hash = '#table/' + id;
+      (await until(() => window.UI_READY && btn('Sit down'), 'briefing ' + id)).click();
+      await until(() => btn('Offer this package'), 'at the table ' + id);
+      for (let i = 0; i < 2; i++) await step($$('.dcn-ask .q').find((b) => see(b) && !b.disabled), 'answer');
+      await step(btn('Offer this package'), 'their answer');
+      if (id === 'agency') break;
+      btn('Sign their offer').click(); await sleep(1500);
+      const sure = $$('.modal button').find((b) => see(b) && /Sign it/.test(b.textContent)); if (sure) { sure.click(); await sleep(1500); }
+      const hold = btn('Keep the deal'); if (hold) hold.click();
+      await until(() => see($('.dcn-verdict')), 'cards');
+    }
     window.UI_READY = false; location.hash = '#home';
     await until(() => window.UI_READY && $('.hm-top h1'), 'home again');
-    window.SEED = { home: '#home' };
+    window.SEED = { home: '#home', dealdone: '#table/roastery', dealplay: '#table/agency' };
     return window.SEED;
   } catch (e) {
     return { error: String(e && e.message || e) };

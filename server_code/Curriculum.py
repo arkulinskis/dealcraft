@@ -14,6 +14,7 @@ from anvil.tables import app_tables
 from . import common as C
 from . import content_core, content_growth, content_prospecting, content_selling, content_negotiation, content_partners, content_revops, content_leadership
 from . import content_library as LIB
+from .content_tables import DEALS
 from .content_cases import CASES, CASE_BY_ID
 
 PASS_CHALLENGE = 70        # % of the rubric to pass a module challenge or the exam scenario
@@ -92,8 +93,13 @@ def item_public(item_id):
 
 def challenge_public(ch):
     return {"id": ch["id"], "title": ch["title"], "fig": ch.get("fig") or "director", "situation": ch["situation"],
-            "ask": ch["ask"], "model": ch["model"], "rubric": list(ch["rubric"]), "module": ch.get("module"),
+            "ask": ch["ask"], "criteria": len(ch["rubric"]), "module": ch.get("module"),
             "capstone_of": ch.get("capstone_of")}
+
+
+def marking(ch):
+    """The model answer and the criteria. Send these only after the learner has written an answer."""
+    return {"model": ch["model"], "rubric": list(ch["rubric"])}
 
 
 def case_brief(c):
@@ -119,7 +125,7 @@ def module_full(m):
             "cases": [case_brief(CASE_BY_ID[c]) for c in m["cases"] if c in CASE_BY_ID],
             "track": {"id": t["id"], "title": t["title"], "code": t["code"], "count": len(t["modules"])},
             "next": {"id": nxt, "title": MODULES[nxt]["title"]} if nxt else None,
-            "items": len(module_items(m["id"])), "cards": len(m["cards"]), "advice": len(m["calls"]), "lab": m.get("lab"),
+            "items": len(module_items(m["id"])), "cards": len(m["cards"]), "advice": len(m["calls"]), "lab": m.get("lab"), "deals": [{"id": d["id"], "title": d["title"]} for d in DEALS if d["module"] == m["id"]],
             "reading": [LIB.public(r) for r in LIB.RESOURCES if m["track"] in r[6]][:6],
             "challenge": {"id": m["challenge"]["id"], "title": m["challenge"]["title"]}}
 

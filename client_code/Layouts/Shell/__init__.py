@@ -5,11 +5,11 @@ import anvil.js
 from anvil.js import window
 
 from ._anvil_designer import ShellTemplate
-from ... import auth, router, state
+from ... import auth, lifetime, router, state
 
 THEMES = ["auto", "light", "dark"]
 LEGAL_LINE = ("© %d Dealcraft. A free, independent training program: its certificates are issued on its own authority and "
-              "are not accredited qualifications or ISTQB certifications. Case files are drawn from public reporting; "
+              "are not accredited qualifications. Case files are drawn from public reporting; "
               "product names belong to their owners.")
 
 
@@ -45,12 +45,13 @@ class Shell(ShellTemplate):
         self.ft_mine.visible = bool(me)
         self.ft_how.visible = not me
         if me:
-            self.avatar_button.text = state.initials(me.get("name"))
-            self.menu_name.text = me.get("name") or ""
+            self.avatar_button.text = state.initials(me.get("name") or me.get("email"))
+            self.menu_name.text = me.get("name") or "Your account"
             self.menu_email.text = me.get("email") or ""
             self.menu_rank.text = "%s · %d XP" % (me.get("rank"), me.get("xp") or 0) if me.get("rank") else ""
             self.menu_rank.visible = bool(me.get("rank"))
             self.admin_link.visible = bool(me.get("is_admin"))
+            self.lifetime_link.visible = lifetime.gate_on()
         self._show_theme()
 
     # ---- account menu
@@ -91,6 +92,10 @@ class Shell(ShellTemplate):
     def feedback_click(self, event):
         self.menu.visible = False
         state.feedback()
+
+    def lifetime_click(self, event):
+        self.menu.visible = False
+        lifetime.offer()
 
     def sign_out_click(self, event):
         auth.sign_out()

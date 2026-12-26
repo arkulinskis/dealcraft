@@ -1,3 +1,4 @@
+import anvil.server
 from anvil import *
 from anvil.js import window
 
@@ -41,6 +42,7 @@ class Home(HomeTemplate):
         self.rank_bar.pct = into
         px.set_text(n["next_rank"], "%d XP to %s" % (r["next_at"] - me["xp"], r["next"]) if r["next"] else "The highest rank")
         px.set_text(n["streak"], state.plural(me["streak"], "day"))
+        self._now(d)
         # today's review
         due = d["due"]
         px.set_text(n["due"], due)
@@ -82,6 +84,42 @@ class Home(HomeTemplate):
         self.honour_panel.items = [dict(h, compact=True) for h in d["honour"]]
         self.no_honour.visible = not d["honour"]
         self.honour_panel.visible = bool(d["honour"])
+
+    def _now(self, d):
+        """The one next step, beside the member's last deal in 3D (or the example table before the first deal)."""
+        n, t, nx = self.dom_nodes, d["table"], d.get("next")
+        last, two = t["last"], ("#table", "The Deal Table")
+        if t["open"]:
+            o = t["open"]
+            go = ("You're still at the table with %s" % o["who"], "%s. %s left." % (o["title"], state.plural(o["left"], "move")), "#table/" + o["id"], "Go on")
+        elif d["due"]:
+            go = ("%s to review" % state.plural(d["due"], "drill"), "A few minutes of recall now keeps them for months.", "#study/review", "Start review")
+        elif nx:
+            go = (nx["title"], nx["summary"], "#module/" + nx["id"], "Continue" if nx["status"]["pct"] else "Begin")
+        else:
+            go = ("Choose your next program", "Every program you started is complete.", "#tracks", "Browse programs")
+        px.set_text(n["now_title"], go[0])
+        px.set_text(n["now_text"], go[1])
+        n["now_go"].setAttribute("href", go[2])
+        px.set_text(n["now_go"], go[3])
+        n["now_note"].hidden = not (last and last["note"])
+        if last:
+            two = ("#table/" + last["id"], "Look back at your last deal") if not t["open"] else two
+            px.set_text(n["now_note"], "Your first question next time: %s" % last["note"] if last["note"] else "")
+            px.set_text(n["scene_cap"], "%s: %s" % (last["title"], "you walked away." if not last["deal"] else "you signed at %s$%s against your alternative%s." % (
+                "-" if last["you"] < 0 else "+", "{:,}".format(abs(last["you"])), ", nothing left on the table" if not last["left"] else ", with ${:,} left on the table".format(last["left"]))))
+            self.deal_scene.set({"terms": [{"name": c["short"], "mine": c["mine"], "them": c["them"], "at": c["got"] if c["got"] is not None else 0, "better": c["better"]} for c in last["cards"]],
+                                 "signed": last["deal"], "locked": True})
+        else:
+            two = ("#table/roastery", "Play your first deal")
+            ex = anvil.server.call_s("get_table_example")
+            at = ex["presets"]["trade"]
+            self.deal_scene.set({"terms": [{"name": x["short"], "mine": x["mine"], "them": x["them"], "at": at[i]} for i, x in enumerate(ex["terms"])], "signed": True, "locked": True})
+            px.set_text(n["scene_cap"], "An example deal. Your own last deal takes its place once you have played one.")
+        n["now_two"].setAttribute("href", two[0])
+        px.set_text(n["now_two"], two[1])
+        n["table_val"].hidden = not t["played"]
+        px.set_text(n["table_val"], "%d/%d" % (t["played"], t["hands"]))
 
     def _practice(self, c, lp):
         n = self.dom_nodes

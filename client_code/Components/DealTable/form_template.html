@@ -1,0 +1,17 @@
+---
+custom_component: true
+events:
+  - name: pick_option
+    description: "Someone clicked an option on the table"
+    parameters:
+      - name: term
+        description: the term's number
+      - name: option
+        description: the option's number
+toolbox_item:
+  title: Deal table
+  group: Dealcraft
+help_text: |
+  The 3D deal table (theme/assets/dc-nd.js, DC.table). Call set({...}) with the terms; see the header of dc-nd.js.
+---
+<div class="dcn-host"><div anvil:dom-node="box"></div></div>

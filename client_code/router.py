@@ -33,13 +33,15 @@ PAGES = {
     "check": (None, "Deal Sense Check"),
     "studio": (None, "Pitch Clinic"),
     "loop": ("user", "Deal Day"),
+    "table": (None, "The Deal Table"),
+    "prep": (None, "Your own deal"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
 NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("study", "Review", "cards"),
        ("plan", "Plan", "calendar")]
-NAV_MORE = [("labs", "Labs", "flask"), ("library", "Library", "book")]
-GUEST_NAV = [("check", "Deal Sense Check", "target"), ("tracks", "Programs", "columns"), ("labs", "Labs", "flask"),
+NAV_MORE = [("table", "Deal Table", "scale"), ("labs", "Labs", "flask"), ("library", "Library", "book")]
+GUEST_NAV = [("table", "Deal Table", "scale"), ("tracks", "Programs", "columns"), ("labs", "Labs", "flask"),
              ("library", "Library", "book"), ("cases", "Cases", "alert")]
 APP_NAME = "Dealcraft"
 _r: dict = {"after": "", "listening": False}
@@ -104,6 +106,12 @@ def _form(name):
     if name == "loop":
         from .Pages.Loop import Loop
         return Loop
+    if name == "table":
+        from .Pages.Negotiate import Negotiate
+        return Negotiate
+    if name == "prep":
+        from .Pages.Prep import Prep
+        return Prep
     from .Pages.Admin import Admin
     return Admin
 

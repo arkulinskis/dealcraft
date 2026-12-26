@@ -81,7 +81,7 @@ me = call("get_me")
 assert me["name"] == "Ana" and me["is_admin"] is False
 assert ana["last_seen"] is not None
 as_user(bob)
-assert call("get_me")["name"] == "Bob", "a name comes from the email when none is set"
+assert call("get_me")["name"] == "", "a name is never made up from the email address"
 bad(call("update_profile", " x "))
 assert ok(call("update_profile", "  Bob   Stone "))["me"]["name"] == "Bob Stone"
 
@@ -217,7 +217,7 @@ for fn, args in [("get_dashboard", ()), ("get_study", ("review",)), ("rate_item"
                  ("get_challenge", ("ch-core-toolkit",)), ("submit_challenge", ("ch-core-toolkit", "x" * 50, [True])), ("get_exam", ("core",)),
                  ("submit_exam", ("x", {}, "y", [], True)), ("my_credentials", ()), ("admin_credentials", ()), ("admin_set_revoked", ("x", True)),
                  ("toggle_bookmark", (FIRST_LIB,)), ("save_lab_run", ("zopa", 100)), ("get_plan", ()), ("save_plan", ("founder", 5, "clients")),
-                 ("restart_plan", ())]:
+                 ("restart_plan", ()), ("reveal_challenge", ("ch-core-toolkit", "x" * 50)), ("reveal_exam", ("x", "y" * 90)), ("save_table_note", ("roastery", "x"))]:
     assert denied(fn, *args), fn
 nf = call("get_credential", "DLC-NOPE-0000-AAAAAA")
 assert nf["found"] is False
@@ -244,11 +244,15 @@ bad(call("mark_read", "nope"))
 assert ok(call("mark_read", "core-toolkit", today))["first"] is True
 assert ok(call("mark_read", "core-toolkit", today))["first"] is False
 ch = ok(call("get_challenge", "ch-core-toolkit"))
-assert ch["challenge"]["rubric"] and ch["best"] == 0 and ch["module"]["id"] == "core-toolkit"
+assert ch["challenge"]["criteria"] >= 4 and "rubric" not in ch["challenge"] and ch["best"] == 0 and ch["module"]["id"] == "core-toolkit"
 bad(call("get_challenge", "cap-core"), "capstones are only in exams")
 bad(call("submit_challenge", "ch-core-toolkit", "too short", [True]))
 low = ok(call("submit_challenge", "ch-core-toolkit", "I would delegate the pricing test and slow down the acquisition.", [True, False, False, False, False], today))
 assert low["score"] == 20 and not low["passed"]
+assert "model" not in ch["challenge"], "no answers before you write"
+bad(call("reveal_challenge", "ch-core-toolkit", "short"))
+rv = ok(call("reveal_challenge", "ch-core-toolkit", "I would delegate the pricing test and slow down the acquisition."))
+assert rv["model"] and len(rv["rubric"]) >= 4
 hi = ok(call("submit_challenge", "ch-core-toolkit", "Pricing test delegated this week; acquisition gets diligence and a board date; commissions wait.", [True, True, True, True, "yes"], today))
 assert hi["score"] == 100 and hi["passed"] and not hi["module_completed"], "cards are not all learned yet"
 for item in K.module_items("core-toolkit"):
@@ -277,7 +281,7 @@ for mid in K.TRACK_BY_ID["core"]["modules"]:
     for item in K.module_items(mid):
         ok(call("rate_item", item, True, today))
 ex = ok(call("get_exam", "core"))
-assert ex["state"] == "ready" and len(ex["items"]) == K.EXAM_ITEMS and ex["capstone"]["rubric"]
+assert ex["state"] == "ready" and len(ex["items"]) == K.EXAM_ITEMS and "model" not in ex["capstone"] and "rubric" not in ex["capstone"]
 assert ok(call("get_exam", "core"))["exam_id"] == ex["exam_id"], "an open exam is reused"
 ratings = {i["id"]: True for i in ex["items"]}
 as_user(bob)
@@ -321,7 +325,9 @@ as_user(ana)
 assert all(i["name"] != "Ana" for i in call("get_honour_roll")["items"])
 me2 = ok(call("update_profile", "Ana Lima", "Backend engineer", True))["me"]
 assert me2["title"] == "Backend engineer" and me2["honour_roll"]
-assert any(i["name"] == "Ana" for i in call("get_honour_roll")["items"]), "holder name is kept as issued"
+assert any(i["name"] == "Ana Lima" for i in call("get_honour_roll")["items"]), "a holder that equals the start of the email shows the typed name"
+LRN = M["Learning"]
+assert LRN.holder_name({"user": ana, "holder": "Ana Souza"}) == "Ana Souza", "any other holder name is kept as issued"
 # admin: list and revoke
 as_user(ana)
 assert denied("admin_credentials")
@@ -397,6 +403,70 @@ ok(call("save_plan", "sales", 8, "deals", today))
 done_plan = call("get_plan")["schedule"]
 assert done_plan["done_steps"] >= 5, "progress already made counts (4 modules + the Foundations exam)"
 
+# ---------------------------------------------------------------------------------- the Deal Table
+DT = M["DealTables"]
+# by hand, the open example (thousands): trade = price $3.20, 14 days, before 7, 12 months, on the menu
+#   bakery 3+3+4+7+4 = 21, minus its walk-away 14 = 7; hotel 9+1.5+7.5+1-0.5 = 18.5, minus 12 = 6.5
+ex_t = call("get_table_example")
+at = ex_t["presets"]["trade"]
+assert sum(t["mine"][at[i]] for i, t in enumerate(ex_t["terms"])) - ex_t["walk"] == 7000
+assert sum(t["them"][at[i]] for i, t in enumerate(ex_t["terms"])) - ex_t["limit"] == 6500
+as_user(None)
+anvil.server.session.use("guest-table")
+lt = call("get_tables")
+assert len(lt["deals"]) == 6 and [x["id"] for x in lt["deals"] if x["guest"]] == ["roastery"] and lt["rules"]
+assert ok(call("get_table", "roastery"))["run"] is None and ok(call("get_table", "agency"))["locked"]
+bad(call("get_table", "nope")); bad(call("start_table", "agency", "a")); bad(call("start_table", "roastery", "b"))
+run = ok(call("start_table", "roastery", "a"))["run"]
+d0 = DT.DEAL_BY_ID["roastery"]
+
+
+def hidden_leaks(r):
+    text = json.dumps(r)
+    return [a["id"] for a in d0["asks"] if a["id"] not in [x["id"] for x in r["asks"] if x["asked"]] and d0["hands"]["a"]["answers"][a["id"]] in text]
+
+
+assert not hidden_leaks(run) and "demand" not in json.dumps(run) and "debrief" not in run and not any(t["hidden"] for t in run["terms"])
+r = ok(call("table_move", "roastery", "ask", d0["asks"][0]["id"], 0))["run"]
+assert r["turn"] == 1 and r["asks"][0]["answer"] and not hidden_leaks(r)
+assert ok(call("table_move", "roastery", "ask", d0["asks"][1]["id"], 0))["stale"], "an old page changes nothing"
+bad(call("table_move", "roastery", "offer", {"price": 99}, 1)); bad(call("table_move", "roastery", "offer", "x", 1)); bad(call("table_move", "roastery", "steal"))
+top = {t["id"]: len(t["options"]) - 1 for t in r["terms"]}
+r = ok(call("table_move", "roastery", "offer", top, 1))["run"]
+assert r["turn"] == 2 and len(r["offers"]) == 3 and r["offers"][-1]["by"] == "them"
+r = ok(call("table_move", "roastery", "accept", None, 2))["run"]
+if r["stage"] == "nibble":
+    r = ok(call("table_move", "roastery", "nibble", "hold"))["run"]
+b = r["debrief"]
+assert r["stage"] == "done" and b["deal"] and len(b["cards"]) == 6
+pk = b["result_pkg"]
+assert b["you"] == sum(c["mine"][pk[c["id"]]] for c in b["cards"]) - b["walk"] and b["them"] == sum(c["them"][pk[c["id"]]] for c in b["cards"]) - b["limit"]
+# the played deal joins the account
+sid = anvil.server.session
+cai = person("cai@example.com")
+anvil.users.CURRENT[0] = cai
+got = call("get_tables")
+assert len(T.deal_runs.search(user=cai)) == 1 and got["deals"][0]["done"]["a"]["gain"] == b["you"] and cai["xp"] > 0
+call("get_tables")
+assert len(T.deal_runs.search(user=cai)) == 1, "claimed once"
+ok(call("save_table_note", "roastery", "What does a late delivery cost you?"))
+dash = call("get_dashboard", today)["table"]
+assert dash["played"] == 1 and dash["last"]["note"].startswith("What does")
+r = ok(call("start_table", "roastery", "b"))["run"]
+r = ok(call("table_move", "roastery", "walk", None, 0))["run"]
+assert r["debrief"]["you"] == 0 and not r["debrief"]["deal"]
+as_user(bob)
+assert not call("get_tables")["deals"][0]["done"], "deals are per person"
+assert denied("save_table_note", "roastery", "x") is False
+for did in DT.DEAL_BY_ID:   # every hand can be played to the end by a careful player, and nobody signs below their walk-away
+    for hand in ("a", "b"):
+        st_ = DT.new_state(did, hand)
+        for _n in range(DT.TURNS):
+            DT.play_offer(st_, dict(st_["offers"][-1]["pkg"]))
+            if st_["stage"] != "play":
+                break
+        assert all(DT.surplus(DT.DEAL_BY_ID[did], hand, o["pkg"])[1] >= -1e-6 for o in st_["offers"] if o["by"] == "them"), (did, hand)
+
 # ---------------------------------------------------------------------------------- Pitch Clinic (studio docs)
 as_user(None)
 sb = call("get_studio_briefs")["briefs"]
@@ -444,7 +514,7 @@ if "legal_server" in M:
 
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
-PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
+PUBLIC = {"get_table_example", "get_tables", "get_table", "start_table", "table_move", "log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",
           "get_check", "reveal_check", "save_check", "get_check_result", "get_studio_briefs",
           "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm"}

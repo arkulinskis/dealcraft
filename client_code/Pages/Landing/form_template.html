@@ -1,22 +1,30 @@
 <anvil-form layout="Dealcraft.Layouts.Shell">
   <anvil-block slot="content">
     <div class="lp">
-      <section class="lp-hero">
+      <section class="lp-hero dcn-hero">
         <div class="ui-wrap lp-hero-in">
           <div class="lp-pitch">
             <h1>Find clients. Grow the business. Sign the deal.</h1>
-            <p class="lead">Free, deeply researched business development training with certificates: choosing the right customers, prospecting that gets replies, discovery, proposals, negotiation, contracts, partnerships, market expansion and forecasting. Every basic fits in one module. The other 31 go deep.</p>
+            <p class="lead">Learn business development by doing it. Read a short module, make the call, write the plan, and negotiate against someone whose interests you have to find out.</p>
             <div class="lp-cta" anvil:name="guest_cta">
-              <a class="ui-btn primary lg" href="#auth/signup">Start free <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i>Take the 3-minute check</a>
+              <a class="ui-btn primary lg" href="#table/roastery">Negotiate your first deal <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg" href="#auth/signup">Start free</a>
             </div>
             <div class="lp-cta" anvil:name="member_cta">
               <a class="ui-btn primary lg" href="#home">Your dashboard <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i>Deal Sense Check</a>
+              <a class="ui-btn lg" href="#table">The Deal Table</a>
             </div>
+            <p class="small muted">The first deal needs no account and takes about ten minutes.</p>
           </div>
-          <div class="lp-diagram">
-            <anvil-component type="Dealcraft.Components.DealBoard" name="dealboard"></anvil-component>
+          <div>
+            <anvil-component type="Dealcraft.Components.DealTable" name="hero_table"></anvil-component>
+            <div class="dcn-try">
+              <div class="dcn-seg" role="group" aria-label="Three ways to make the same deal">
+                <button type="button" anvil:dom-node="p_give">Give in</button><button type="button" anvil:dom-node="p_split">Split every term</button><button type="button" anvil:dom-node="p_trade">Trade</button>
+              </div>
+              <dl class="dcn-two-nums" role="status"><div class="you"><dt>Worth to the bakery</dt><dd anvil:dom-node="h_you"></dd></div><div class="them"><dt>Worth to the hotel</dt><dd anvil:dom-node="h_them"></dd></div></dl>
+              <p class="small muted" anvil:dom-node="h_say"></p>
+            </div>
           </div>
         </div>
         <div class="ui-wrap">
@@ -25,7 +33,7 @@
             <div><dt>Modules</dt><dd anvil:dom-node="n_modules">32</dd></div>
             <div><dt>Drills</dt><dd anvil:dom-node="n_items">288</dd></div>
             <div><dt>Case files</dt><dd anvil:dom-node="n_cases">24</dd></div>
-            <div><dt>Price</dt><dd>$0</dd></div>
+            <div><dt>Deals to negotiate</dt><dd anvil:dom-node="n_deals">6</dd></div>
           </dl>
         </div>
       </section>
@@ -33,8 +41,14 @@
       <section class="lp-section lp-practice" id="practice">
         <div class="ui-wrap">
           <h2 class="lp-h">Practise the deal, not just the theory</h2>
-          <p class="lp-sub">Three ways to test yourself the way buyers, partners and your own pipeline will.</p>
+          <p class="lp-sub">Four ways to test yourself the way buyers, partners and your own pipeline will.</p>
           <div class="lp-pr-grid">
+            <a class="lp-pr" href="#table">
+              <i class="ic ic-scale"></i>
+              <b>The Deal Table</b>
+              <span>Six opponents, two hands each, eight moves. Ask what matters to them, trade across five or six terms, and see afterwards what you both left behind and which question would have found it.</span>
+              <span class="go">Sit down <i class="ic ic-arrow"></i></span>
+            </a>
             <a class="lp-pr" href="#check">
               <i class="ic ic-target"></i>
               <b>Deal Sense Check</b>
@@ -54,6 +68,15 @@
               <span class="go">Plan your deal <i class="ic ic-arrow"></i></span>
             </a>
           </div>
+        </div>
+      </section>
+
+      <section class="lp-section dcn-pipe">
+        <div class="ui-wrap nd-split">
+          <div><h2 class="lp-h">Every deal has a next step, or it isn&rsquo;t moving</h2>
+            <p class="lp-sub">Drag a deal along the board. Prospecting, discovery, proposals, negotiation and signing are one craft, and each program covers one part of it.</p>
+            <a class="ui-btn" href="#check">Find your gaps in three minutes</a></div>
+          <anvil-component type="Dealcraft.Components.DealBoard" name="dealboard"></anvil-component>
         </div>
       </section>
 
@@ -143,6 +166,7 @@
         <div class="ui-wrap lp-cert">
           <div class="lp-cert-txt">
             <h2 class="lp-h">A certificate that says what you did</h2>
+            <p class="small muted">The one shown is a sample.</p>
             <p class="lp-sub">Every module, every drill learned, every challenge passed, and a final exam. Each certificate lists its modules and has a public verification page anyone can check.</p>
             <label class="ui-field lp-verify"><span>Check a credential ID</span>
               <div class="ui-row">
@@ -169,7 +193,7 @@
       <section class="lp-section alt" id="faq">
         <div class="ui-wrap ui-narrow">
           <h2 class="lp-h">Questions</h2>
-          <details class="lp-faq"><summary>Is it really free?</summary><p>Yes. Every program, lab, drill, exam and certificate is free for now. There are no ads and we don&rsquo;t sell your data. If we ever add paid extras, what you&rsquo;ve earned stays yours.</p></details>
+          <details class="lp-faq"><summary>Is it really free?</summary><p>Every program, lab, drill, exam and certificate is free, and so are the first two Deal Table opponents and the planner for your own deal. There are no ads and we don&rsquo;t sell your data. <span anvil:dom-node="faq_price"></span></p></details>
           <details class="lp-faq"><summary>Who is it for?</summary><p>Founders and small-business owners who have to sell, new BD reps and SDRs, account executives moving into bigger deals or partnerships, consultants and agency owners winning their own clients, and managers stepping up to Head or VP of Business Development.</p></details>
           <details class="lp-faq"><summary>I run a small business, not a software company. Is this for me?</summary><p>Yes. The challenges run across bakeries selling wholesale, logistics firms, clinics, hotels, manufacturers, construction companies, consultancies and software, with deals from $4,000 to several million. The ideas are the same; the examples fit your world.</p></details>
           <details class="lp-faq"><summary>What is business development, exactly?</summary><p>Everything that grows a business beyond today&rsquo;s customers: finding and winning new clients, entering new markets, building partnerships and channels, and the strategic deals in between. It overlaps with sales and marketing, and the first module explains where the lines are.</p></details>
