@@ -9,9 +9,9 @@
    Resolves to {ok, log}. Keep log lines ASCII (the Windows console). */
 (async function () {
   /*AXE*/
-  const PUBLIC = ['#landing', '#auth', '#auth/signup', '#tracks', '#tracks/neg', '#module/neg-prep', '#cases', '#cases/disneypixar',
+  const PUBLIC = ['#landing', '#table', '#table/roastery', '#prep', '#auth', '#auth/signup', '#tracks', '#tracks/neg', '#module/neg-prep', '#cases', '#cases/disneypixar',
                   '#verify/DLC-NEG-2026-T4WX9N', '#certificate/DLC-CDM-2026-D9RV3C', '#library', '#labs', '#labs/funnel', '#labs/tam', '#labs/zopa', '#labs/unit', '#labs/forecast', '#check', '#studio', '#studio/practice/warehouse', '#studio/own/plan'];
-  const MEMBER = ['#home', '#loop', '#tracks/core', '#module/core-value', '#study/core-pipeline', '#challenge/ch-neg-prep', '#exam/core',
+  const MEMBER = ['#home', '#table', '#table/agency', '#loop', '#tracks/core', '#module/core-value', '#study/core-pipeline', '#challenge/ch-neg-prep', '#exam/core',
                   '#credentials', '#profile', '#plan'];
   const log = [], bad = [];
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
