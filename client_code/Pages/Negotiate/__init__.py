@@ -59,7 +59,7 @@ class Negotiate(NegotiateTemplate):
         self.played_box.visible = bool(rows)
         if rows:
             clean = sum(1 for r in rows if r["deal"] and r["gain"] >= 0 and not r["left"])
-            px.set_text(n["played_text"], "%s with nothing left on the table, out of the last %s. The number to bring down is what was left behind." % (state.plural(clean, "deal"), state.plural(len(rows), "hand")))
+            px.set_text(n["played_text"], "The number to bring down is what was left behind.%s" % (" You signed %s with nothing left on the table." % state.plural(clean, "deal") if clean else ""))
             self.played_panel.items = [{
                 "head": "%s, %s hand" % (r["title"], "first" if r["hand"] == "a" else "second"), "tone": "t-good" if r["deal"] and r["gain"] >= 0 and not r["left"] else "",
                 "text": ("Signed at %s against your alternative" % money(r["gain"], True) if r["deal"] else "Walked away") + (", %s left behind." % money(r["left"]) if r["left"] else ", nothing left behind.") +
@@ -212,10 +212,11 @@ class Negotiate(NegotiateTemplate):
         """Redraw the package: the rows, the table and what it is worth to you."""
         run = self.run
         total = sum(t["mine"][self.pkg[t["id"]]] for t in run["terms"]) - run["deal"]["walk"]
+        theirs = run["offers"][-1]["pkg"]
         rows, scene = [], []
         for i, t in enumerate(run["terms"]):
             at, k = self.pkg[t["id"]], run["known"].get(t["id"])
-            hint = "To them: %s" % worth(k, at) if k else "They just moved this" if t["id"] in self._moved else ""
+            hint = "To them: %s" % worth(k, at) if k else "They want: %s" % t["options"][theirs[t["id"]]] if t["id"] in self._moved and theirs[t["id"]] != at else ""
             rows.append({"i": i, "name": t["name"], "options": t["options"], "at": at, "value": money(t["mine"][at]), "hint": hint, "hot": t["id"] in self._moved,
                          "locked": run["stage"] != "play" or not run["left"]})
             scene.append({"name": t["short"], "mine": t["mine"], "rough": k, "at": at})
