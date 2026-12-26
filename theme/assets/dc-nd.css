@@ -1,0 +1,29 @@
+/* dc-nd.css: the Deal Table, "Your own deal", and the opened-up landing and Home (New Dawn, 2026-12-26). Every class
+   starts with dcn-. Colours come from the tokens in app.css; the scene's own tones are below, light and dark. */
+:root { --dcn-body: #1d4a4c; --dcn-top: #f3f7f6; --dcn-groove: #bccdcc; --dcn-card: #93a9aa; --dcn-piece: #0d2326; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --dcn-body: #0f2c2f; --dcn-top: #1f4145; --dcn-groove: #0f272a; --dcn-card: #5b777a; --dcn-piece: #dfeaea; } }
+:root[data-theme="dark"] { --dcn-body: #0f2c2f; --dcn-top: #1f4145; --dcn-groove: #0f272a; --dcn-card: #5b777a; --dcn-piece: #dfeaea; }
+
+/* the scene */
+.dcn-stage { width: 100%; height: clamp(340px, 46vw, 560px); }
+.dcn-stage > .nd-still { padding: 34px 0; }
+.dcn-tags, .dcn-end { opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); pointer-events: none; }
+.dcn-stage.nd-on .dcn-tags, .dcn-stage.nd-on .dcn-end { opacity: 1; }
+.dcn-tag, .dcn-end { position: absolute; z-index: 1; font: 600 .875rem/1.2 var(--font-body); color: var(--c-ink); }
+.dcn-tag { transform: translate(-50%, 6px); text-align: center; overflow-wrap: anywhere; }
+.dcn-end { transform: translate(-50%, -140%); color: var(--c-accent-text); }
+.dcn-end.me { transform: translate(-50%, 34px); color: var(--c-brand-text); }
+
+/* the chart of the offers */
+.dcn-dance { width: 100%; height: auto; display: block; }
+.dcn-dance .ax { stroke: var(--c-ink); stroke-width: 1.5; opacity: .55; }
+.dcn-dance .lb { font: 500 13px var(--font-body); fill: var(--c-muted); }
+.dcn-dance .edge { fill: none; stroke: var(--c-muted); stroke-width: 2; stroke-dasharray: 5 5; }
+.dcn-dance .way { fill: none; stroke-width: 2.5; } .dcn-dance .way.you { stroke: var(--c-brand); } .dcn-dance .way.them { stroke: var(--c-accent); }
+.dcn-dance .pt text { font: 700 12px var(--font-mono); } .dcn-dance .you circle { fill: var(--c-brand); } .dcn-dance .you text { fill: var(--c-brand-ink); }
+.dcn-dance .them circle { fill: var(--c-surface); stroke: var(--c-accent); stroke-width: 2.5; } .dcn-dance .them text { fill: var(--c-ink); }
+.dcn-dance .got { fill: none; stroke: var(--c-ink); stroke-width: 3; } .dcn-dance .better { fill: var(--c-good); stroke: var(--c-surface); stroke-width: 2; }
+.dcn-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .875rem; color: var(--c-muted); }
+.dcn-key span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; background: var(--c-brand); }
+.dcn-key .them::before { background: none; border: 2.5px solid var(--c-accent); } .dcn-key .edge::before { border-radius: 0; height: 0; width: 18px; background: none; border-top: 2px dashed var(--c-muted); vertical-align: 4px; }
+.dcn-key .got::before { background: none; border: 2.5px solid var(--c-ink); } .dcn-key .better::before { background: var(--c-good); }
