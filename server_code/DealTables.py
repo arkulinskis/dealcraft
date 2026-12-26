@@ -532,41 +532,45 @@ def table_move(deal_id, kind, value=None, turn=None, client_day=None):
     if d is None:
         return C.fail("That deal doesn't exist.")
     me = C.me()
-    with tables.Transaction() as txn:
-        row, st = _current(me, d)
-        if st is None:
-            return C.fail("This deal hasn't started, or it was opened somewhere else. Reload the page.")
-        if row is not None and row["finished"]:
-            return C.ok(run=public(st), xp_gained=0)
-        if turn is not None and turn != st["turn"] and kind in ("ask", "offer", "accept"):
-            return C.ok(run=public(st), xp_gained=0, stale=True)
-        if kind == "ask":
-            err = play_ask(st, value)
-        elif kind == "offer":
-            err = play_offer(st, value)
-        elif kind == "accept":
-            err = play_accept(st)
-        elif kind == "walk":
-            err = play_walk(st)
-        elif kind == "nibble":
-            err = play_nibble(st, value)
-        elif kind == "test":
-            i, e = _event(st)
-            err = None if e is not None and i == value else "That moment has passed."
-            if not err and i not in st["tested"]:
-                st["tested"] = st["tested"] + [i]
-        else:
-            err = "Unknown move."
-        if err:
-            txn.abort()
-            return C.fail(err)
-        gained = 0
-        if row is None:
-            _keep(st)
-        else:
-            row["state"] = st
-            if st["stage"] == "done":
-                gained = _finish_row(row, st, L.today(client_day))
+    return _move(me, d, deal_id, kind, value, turn, client_day)
+
+
+@tables.in_transaction
+def _move(me, d, deal_id, kind, value, turn, client_day):
+    """The move itself, tried again when someone else writes at the same moment."""
+    row, st = _current(me, d)
+    if st is None:
+        return C.fail("This deal hasn't started, or it was opened somewhere else. Reload the page.")
+    if row is not None and row["finished"]:
+        return C.ok(run=public(st), xp_gained=0)
+    if turn is not None and turn != st["turn"] and kind in ("ask", "offer", "accept"):
+        return C.ok(run=public(st), xp_gained=0, stale=True)
+    if kind == "ask":
+        err = play_ask(st, value)
+    elif kind == "offer":
+        err = play_offer(st, value)
+    elif kind == "accept":
+        err = play_accept(st)
+    elif kind == "walk":
+        err = play_walk(st)
+    elif kind == "nibble":
+        err = play_nibble(st, value)
+    elif kind == "test":
+        i, e = _event(st)
+        err = None if e is not None and i == value else "That moment has passed."
+        if not err and i not in st["tested"]:
+            st["tested"] = st["tested"] + [i]
+    else:
+        err = "Unknown move."
+    if err:
+        return C.fail(err)
+    gained = 0
+    if row is None:
+        _keep(st)
+    else:
+        row["state"] = st
+        if st["stage"] == "done":
+            gained = _finish_row(row, st, L.today(client_day))
     return C.ok(run=public(st), xp_gained=gained)
 
 

@@ -157,7 +157,7 @@ class Prep(PrepTemplate):
             k = 2 if str(t["low"]).lower() in ("no", "none") or str(t["high"]).lower() in ("no", "none") else steps
             you, them = num(t["you"]), num(t["them"])
             up = [them * i / (k - 1.0) for i in range(k)]
-            rows.append({"name": t["name"], "short": t["name"], "mine": [you * i / (k - 1.0) for i in range(k)], "them": up if t["same"] else up[::-1],
+            rows.append({"name": t["name"], "short": t["name"] if len(t["name"]) <= 13 else t["name"][:12].strip() + "\u2026", "mine": [you * i / (k - 1.0) for i in range(k)], "them": up if t["same"] else up[::-1],
                          "options": [option(t, i, k) for i in range(k)]})
         self._ts = rows
         walk, limit = num(self.data["walk"]), num(self.data["limit"])
@@ -247,7 +247,7 @@ class Prep(PrepTemplate):
     def _draw(self):
         ts: list = self._ts
         at = self._at
-        self.table.set({"terms": [{"name": t["name"], "mine": t["mine"], "them": t["them"], "at": at[i]} for i, t in enumerate(ts)], "locked": False})
+        self.table.set({"terms": [{"name": t["short"], "mine": t["mine"], "them": t["them"], "at": at[i]} for i, t in enumerate(ts)], "locked": False})
         you = sum(t["mine"][at[i]] for i, t in enumerate(ts)) - self._walks[0]
         them = sum(t["them"][at[i]] for i, t in enumerate(ts)) - self._walks[1]
         s = self.dom_nodes["pkg_sum"]

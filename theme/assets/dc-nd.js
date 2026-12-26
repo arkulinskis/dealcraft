@@ -114,10 +114,10 @@
     /* light: a warm key from the left, a cool rim behind, soft fill */
     ctx.renderer.shadowMap.enabled = true; ctx.renderer.shadowMap.type = T.PCFSoftShadowMap;
     var hemi = new T.HemisphereLight(0xffffff, 0xaebfc0, 1.7), sun = new T.DirectionalLight(0xfff2df, 2.5), rim = new T.DirectionalLight(0xcfeeff, 0.8);
-    sun.position.set(-6, 12, 5); rim.position.set(7, 6, -9); sun.castShadow = true;
+    sun.position.set(-4, 14, 4); rim.position.set(7, 6, -9); sun.castShadow = true;
     sun.shadow.mapSize.set(ctx.small ? 1024 : 2048, ctx.small ? 1024 : 2048); sun.shadow.radius = 5; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03;
     var sc = sun.shadow.camera; sc.left = sc.bottom = -9; sc.right = sc.top = 9; sc.near = 1; sc.far = 36;
-    var floor = new T.Mesh(new T.PlaneGeometry(80, 80), new T.ShadowMaterial({ opacity: 0.16 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -1.6; floor.receiveShadow = true;
+    var floor = new T.Mesh(new T.PlaneGeometry(80, 80), new T.ShadowMaterial({ opacity: 0.11 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.7; floor.receiveShadow = true;
     scene.add(hemi, sun, rim, floor);
     /* the table: a dark body on a foot, a brass inlay, a light writing surface */
     var body = mat('--dcn-body', '#17383b', { roughness: 0.42 }), brass = mat('--c-accent', '#b8741a', { roughness: 0.3, metalness: 0.55 }), top = mat('--dcn-top', '#e9f0ef', { roughness: 0.8 }), groove = mat('--dcn-groove', '#c3d2d1', { roughness: 0.9 });
@@ -193,7 +193,7 @@
 
   /* ---------------------------------------------------------------- the offers as points */
   DC.dance = function (el, json) {
-    var d = JSON.parse(json), narrow = el.clientWidth && el.clientWidth < 560, W = narrow ? 420 : 720, H = narrow ? 400 : 420, L = narrow ? 58 : 70, B = 48, R = 18, Tp = 20;
+    var d = JSON.parse(json), narrow = (el.clientWidth || window.innerWidth) < 620, W = narrow ? 420 : 720, H = narrow ? 400 : 420, L = narrow ? 58 : 70, B = 48, R = 18, Tp = 20;
     var pts = d.path.map(function (p) { return [p.them, p.you]; }).concat(d.edge, [[0, 0]], d.deal ? [[d.them, d.you]] : []);
     var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
     var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
@@ -224,7 +224,7 @@
     function pick(f) { return ok.reduce(function (a, b) { return !a || f(b) > f(a) + 1e-9 ? b : a; }, null); }
     function pack(x) { return x && { you: x[0], them: x[1], pkg: x[2] }; }
     if (ok.length) {
-      var joint = pick(function (x) { return x[0] + x[1] + x[0] * 1e-6; }), J = joint[0] + joint[1];
+      var joint = pick(function (x) { return x[0] + x[1] + Math.min(x[0], x[1]) * 1e-6; }), J = joint[0] + joint[1];
       out.joint = pack(joint); out.top = pack(pick(function (x) { return x[0] + x[1] * 1e-6; }));
       /* an opening that still leaves them a quarter of the best total, then other packages worth (almost) the same to you */
       var open = pick(function (x) { return x[1] >= J * 0.25 - 1e-6 ? x[0] + x[1] * 1e-6 : -1e9; }); if (open[1] < J * 0.25 - 1e-6) open = joint;

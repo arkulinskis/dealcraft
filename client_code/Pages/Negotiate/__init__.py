@@ -195,9 +195,9 @@ class Negotiate(NegotiateTemplate):
             return
         last = run["offers"][-2]
         ch = [t for t in run["terms"] if o["pkg"][t["id"]] != last["pkg"][t["id"]]]
-        px.set_text(n["say_line"], "\u201cClose. I need %s.\u201d" % " and ".join("%s: %s" % (t["name"].lower(), t["options"][o["pkg"][t["id"]]][:1].lower() + t["options"][o["pkg"][t["id"]]][1:]) for t in ch) if ch
+        px.set_text(n["say_line"], "\u201c%s I need %s.\u201d" % ("Close." if len(ch) <= 2 else "That is still far from what I can sign.", ", and ".join("%s: %s" % (t["name"].lower(), t["options"][o["pkg"][t["id"]]][:1].lower() + t["options"][o["pkg"][t["id"]]][1:]) for t in ch)) if ch
                     else "\u201cStill my offer.\u201d")
-        px.set_text(n["say_moved"], "They changed %d of %d terms in your last package. The rest they can live with." % (len(ch), len(run["terms"])))
+        px.set_text(n["say_moved"], "They changed %d of %d terms in your last package. The rest they can live with." % (len(ch), len(run["terms"])) if len(ch) < len(run["terms"]) else "They changed every term.")
 
     def _package(self):
         """Redraw the package: the rows, the table and what it is worth to you."""
@@ -333,7 +333,7 @@ class Negotiate(NegotiateTemplate):
                 say += " Here you both wanted the same end."
             if c["hidden"] and not run["unlocked"]:
                 say += " This term never came up."
-            cards.append({"head": c["name"], "text": say, "tone": "good" if c["better"] is not None and c["better"] != at else ""})
+            cards.append({"head": c["name"], "text": say, "tone": "t-good" if c["better"] is not None and c["better"] != at else ""})
         self.done_table.set({"terms": scene, "signed": b["deal"], "locked": True})
         px.set_text(n["d_cap"], "Teal: worth to you. Brass: worth to %s. %s" % (who, "The brass rings show the better package." if b["left"] else "All columns are on one scale."))
         self.cards_panel.items = cards
@@ -368,26 +368,26 @@ class Negotiate(NegotiateTemplate):
     def _habits(self, b):
         m, out = b["moves"], []
         if b["good_asks"] == 0:
-            out.append({"tone": "bad", "head": "You asked nothing useful", "text": "Every offer was a guess about what they need. Two questions first would have made the other six moves worth more."})
+            out.append({"tone": "t-bad", "head": "You asked nothing useful", "text": "Every offer was a guess about what they need. Two questions first would have made the other six moves worth more."})
         elif b["good_asks"] >= 3:
-            out.append({"tone": "good", "head": "You asked before you gave", "text": "%d useful questions. That is where the extra money in a deal comes from." % b["good_asks"]})
+            out.append({"tone": "t-good", "head": "You asked before you gave", "text": "%d useful questions. That is where the extra money in a deal comes from." % b["good_asks"]})
         if m["gifts"] >= 2:
-            out.append({"tone": "bad", "head": "You gave %d times without asking for something back" % m["gifts"], "text": "Tie every step to a step on another term: \u201cif you can do 12 months, we can do 30 days.\u201d"})
+            out.append({"tone": "t-bad", "head": "You gave %d times without asking for something back" % m["gifts"], "text": "Tie every step to a step on another term: \u201cif you can do 12 months, we can do 30 days.\u201d"})
         elif m["offers"] >= 2 and m["gifts"] == 0:
-            out.append({"tone": "good", "head": "You traded", "text": "No package gave something away without another term moving your way or standing still."})
+            out.append({"tone": "t-good", "head": "You traded", "text": "No package gave something away without another term moving your way or standing still."})
         if m["only_first"] >= 2:
-            out.append({"tone": "bad", "head": "%d times you moved only the %s" % (m["only_first"], m["first_term"][:1].lower() + m["first_term"][1:]), "text": "On that term every dollar you give is a dollar they get. The other terms are where a deal grows."})
+            out.append({"tone": "t-bad", "head": "%d times you moved only the %s" % (m["only_first"], m["first_term"][:1].lower() + m["first_term"][1:]), "text": "On that term every dollar you give is a dollar they get. The other terms are where a deal grows."})
         if m["biggest"] >= 5000:
-            out.append({"tone": "bad" if m["biggest"] >= 8000 else "", "head": "Your biggest single step was worth %s" % money(m["biggest"]), "text": "Big steps say there is more to come. Smaller ones, each smaller than the last, say you are near your limit."})
+            out.append({"tone": "t-bad" if m["biggest"] >= 8000 else "", "head": "Your biggest single step was worth %s" % money(m["biggest"]), "text": "Big steps say there is more to come. Smaller ones, each smaller than the last, say you are near your limit."})
         for e in b["events"]:
             real = e["kind"] == "limit"
-            out.append({"tone": "good" if e["tested"] else "", "head": e["name"], "text": "\u201c%s\u201d %s %s" % (
+            out.append({"tone": "t-good" if e["tested"] else "", "head": e["name"], "text": "\u201c%s\u201d %s %s" % (
                 e["line"], ("You tested it." if e["tested"] else "You didn't test it. You could have asked: \u201c%s\u201d" % e["probe"]), e["lesson"]), "value": "real" if real else "a tactic"})
         x = b["nibble"]
         if x:
             text = {"hold": "You kept the deal as agreed. They signed, because it was already good for them.", "give": "You gave it away. It cost you %s after the deal was done." % money(x["cost"]),
                     "trade": "You traded it for a step on another term. Fair.", "refused": "They didn't take the trade, so the deal stayed as agreed. Asking cost you nothing."}[x["answer"]]
-            out.append({"tone": "bad" if x["answer"] == "give" else "good", "head": "One more thing, after yes", "text": text, "value": "a nibble"})
+            out.append({"tone": "t-bad" if x["answer"] == "give" else "t-good", "head": "One more thing, after yes", "text": text, "value": "a nibble"})
         return out
 
     @handle("note_button", "click")

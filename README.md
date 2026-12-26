@@ -55,6 +55,10 @@ custom components, RepeatingPanels).
 - **The Library** (`#library`): 100 books, research, free guides, courses, talks, tools and laws, filtered by program.
 - **Deal Sense Check** (`#check`): 16 smart-move-or-red-flag calls, scored on the server, a radar by program and a
   shareable result link.
+- **The Deal Table** (`#table`): six invented deals, two hands each, five or six terms at once against someone with fixed, hidden
+  interests and a limit. Eight moves, then both sides' cards. Rules and arithmetic in `server_code/DealTables.py`, the deals in
+  `server_code/content_tables.py`, the 3D table in `theme/assets/dc-nd.js` (three.js through `nd-stage.js`).
+- **Your own deal** (`#prep`): the same arithmetic on your real terms, computed and saved only in the browser.
 - **Pitch Clinic** (`#studio`): rule-based, sourced margin notes on a cold email (subject, opener, problem, proof,
   offer, ask, sign-off) or a mutual action plan (prove, decide, sign). Three practice briefs; "My own" stays on the device.
 - **Verify** (`#verify/<code>`) and **certificates** (`#certificate/<code>`), codes `DLC-<PROGRAM>-<YEAR>-<6>`.
@@ -77,7 +81,7 @@ Feedback: Prepsto link `dcxwbk2` ("Submit feedback" in the footer).
 4. **App Secrets**: create `admin_emails` = your email (never written in the code). Run it, sign in with **Continue with
    Google** using that email (it becomes the admin), then **Publish**.
 5. Admin status report (users, rows, errors): `/_/api/admin/status` while signed in as an admin.
-6. Lifetime access ($34, optional): everything stays free until you add the App Secret `stripe_secret_key`.
+6. Lifetime access ($39 once, four more Deal Table opponents; optional): everything stays free until you add the App Secret `stripe_secret_key`.
 
 <!-- libraries:start -->
 ## Libraries and outside services

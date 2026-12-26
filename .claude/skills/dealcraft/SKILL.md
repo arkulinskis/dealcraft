@@ -168,6 +168,14 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
 - **Deal Sense Check** (#check): server_code/Check.py (ITEM_IDS = 16 call items, one smart move and one red flag per
   program; BANDS), Pages/Check, Components/Radar, table `checks`. Answers are recorded server-side before the verdict
   shows; changing ITEM_IDS changes what old codes mean: append, don't reorder.
+- **The Deal Table** (#table, Pages/Negotiate): engine server_code/DealTables.py (five fixed rules in its header, nothing random),
+  deals server_code/content_tables.py, table deal_runs, 3D + offers chart theme/assets/dc-nd.js, styles dc-nd.css (dcn-*).
+  public() is all the browser may see during play: never add hidden values to it (test_server.py checks for leaks). New deal =
+  one dict in DEALS: options run from their end to the learner's, values in thousands, one hidden term, two useless questions, and
+  a hand a and b. First two deals are free; the others need Lifetime.unlocked(user, was_free=True). LAST DEAL of a guest joins the account.
+- **Your own deal** (#prep, Pages/Prep): DC.solve in dc-nd.js; nothing is sent to the server, the page says so: keep it true.
+- **Answers after writing:** get_challenge / get_exam never send the model answer or criteria; reveal_challenge / reveal_exam do, once an
+  answer is written. Names are only ever typed ones (C.typed_name), never made from an email address.
 - **Pitch Clinic** (#studio): rules in client_code/redpen.py (pure Python, no re: Skulpt-safe; the server imports it
   too, and test_server.py copies it into the mock app). Kinds: "email" (DOC_FIELDS subject, opener, problem, proof,
   offer, ask, signoff: a cold outreach email) and "plan" (a mutual action plan: PLAN_COLS prove / decide / sign with
@@ -182,7 +190,7 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
 
 ## Recipes
 
-- **Lifetime ($34) paid feature:** client handler starts with `if not lifetime.gate("<feature>"): return` (`from ... import lifetime`); the server function checks `if not Lifetime.unlocked(me): return C.fail(Lifetime.LOCKED_MESSAGE)` (`from . import Lifetime`); add it to `PAID` in `server_code/lifetime_config.py`. Gate off (no `stripe_secret_key`) = everything free, so show prices or locks only when `lifetime.gate_on()`.
+- **Lifetime ($39) paid feature:** client handler starts with `if not lifetime.gate("<feature>"): return` (`from ... import lifetime`); the server function checks `if not Lifetime.unlocked(me): return C.fail(Lifetime.LOCKED_MESSAGE)` (`from . import Lifetime`); add it to `PAID` in `server_code/lifetime_config.py`. Gate off (no `stripe_secret_key`) = everything free, so show prices or locks only when `lifetime.gate_on()`.
 - **New table or column:** `db_schema` in anvil.yaml (same shape as the existing tables, `client: none`), then add it
   to server tests. Deploy, then the Schema Mismatch step. Personal data -> the legal kit (below).
 - **New server function:** in a server module + tests in tools/testing/test_server.py (happy path, bad input,

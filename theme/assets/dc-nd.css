@@ -1,6 +1,6 @@
 /* dc-nd.css: the Deal Table, "Your own deal", and the opened-up landing and Home (New Dawn, 2026-12-26). Every class
    starts with dcn-. Colours come from the tokens in app.css; the scene's own tones are below, light and dark. */
-:root { --dcn-body: #1d4a4c; --dcn-top: #dfe8e7; --dcn-groove: #bccdcc; --dcn-card: #93a9aa; --dcn-piece: #0d2326; }
+:root { --dcn-body: #1d4a4c; --dcn-top: #c6d5d3; --dcn-groove: #bccdcc; --dcn-card: #93a9aa; --dcn-piece: #0d2326; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --dcn-body: #0f2c2f; --dcn-top: #1f4145; --dcn-groove: #0f272a; --dcn-card: #5b777a; --dcn-piece: #dfeaea; } }
 :root[data-theme="dark"] { --dcn-body: #0f2c2f; --dcn-top: #1f4145; --dcn-groove: #0f272a; --dcn-card: #5b777a; --dcn-piece: #dfeaea; }
 
@@ -11,7 +11,7 @@
 .dcn-stage.nd-on .dcn-tags, .dcn-stage.nd-on .dcn-end { opacity: 1; }
 .dcn-tag, .dcn-end { position: absolute; z-index: 1; font: 600 .875rem/1.2 var(--font-body); color: var(--c-ink); }
 .dcn-tag { transform: translate(-50%, 6px); text-align: center; overflow-wrap: anywhere; }
-.dcn-end { transform: translate(-50%, -140%); color: var(--c-accent-text); }
+.dcn-end { transform: translate(-50%, -230%); color: var(--c-accent-text); }
 .dcn-end.me { transform: translate(-50%, 34px); color: var(--c-brand-text); }
 
 /* the chart of the offers */
@@ -62,8 +62,8 @@
 .dcn-line .w { flex: none; min-width: 26px; font: 700 .9rem/1.3 var(--font-mono); color: var(--c-brand-text); }
 .dcn-line.them .w { color: var(--c-accent-text); }
 .dcn-line .v { flex: none; max-width: 40%; text-align: right; font-size: .85rem; color: var(--c-muted); }
-.dcn-line.good b::before, .dcn-line.bad b::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 9px; background: var(--c-good); }
-.dcn-line.bad b::before { background: var(--c-bad); border-radius: 1px; }
+.dcn-line.t-good b::before, .dcn-line.t-bad b::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 9px; background: var(--c-good); }
+.dcn-line.t-bad b::before { background: var(--c-bad); border-radius: 1px; }
 
 /* at the table */
 .dcn-bar { display: flex; align-items: center; gap: 4px 22px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -97,12 +97,15 @@
 /* both sides' cards */
 .dcn .dcn-verdict { max-width: 20em; margin-top: 8px; }
 .dcn-nums { display: flex; flex-wrap: wrap; gap: 16px clamp(28px, 5vw, 64px); margin: 22px 0; }
-.dcn-nums dt { font-size: .9rem; color: var(--c-muted); } .dcn-nums dd { margin: 2px 0 0; font: 700 clamp(1.5rem, 3vw, 2.1rem)/1.3 var(--font-display); font-variant-numeric: tabular-nums; }
+.dcn-nums dt { font-size: .9rem; color: var(--c-muted); } .dcn-nums dd { margin: 2px 0 0; font: 700 clamp(1.5rem, 3vw, 2.1rem)/1.3 var(--font-display); }
 .dcn-cards { margin-bottom: 32px; }
 .dcn-missed { background: var(--c-accent-soft); padding: 20px 24px; border-radius: var(--radius); margin-bottom: 28px; }
 .dcn-missed .q { font: 600 1.2rem/1.4 var(--font-display); margin: 0 0 8px; } .dcn-missed p { margin: 0 0 6px; }
 .dcn-dance { max-width: 860px; }
 .dcn-note { max-width: 680px; } .dcn-note .btn { margin-top: 10px; }
+.dcn-next .ui-btn { white-space: normal; max-width: 100%; height: auto; }
+.dcn-prep .dcn-line .w { min-width: 42px; }
+.dcn-hero .lp-cta + p { margin-top: 14px; }
 .dcn-next { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px 0; }
 
 /* your own deal */
@@ -122,6 +125,7 @@
 .dcn-seg button[aria-pressed="true"] { background: var(--c-brand); border-color: var(--c-brand); color: var(--c-brand-ink); }
 .dcn-two-nums { display: flex; justify-content: center; gap: 44px; margin: 16px 0 6px; text-align: center; }
 .dcn-two-nums dt { font-size: .9rem; color: var(--c-muted); } .dcn-two-nums dd { margin: 0; font: 700 2rem/1.3 var(--font-display); font-variant-numeric: tabular-nums; }
+.dcn-two-nums dd, .dcn-nums dd { font-variant-numeric: lining-nums proportional-nums; }
 .dcn-two-nums .you dd { color: var(--c-brand-text); } .dcn-two-nums .them dd { color: var(--c-accent-text); }
 .dcn-try > p { text-align: center; max-width: 60ch; margin: 0 auto; min-height: 3em; }
 .lp .lp-section.alt { border: 0; background: linear-gradient(to bottom, transparent, var(--c-surface) 14% 86%, transparent); }
@@ -129,6 +133,8 @@
 .lp .lp-pr { background: none; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; box-shadow: none; padding: 24px 0; }
 .lp .lp-vs { border: 0; background: none; border-radius: 0; } .lp .lp-vs-row.head > span { background: none; } .lp .lp-vs-row > span + span { border-left: 0; }
 .lp details.lp-faq, .lp .lp-section.alt details.lp-faq { background: none; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; padding: 2px 0; margin: 0; }
+.lp .px-pcard, .lp .lb-card, .lp .px-case { background: none; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; box-shadow: none; }
+.lp .px-pcard .img, .lp .lb-card .fig { background: none; border: 0; } .lp .px-pcard .txt, .lp .lb-card .txt, .lp .px-case { padding-left: 0; padding-right: 0; }
 .dcn-now.ui-wrap { padding-top: 20px; padding-bottom: 12px; }
 .hm .dcn-now h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.02em; margin: 0 0 8px; }
 .dcn-now .lead { color: var(--c-muted); font-size: 1.08rem; } .dcn-now .ui-row { margin-top: 18px; }
@@ -147,7 +153,7 @@
   .dcn-pt { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dcn-pt .nm, .dcn-pt .same { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
-  .dcn-stage { height: 350px; } .dcn-tag, .dcn-end { font-size: .8125rem; }
+  .dcn-stage { height: 350px; } .dcn-tag, .dcn-end { font-size: .75rem; }
   .dcn-deal { grid-template-columns: minmax(0, 1fr); } .dcn-deal .go { text-align: left; }
   .lp .lp-pr-grid, .dcn-walks { grid-template-columns: minmax(0, 1fr); }
   .dcn-term { grid-template-columns: minmax(0, 1fr) auto; } .dcn-term .st { grid-column: 1 / -1; grid-row: 2; }

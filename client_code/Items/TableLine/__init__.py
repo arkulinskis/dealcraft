@@ -5,7 +5,7 @@ from ._anvil_designer import TableLineTemplate
 
 class TableLine(TableLineTemplate):
     """A line of text with a short mark in front and a figure behind it: offers, cards, tactics and habits on the Deal Table.
-    item = {who, head, text, value, tone ("you" | "them" | "good" | "bad" | "")}"""
+    item = {who, head, text, value, tone ("you" | "them" | "t-good" | "t-bad" | "")}"""
 
     def __init__(self, **properties):
         super().__init__(**properties)
