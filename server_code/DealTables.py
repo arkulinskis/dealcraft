@@ -474,7 +474,9 @@ def get_tables():
         x["open_run"] = any(r["deal"] == d["id"] and not r["finished"] for r in rows)
         x["locked"] = bool(me is not None and _allowed(me, d))
         out.append(x)
-    return {"deals": out, "signed_in": me is not None, "rules": RULES, "example": example()}
+    played = [{"id": r["deal"], "title": DEAL_BY_ID[r["deal"]]["title"], "hand": r["hand"], "deal": r["outcome"] == "deal", "gain": int(r["gain"] or 0),
+               "left": int(r["left"] or 0), "note": r["note"] or "", "finished": C.iso(r["finished"])} for r in rows if r["finished"] and r["deal"] in DEAL_BY_ID][:8]
+    return {"deals": out, "signed_in": me is not None, "rules": RULES, "example": example(), "played": played}
 
 
 @anvil.server.callable

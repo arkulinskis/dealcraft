@@ -48,7 +48,7 @@
     }
     window.UI_READY = false; location.hash = '#home';
     await until(() => window.UI_READY && $('.hm-top h1'), 'home again');
-    window.SEED = { home: '#home', dealdone: '#table/roastery', dealplay: '#table/agency' };
+    window.SEED = { home: '#home', dealdone: '#table/roastery', dealplay: '#table/agency', deals: '#table' };
     return window.SEED;
   } catch (e) {
     return { error: String(e && e.message || e) };

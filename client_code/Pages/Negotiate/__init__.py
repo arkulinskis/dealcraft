@@ -55,6 +55,15 @@ class Negotiate(NegotiateTemplate):
             next((x for x in d["deals"] if not x["done"] and not x["locked"] and (d["signed_in"] or x["guest"])), d["deals"][0])
         px.set_text(n["first_go"], ("Go on with %s" if nxt["open_run"] else "Play: %s") % nxt["title"])
         n["first_go"].setAttribute("href", "#table/" + nxt["id"])
+        rows = d["played"]
+        self.played_box.visible = bool(rows)
+        if rows:
+            clean = sum(1 for r in rows if r["deal"] and r["gain"] >= 0 and not r["left"])
+            px.set_text(n["played_text"], "%s with nothing left on the table, out of the last %s. The number to bring down is what was left behind." % (state.plural(clean, "deal"), state.plural(len(rows), "hand")))
+            self.played_panel.items = [{
+                "head": "%s, %s hand" % (r["title"], "first" if r["hand"] == "a" else "second"), "tone": "t-good" if r["deal"] and r["gain"] >= 0 and not r["left"] else "",
+                "text": ("Signed at %s against your alternative" % money(r["gain"], True) if r["deal"] else "Walked away") + (", %s left behind." % money(r["left"]) if r["left"] else ", nothing left behind.") +
+                        (" Your question for next time: %s" % r["note"] if r["note"] else ""), "value": px.ago(r["finished"])} for r in rows]
         ex = d["example"]
         at = ex["presets"]["trade"]
         self.list_table.set({"terms": [{"name": t["short"], "mine": t["mine"], "them": t["them"], "at": at[i]} for i, t in enumerate(ex["terms"])],

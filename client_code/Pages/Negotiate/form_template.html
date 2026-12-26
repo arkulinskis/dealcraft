@@ -21,6 +21,11 @@
           <p class="muted">Each deal has two hands. The second is the same table with other interests behind it, so what you learned about the person no longer holds. What you learned about negotiating does.</p>
           <anvil-component type="RepeatingPanel" name="deals_panel" prop:item_template="Dealcraft.Items.TableDeal" prop:role='["dcn-deals"]'></anvil-component>
         </section>
+        <section class="ui-wrap dcn-sec" anvil:name="played_box">
+          <h2>Your last hands</h2>
+          <p class="muted" anvil:dom-node="played_text"></p>
+          <anvil-component type="RepeatingPanel" name="played_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component>
+        </section>
         <section class="ui-wrap dcn-sec dcn-two">
           <div>
             <h2>How the other side decides</h2>

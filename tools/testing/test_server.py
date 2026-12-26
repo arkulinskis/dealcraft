@@ -450,6 +450,8 @@ assert len(T.deal_runs.search(user=cai)) == 1 and got["deals"][0]["done"]["a"]["
 call("get_tables")
 assert len(T.deal_runs.search(user=cai)) == 1, "claimed once"
 ok(call("save_table_note", "roastery", "What does a late delivery cost you?"))
+pl_ = call("get_tables")["played"]
+assert len(pl_) == 1 and pl_[0]["left"] == b["left"] and pl_[0]["note"].startswith("What does")
 dash = call("get_dashboard", today)["table"]
 assert dash["played"] == 1 and dash["last"]["note"].startswith("What does")
 r = ok(call("start_table", "roastery", "b"))["run"]
