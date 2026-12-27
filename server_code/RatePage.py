@@ -50,7 +50,7 @@ def page_html(o):
 <meta property="og:url" content="%(o)s%(path)s"><meta property="og:image" content="%(o)s/_/theme/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/_/theme/%(icon)s"><script type="application/ld+json">%(ld)s</script>
 %(style)s
-<style>form{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 24px;margin:18px 0}label span{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+<style>form{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 24px;margin:18px 0;align-items:end}label span{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
 input{font:inherit;color:inherit;background:transparent;border:1px solid #7f8f92;border-radius:8px;padding:10px 12px;width:100%%}input:focus-visible,a:focus-visible{outline:3px solid #0b6e6e;outline-offset:2px}
 input[aria-invalid]{border-color:#b42318;border-width:2px}.er{display:block;min-height:1.4em;font-weight:600}.out{border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:16px 0}.out b{font-size:40px;line-height:1.1}.out p{margin:6px 0}
 code{display:block;white-space:pre-wrap;font:15px/1.7 ui-monospace,Consolas,monospace}</style></head>

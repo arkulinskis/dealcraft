@@ -13,7 +13,7 @@
 .dsk-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px clamp(28px, 5vw, 72px); align-items: start; }
 .dsk-cols > * { min-width: 0; }
 .dsk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; align-items: end; }
-.dsk-grid .ui-field select, .dsk-grid .ui-field input:not([type=checkbox]):not([type=radio]) { height: 49px; }
+.dsk-grid .ui-field select, .dsk-grid .ui-field input:not([type=checkbox]):not([type=radio]) { height: 49px; vertical-align: top; }
 .dsk-grid > .wide { grid-column: 1 / -1; }
 .dsk-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
 .dsk-grid.five { grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr)); }
