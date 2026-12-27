@@ -6,7 +6,7 @@
 .dsk-bar p { margin: 0; flex: 1 1 300px; }
 .dsk .dsk-tabs { margin: 12px 0 30px; }
 .dsk-tabs a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-.dsk section { min-width: 0; }
+.dsk section { min-width: 0; } .dsk .ui-wrap > section { margin-top: 30px; }
 .dsk h3 { font-size: 1.05rem; margin: 22px 0 8px; }
 .dsk .ui-field { min-width: 0; margin: 0 0 16px; }
 .dsk .ui-field > .small { font-weight: 400; margin: 5px 0 0; color: var(--c-muted); }
@@ -21,6 +21,10 @@
 .dsk-short { max-width: 320px; }
 .dsk-mail textarea { min-height: 330px !important; } .dsk .anvil-role-dsk-mail, .dsk .anvil-role-dsk-mail textarea, .dsk textarea.anvil-role-dsk-mail { min-height: 330px; }
 .dsk .anvil-role-dsk-paste, .dsk textarea.anvil-role-dsk-paste { min-height: 260px; }
+
+/* Anvil's tick box hangs 20px to the left of its text: here both sit in one row */
+.dsk .anvil-role-px-check label { padding-left: 0; } .dsk .anvil-role-px-check input[type=checkbox] { position: static; margin: 3px 10px 0 0; }
+.dsk-hour .anvil-role-px-check input[type=checkbox], .dsk-clause .anvil-role-px-check input[type=checkbox] { margin-top: 0; }
 
 /* the desk */
 .dsk-head { margin-bottom: 26px; } .dsk-head .lead { max-width: 46em; margin: 0; }
@@ -37,7 +41,7 @@
 .dsk-hour { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; padding: 5px 0; border-top: 1px solid var(--c-line); }
 .anvil-role-dsk-hours > div > :first-child .dsk-hour { border-top: 0; }
 .dsk-hour a { flex: none; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; } .dsk-hour a[hidden] { display: none; }
-.dsk-hour > :first-child { flex: 1; min-width: 0; } .dsk-hour .anvil-role-px-check label { min-height: 44px; align-items: center; } .dsk-hour .anvil-role-px-check input { margin: 0 10px 0 0; }
+.dsk-hour > :first-child { flex: 1; min-width: 0; } .dsk-hour .anvil-role-px-check label { min-height: 44px; align-items: center; }
 .dsk-hour.done label { color: var(--c-muted); text-decoration: line-through; text-decoration-color: var(--c-line); }
 .dsk-more { border-top: 1px solid var(--c-line); padding: 8px 0; margin-top: 14px; } .dsk-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; } .dsk-more summary::before { content: "+"; width: 22px; color: var(--c-brand-text); font: 700 1.1rem/1 var(--font-mono); } .dsk-more[open] summary::before { content: "\2212"; }
 .dsk-count { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 9px 0; border-top: 1px solid var(--c-line); } .dsk-count b { font-size: .95rem; }
@@ -75,7 +79,7 @@
 /* clauses */
 .dsk-clause { border-top: 1px solid var(--c-line); padding: 4px 0; } .dsk-clause summary { min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; cursor: pointer; } .dsk-clause summary b { font: 600 1.05rem/1.3 var(--font-display); } .dsk-clause p { max-width: 68ch; margin: 0 0 10px; }
 .dsk-clause .fl, .dsk-clause .lw { font-size: .88rem; font-weight: 700; color: var(--c-accent-text); } .dsk-clause .lw { color: var(--c-muted); font-weight: 600; } .dsk-clause summary [hidden] { display: none; }
-.dsk-clause .anvil-role-px-check label { min-height: 44px; align-items: center; } .dsk-clause .anvil-role-px-check input { margin: 0 10px 0 0; }
+.dsk-clause .anvil-role-px-check label { min-height: 44px; align-items: center; }
 .anvil-role-dsk-clauses { margin-bottom: 34px; }
 .dsk-contract > section { margin-top: 40px; max-width: 860px; }
 .dsk-review { max-width: 680px; }

@@ -57,6 +57,13 @@ class Deal(DealTemplate):
         self._show_tool()
         px.title(TITLES[self.tab])
 
+    @handle("", "show")
+    def form_show(self, **event_args):
+        nav = self.dom_nodes["tabs"]   # on a phone the tabs scroll: bring the open one into sight
+        on = nav.querySelector(".on")
+        if on:
+            nav.scrollLeft = max(0, getattr(on, "offsetLeft") - getattr(nav, "offsetLeft") - 60)
+
     def _gone(self, why):
         self.gone_box.visible = True
         self.host.visible = self.draft_bar.visible = self.carry_bar.visible = False

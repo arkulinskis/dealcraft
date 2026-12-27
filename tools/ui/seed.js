@@ -41,10 +41,13 @@
       for (let i = 0; i < 2; i++) await step($$('.dcn-ask .q').find((b) => see(b) && !b.disabled), 'answer');
       await step(btn('Offer this package'), 'their answer');
       if (id === 'agency') break;
-      btn('Sign their offer').click(); await sleep(1500);
-      const sure = $$('.modal button').find((b) => see(b) && /Sign it/.test(b.textContent)); if (sure) { sure.click(); await sleep(1500); }
-      const hold = btn('Keep the deal'); if (hold) hold.click();
-      await until(() => see($('.dcn-verdict')), 'cards');
+      btn('Sign their offer').click();
+      let last = 0;   // the question before a bad deal and the last request come when they come: answer each as soon as it shows
+      await until(() => {
+        if (see($('.dcn-verdict'))) return true;
+        const b = $$('.modal button').find((x) => see(x) && /Sign it/.test(x.textContent)) || btn('Keep the deal');
+        if (b && Date.now() - last > 3000) { last = Date.now(); b.click(); }
+      }, 'cards', 60000);
     }
     // two real deals on the desk: one with a next step, one without
     window.UI_READY = false; location.hash = '#desk';
