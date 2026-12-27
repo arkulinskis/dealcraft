@@ -509,6 +509,8 @@ assert len(call("list_studio_docs")["items"]) == 1
 
 # ---------------------------------------------------------------------------------- the Deal Desk
 import app.deskmath as D  # noqa: E402
+_hour = D.hour_plan([{"id": "n1", "stage": "neg", "client": "", "work": "A new menu"}], "2026-12-27")   # the only deal, without a client name
+assert len(_hour) == 8 and [x["text"] for x in _hour if x["kind"] == "ask"][0].startswith("A new menu: "), _hour
 import app.clauses as CL  # noqa: E402
 
 # sums worked out by hand: 5% and 9.975% of 1,234.56 are 61.728 and 123.14736, each rounded to the cent

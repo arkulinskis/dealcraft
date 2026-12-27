@@ -384,7 +384,7 @@ def hour_plan(deals, day):
     while len([x for x in out if x["kind"] == "follow-up"]) < 2:
         put("follow-up", old[len([x for x in out if x["kind"] == "follow-up"])])
     if asked:
-        put("ask", "%s: ask %s for a yes, a no, or a date to decide" % (asked.get("client") or d.get("work") or "Your deal", _who(asked)), asked, "follow")
+        put("ask", "%s: ask %s for a yes, a no, or a date to decide" % (asked.get("client") or asked.get("work") or "Your deal", _who(asked)), asked, "follow")
     elif won:
         d = won[0]
         put("ask", "%s: ask %s who else has the same problem" % (d.get("client") or d.get("work") or "Your client", _who(d)), d, "deal")
@@ -480,6 +480,6 @@ def pattern(deals):
 def walk_sums(days):
     """The walk-in log added up. days = [{places, owners, trials, sold}] with number texts."""
     out = {"days": len(days)}
-    for k in ("places", "owners", "trials", "sold"):   # no generator inside a comprehension: Skulpt can't compile it
+    for k in ("places", "owners", "trials", "sold"):   # no generator in the value of a dict comprehension: Skulpt can't compile it
         out[k] = sum([int(d.get(k) or 0) for d in days])
     return out

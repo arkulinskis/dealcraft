@@ -149,7 +149,7 @@ def sentences(text):
 
 
 def _first(low, rules):
-    """The words of the first rule that this sentence meets, or None. (Loops, not a generator in a generator: Skulpt can't compile those.)"""
+    """The words of the first rule that this sentence meets, or None. (Plain loops: easy on the browser's Python.)"""
     for r in rules:
         hit = _match(low, r)
         if hit:
