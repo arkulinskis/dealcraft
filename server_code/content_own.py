@@ -50,7 +50,7 @@ def build(s):
     top = 50.0
     terms = [
         {"id": "price", "name": "Price", "short": "Price", "options": [("%s (%s)" % (money(p * (1 - off)), n if off else "full price"), top * (1 - off)) for n, off in STEPS]},
-        {"id": "extra", "name": extra[:1].upper() + extra[1:], "short": "Extra", "options": [("Free", -xc), ("At half its cost", -xc / 2.0), ("Not included", 0)]},
+        {"id": "extra", "name": extra[:1].upper() + extra[1:], "short": "Extra", "options": [("Extra for free", -xc), ("Extra at half its cost", -xc / 2.0), ("No extra", 0)]},
         {"id": "date", "name": "Finished", "short": "Date", "options": [("Two weeks earlier", -rc), ("One week earlier", -rc / 2.0), ("On the date you quoted", 0)]},
         {"id": "pay", "name": "Payment", "short": "Payment", "options": [("60 days after the invoice", 0), ("30 days after the invoice", 1), ("Half at the start", 2)]},
         {"id": "intro", "name": "An introduction", "short": "Introduction", "hidden": True, "base": 0, "options": [("None", 0), ("They introduce you to another client", 3)]},
