@@ -80,7 +80,7 @@ class Home(HomeTemplate):
         px.set_text(n["case_title"], c["title"])
         px.set_text(n["case_summary"], c["summary"])
         n["case_link"].setAttribute("href", "#cases/" + c["id"])
-        self._practice(d.get("check"), d.get("loop"))
+        self._practice(d.get("check"), d.get("loop"), d["desk"])
         self.honour_panel.items = [dict(h, compact=True) for h in d["honour"]]
         self.no_honour.visible = not d["honour"]
         self.honour_panel.visible = bool(d["honour"])
@@ -89,7 +89,12 @@ class Home(HomeTemplate):
         """The one next step, beside the member's last deal in 3D (or the example table before the first deal)."""
         n, t, nx = self.dom_nodes, d["table"], d.get("next")
         last, two = t["last"], ("#table", "The Deal Table")
-        if t["open"]:
+        k = d["desk"]
+        if k["due"] or k["none"]:
+            text = [state.plural(k["due"], "next step") + " due"] if k["due"] else []
+            text += [state.plural(k["none"], "deal") + " without a next step"] if k["none"] else []
+            go = ("Your desk first", " and ".join(text) + ".", "#desk", "Open your desk")
+        elif t["open"]:
             o = t["open"]
             go = ("You're still at the table with %s" % o["who"], "%s. %s left." % (o["title"], state.plural(o["left"], "move")), "#table/" + o["id"], "Go on")
         elif d["due"]:
@@ -121,9 +126,13 @@ class Home(HomeTemplate):
         n["table_val"].hidden = not t["played"]
         px.set_text(n["table_val"], "%d/%d" % (t["played"], t["hands"]))
 
-    def _practice(self, c, lp):
+    def _practice(self, c, lp, k):
         n = self.dom_nodes
         n["check_val"].hidden = not c
+        n["desk_val"].hidden = not k["open"]
+        if k["open"]:
+            px.set_text(n["desk_sub"], "%s without a next step, %d due" % (state.plural(k["none"], "deal"), k["due"]))
+            px.set_text(n["desk_val"], "%d open" % k["open"])
         if c:
             n["check_link"].setAttribute("href", "#check/" + c["code"])
             weak = (" · gaps: " + ", ".join(c["weak"])) if c.get("weak") else ""

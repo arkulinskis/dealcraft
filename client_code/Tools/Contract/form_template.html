@@ -1,0 +1,23 @@
+<div class="dsk-contract">
+  <div class="dsk-cols">
+    <div>
+      <h2>Look through a contract</h2>
+      <p class="ui-note"><i class="ic ic-lock"></i> The text stays in this browser tab. It isn&rsquo;t sent, and it isn&rsquo;t saved.</p>
+      <label class="ui-field"><span>Paste the contract</span><anvil-component type="TextArea" name="text_box" prop:role='["dsk-area", "dsk-paste"]'></anvil-component></label>
+      <div class="ui-row"><anvil-component type="Button" name="scan_button" prop:text="Look for these clauses" prop:role='["btn","btn-primary","ic-search"]'></anvil-component><anvil-component type="Button" name="clear_button" prop:text="Clear" prop:role='["btn","btn-ghost"]'></anvil-component></div>
+      <p class="small muted">It looks for words, sentence by sentence, in English. It doesn&rsquo;t understand the contract. It will miss clauses, and it will mark harmless ones. General information, not legal advice.</p>
+    </div>
+    <div role="status">
+      <h2 anvil:dom-node="r_head">What it finds</h2>
+      <p anvil:dom-node="r_text">Nothing yet. You can also read the clauses below without pasting anything.</p>
+      <anvil-component type="RepeatingPanel" name="found_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component>
+    </div>
+  </div>
+  <section>
+    <h2>Eighteen clauses in plain words</h2>
+    <p class="muted" anvil:dom-node="c_text"></p>
+    <anvil-component type="RepeatingPanel" name="clause_panel" prop:item_template="Dealcraft.Items.ClauseRow" prop:role='["dsk-clauses"]'></anvil-component>
+    <h3>Two rules worth knowing</h3>
+    <anvil-component type="RepeatingPanel" name="source_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component>
+  </section>
+</div>

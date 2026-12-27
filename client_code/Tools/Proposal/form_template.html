@@ -1,0 +1,47 @@
+<div class="dsk-prop">
+  <div class="dsk-form no-print">
+    <section>
+      <h2>For whom, and why</h2>
+      <div class="dsk-grid">
+        <label class="ui-field wide"><span>Title of the proposal</span><anvil-component type="TextBox" name="title_box" prop:placeholder="A website that takes orders"></anvil-component></label>
+        <label class="ui-field "><span>Client</span><anvil-component type="TextBox" name="client_box"></anvil-component></label>
+        <label class="ui-field "><span>Name of the person</span><anvil-component type="TextBox" name="contact_box"></anvil-component></label>
+      </div>
+      <label class="ui-field "><span>The problem, in their words</span><anvil-component type="TextArea" name="problem_box" prop:role='["dsk-area"]'></anvil-component></label>
+      <label class="ui-field "><span>What will be different</span><anvil-component type="TextArea" name="outcome_box" prop:role='["dsk-area"]'></anvil-component></label>
+      <label class="ui-field "><span>How you will both know that it worked</span><anvil-component type="TextArea" name="measure_box" prop:placeholder="30 orders a week come in online by June" prop:role='["dsk-area"]'></anvil-component></label>
+    </section>
+    <section>
+      <h2>Three prices</h2>
+      <p class="muted">Option B is the one you expect them to take. A is smaller, C does more. Change what they get, not only the number.</p>
+      <div class="dsk-days" anvil:name="days_row"><label class="ui-field "><span>Days of work for option B</span><anvil-component type="TextBox" name="days_box" prop:placeholder="10"></anvil-component></label><anvil-component type="Button" name="days_button" prop:text="Work out the price" prop:role='["btn","btn-sm"]'></anvil-component><p class="small muted" anvil:dom-node="days_note"></p></div>
+      <div class="dsk-opts"><div class="dsk-opt"><h3>Option A</h3><label class="ui-field "><span>Name</span><anvil-component type="TextBox" name="o1_name_box" prop:placeholder="The essentials"></anvil-component></label><label class="ui-field "><span>What is included, one per line</span><anvil-component type="TextArea" name="o1_what_box" prop:placeholder="One thing per line" prop:role='["dsk-area"]'></anvil-component></label><label class="ui-field "><span>Price</span><anvil-component type="TextBox" name="o1_price_box" prop:placeholder="$4,000"></anvil-component></label></div><div class="dsk-opt"><h3>Option B</h3><label class="ui-field "><span>Name</span><anvil-component type="TextBox" name="o2_name_box" prop:placeholder="The whole job"></anvil-component></label><label class="ui-field "><span>What is included, one per line</span><anvil-component type="TextArea" name="o2_what_box" prop:placeholder="Everything in A" prop:role='["dsk-area"]'></anvil-component></label><label class="ui-field "><span>Price</span><anvil-component type="TextBox" name="o2_price_box" prop:placeholder="$6,000"></anvil-component></label></div><div class="dsk-opt"><h3>Option C</h3><label class="ui-field "><span>Name</span><anvil-component type="TextBox" name="o3_name_box" prop:placeholder="The whole job, looked after"></anvil-component></label><label class="ui-field "><span>What is included, one per line</span><anvil-component type="TextArea" name="o3_what_box" prop:placeholder="Everything in B" prop:role='["dsk-area"]'></anvil-component></label><label class="ui-field "><span>Price</span><anvil-component type="TextBox" name="o3_price_box" prop:placeholder="$9,000"></anvil-component></label></div></div>
+      <label class="ui-field dsk-short"><span>Which one do you suggest?</span><anvil-component type="DropDown" name="best_box"></anvil-component></label>
+    </section>
+    <section>
+      <h2>Terms and tax</h2>
+      <div class="dsk-grid">
+        <label class="ui-field "><span>Paid at the start, %</span><anvil-component type="TextBox" name="deposit_box" prop:placeholder="50"></anvil-component></label>
+        <label class="ui-field "><span>Invoices paid within, days</span><anvil-component type="TextBox" name="days_pay_box" prop:placeholder="14"></anvil-component></label>
+        <label class="ui-field "><span>Prices valid for, days</span><anvil-component type="TextBox" name="valid_box" prop:placeholder="30"></anvil-component></label>
+        <label class="ui-field "><span>Start and dates</span><anvil-component type="TextBox" name="start_box" prop:placeholder="Start 1 March, ready in six weeks"></anvil-component></label>
+      </div>
+      <label class="ui-field "><span>Other terms, one per line</span><anvil-component type="TextArea" name="terms_box" prop:placeholder="Two rounds of changes are included, more cost $90 an hour" prop:role='["dsk-area"]'></anvil-component></label>
+      <p class="small muted">Tax lines are optional. Type the names and rates that apply to you: we don&rsquo;t know them. Each one is worked out on the price before tax.</p>
+      <div class="dsk-grid"><label class="ui-field "><span>First tax</span><anvil-component type="TextBox" name="tax1_name_box" prop:placeholder="VAT"></anvil-component></label><label class="ui-field "><span>Rate, %</span><anvil-component type="TextBox" name="tax1_rate_box" prop:placeholder="20"></anvil-component></label><label class="ui-field "><span>Second tax</span><anvil-component type="TextBox" name="tax2_name_box"></anvil-component></label><label class="ui-field "><span>Rate, %</span><anvil-component type="TextBox" name="tax2_rate_box"></anvil-component></label></div>
+    </section>
+    <section>
+      <h2>From you</h2>
+      <p class="small muted">Kept for your next proposal too.</p>
+      <div class="dsk-grid"><label class="ui-field "><span>Your name</span><anvil-component type="TextBox" name="name_box"></anvil-component></label><label class="ui-field "><span>Your business</span><anvil-component type="TextBox" name="business_box"></anvil-component></label><label class="ui-field "><span>How they reach you</span><anvil-component type="TextBox" name="reach_box" prop:placeholder="Email or phone"></anvil-component></label><label class="ui-field "><span>Currency</span><anvil-component type="TextBox" name="cur_box" prop:placeholder="$"></anvil-component></label></div>
+    </section>
+  </div>
+  <div class="dsk-side">
+    <div class="dsk-tools no-print">
+      <div class="ui-row"><anvil-component type="Button" name="print_button" prop:text="Print or save as PDF" prop:role='["btn","btn-primary","ic-print"]'></anvil-component><anvil-component type="Button" name="word_button" prop:text="Word file" prop:role='["btn","ic-download"]'></anvil-component><anvil-component type="Button" name="copy_button" prop:text="Copy as text" prop:role='["btn","ic-copy"]'></anvil-component></div>
+      <div class="ui-row"><anvil-component type="Button" name="sent_button" prop:text="I sent it" prop:role='["btn","btn-sm","ic-check"]'></anvil-component><anvil-component type="Button" name="example_button" prop:text="See an example" prop:role='["btn","btn-sm","btn-ghost"]'></anvil-component></div>
+      <div anvil:name="gaps_box"><p class="dsk-small-h">A buyer would miss</p><anvil-component type="RepeatingPanel" name="gaps_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component></div>
+    </div>
+    <article class="dsk-paper" anvil:dom-node="paper" aria-label="The proposal as they will see it"></article>
+  </div>
+</div>

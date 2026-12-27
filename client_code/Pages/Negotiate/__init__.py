@@ -9,8 +9,13 @@ PARTS = ["list_part", "brief_part", "play_part", "done_part", "locked_part"]
 SIZES = ["nothing", "a little", "something", "a lot"]
 
 
-def money(n, sign=False):
-    return "%s$%s" % ("-" if n < 0 else "+" if sign and n > 0 else "", "{:,}".format(abs(int(n))))
+_cur: dict = {"cur": "$"}   # the currency of the deal on the page (a person's own deal has its own)
+
+
+def money(n, sign=False, cur=None):
+    cur = cur or _cur["cur"]
+    s, minus = "{:,}".format(abs(int(n))), "-" if n < 0 else "+" if sign and n > 0 else ""
+    return "%s%s %s" % (minus, s, cur) if cur.isalpha() else "%s%s%s" % (minus, cur, s)
 
 
 def worth(rough, i):
@@ -46,6 +51,7 @@ class Negotiate(NegotiateTemplate):
 
     # ---- the list
     def _list(self):
+        _cur["cur"] = "$"
         self._show("list_part")
         d = anvil.server.call("get_tables")
         n = self.dom_nodes
@@ -62,7 +68,7 @@ class Negotiate(NegotiateTemplate):
             px.set_text(n["played_text"], "The number to bring down is what was left behind.%s" % (" You signed %s with nothing left on the table." % state.plural(clean, "deal") if clean else ""))
             self.played_panel.items = [{
                 "head": "%s, %s hand" % (r["title"], "first" if r["hand"] == "a" else "second"), "tone": "t-good" if r["deal"] and r["gain"] >= 0 and not r["left"] else "",
-                "text": ("Signed at %s against your alternative" % money(r["gain"], True) if r["deal"] else "Walked away") + (", %s left behind." % money(r["left"]) if r["left"] else ", nothing left behind.") +
+                "text": ("Signed at %s against your alternative" % money(r["gain"], True, r.get("cur")) if r["deal"] else "Walked away") + (", %s left behind." % money(r["left"], False, r.get("cur")) if r["left"] else ", nothing left behind.") +
                         (" Your question for next time: %s" % r["note"] if r["note"] else ""), "value": px.ago(r["finished"])} for r in rows]
         ex = d["example"]
         at = ex["presets"]["trade"]
@@ -74,6 +80,10 @@ class Negotiate(NegotiateTemplate):
     def _open(self):
         r = anvil.server.call("get_table", self.deal_id)
         n = self.dom_nodes
+        if r.get("setup"):   # your own buyer needs your numbers first
+            router.replace("deal", state.store_get("own_from") or "draft", "practise")
+            router.show()
+            return
         if not r.get("ok"):
             self._show("locked_part")
             px.set_text(n["l_title"], "That deal doesn't exist")
@@ -81,6 +91,7 @@ class Negotiate(NegotiateTemplate):
             self.l_join.visible = self.l_offer.visible = False
             return
         self.card, self.signed_in = r["card"], r["signed_in"]
+        _cur["cur"], self.unit = self.card.get("cur") or "$", self.card.get("unit") or 1000
         self.hands_done = r.get("hands_done") or []
         self._note = r.get("note") or ""
         px.title(self.card["title"])
@@ -108,6 +119,8 @@ class Negotiate(NegotiateTemplate):
         px.set_text(n["b_module"], "Read first: " + c["module_title"])
         n["b_module"].setAttribute("href", "#module/" + c["module"])
         px.set_text(n["b_note"], "Eight moves, about %d minutes. No clock.%s" % (c["minutes"], "" if self.signed_in else " Your result joins your account if you create one afterwards."))
+        px.set_text(n["b_assumed"], c.get("assumed") or "")
+        n["b_module"].hidden = bool(c.get("own"))
         mid = [(len(t["options"]) - 1) // 2 for t in c["term_list"]]
         self.brief_table.set({"terms": [{"name": t["short"], "mine": t["mine"], "at": mid[i]} for i, t in enumerate(c["term_list"])], "locked": True})
         self._show("brief_part")
@@ -330,12 +343,12 @@ class Negotiate(NegotiateTemplate):
         px.set_text(n["d_left"], money(b["left"]))
         px.set_text(n["d_asks"], "%d of %d" % (b["good_asks"], b["all_asks"]))
         last = run["offers"][-1]["pkg"]
-        scene, cards = [], []
+        scene, cards, never = [], [], -20 * self.unit
         for c in b["cards"]:
             at = c["got"] if c["got"] is not None else last[c["id"]]
             scene.append({"name": c["short"], "mine": c["mine"], "them": c["them"], "at": at, "better": c["better"]})
-            limit = min(c["them"]) <= -20000
-            say = "%s: worth %s to you and %s to them." % (c["options"][at], money(c["mine"][at]), money(c["them"][at]) if c["them"][at] > -20000 else "impossible")
+            limit = min(c["them"]) <= never
+            say = "%s: worth %s to you and %s to them." % (c["options"][at], money(c["mine"][at]), money(c["them"][at]) if c["them"][at] > never else "impossible")
             if c["better"] is not None and c["better"] != at:
                 j = c["better"]
                 say += " Better: %s, worth %s to you and %s to them." % (c["options"][j], money(c["mine"][j]), money(c["them"][j]))
@@ -364,6 +377,9 @@ class Negotiate(NegotiateTemplate):
         self.join_link.visible = not self.signed_in
         px.set_text(n["d_module"], "Read: " + run["deal"]["module_title"])
         n["d_module"].setAttribute("href", "#module/" + run["deal"]["module"])
+        if run["deal"].get("own"):   # back to the deal these numbers came from
+            px.set_text(n["d_module"], "Back to your deal")
+            n["d_module"].setAttribute("href", router.href("deal", state.store_get("own_from") or "draft", "practise"))
         self._show("done_part")
         if b["deal"] and not b["left"] and b["you"] >= 0:
             px.confetti()
@@ -372,7 +388,7 @@ class Negotiate(NegotiateTemplate):
         out, run = [], self.run
         for o, p in zip(run["offers"], b["path"]):
             words = ", ".join(c["options"][o["pkg"][c["id"]]][:1].lower() + c["options"][o["pkg"][c["id"]]][1:] for c in b["cards"] if not c["hidden"] or run["unlocked"])
-            out.append({"who": "You" if p["by"] == "you" else state.initials(who), "tone": p["by"], "text": words, "value": "you %s, them %s" % (money(p["you"], True), money(p["them"], True) if p["them"] > -20000 else "impossible")})
+            out.append({"who": "You" if p["by"] == "you" else state.initials(who), "tone": p["by"], "text": words, "value": "you %s, them %s" % (money(p["you"], True), money(p["them"], True) if p["them"] > -20 * self.unit else "impossible")})
         self.path_panel.items = out
 
     def _habits(self, b):
@@ -387,8 +403,8 @@ class Negotiate(NegotiateTemplate):
             out.append({"tone": "t-good", "head": "You traded", "text": "No package gave something away without another term moving your way or standing still."})
         if m["only_first"] >= 2:
             out.append({"tone": "t-bad", "head": "%d times you moved only the %s" % (m["only_first"], m["first_term"][:1].lower() + m["first_term"][1:]), "text": "On that term every dollar you give is a dollar they get. The other terms are where a deal grows."})
-        if m["biggest"] >= 5000:
-            out.append({"tone": "t-bad" if m["biggest"] >= 8000 else "", "head": "Your biggest single step was worth %s" % money(m["biggest"]), "text": "Big steps say there is more to come. Smaller ones, each smaller than the last, say you are near your limit."})
+        if m["biggest"] >= 5 * self.unit:
+            out.append({"tone": "t-bad" if m["biggest"] >= 8 * self.unit else "", "head": "Your biggest single step was worth %s" % money(m["biggest"]), "text": "Big steps say there is more to come. Smaller ones, each smaller than the last, say you are near your limit."})
         for e in b["events"]:
             real = e["kind"] == "limit"
             out.append({"tone": "t-good" if e["tested"] else "", "head": e["name"], "text": "\u201c%s\u201d %s %s" % (

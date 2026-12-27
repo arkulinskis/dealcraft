@@ -1,0 +1,45 @@
+<div class="dsk-pract">
+  <section class="dsk-nerve">
+    <div class="dsk-cols">
+      <div>
+        <h2>Say your price, then hold the silence</h2>
+        <p>Say the sentence once, out loud. Then say nothing. The habit to train: no explanation after the number.</p>
+        <blockquote class="dsk-line" anvil:dom-node="line"></blockquote>
+        <div class="dsk-grid"><label class="ui-field "><span>Your price</span><anvil-component type="TextBox" name="price_box" prop:placeholder="$6,000"></anvil-component></label><label class="ui-field "><span>Hold it for</span><anvil-component type="DropDown" name="goal_box"></anvil-component></label></div>
+      </div>
+      <div>
+        <div anvil:name="choose_box">
+          <p class="ui-note"><i class="ic ic-lock"></i> The microphone is used to measure how long you speak and how long you stay silent, and so you can listen back. The sound stays in this page&rsquo;s memory. It is never uploaded and is gone when you leave.</p>
+          <div class="ui-row"><anvil-component type="Button" name="mic_button" prop:text="Use the microphone" prop:role='["btn","btn-primary"]'></anvil-component><anvil-component type="Button" name="nomic_button" prop:text="Practise without it" prop:role='["btn"]'></anvil-component></div>
+          <p class="ui-error" role="alert" anvil:dom-node="mic_error"></p>
+        </div>
+        <div anvil:name="run_box" class="dsk-run">
+          <div class="dsk-meter" aria-hidden="true" anvil:dom-node="meter"><i></i></div>
+          <p class="dsk-clock" anvil:dom-node="clock">0.0 s</p>
+          <p anvil:dom-node="run_text" role="status"></p>
+          <div class="ui-row"><anvil-component type="Button" name="go_button" prop:text="Start" prop:role='["btn","btn-primary","btn-lg"]'></anvil-component><anvil-component type="Button" name="off_button" prop:text="Turn the microphone off" prop:role='["btn","btn-ghost","btn-sm"]'></anvil-component></div>
+        </div>
+      </div>
+    </div>
+    <div anvil:name="takes_box">
+      <h3>Your takes</h3>
+      <anvil-component type="RepeatingPanel" name="takes_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component>
+      <div class="ui-row" anvil:name="listen_row"><anvil-component type="Button" name="listen_button" prop:text="Listen to the last take" prop:role='["btn","btn-sm","ic-volume"]'></anvil-component><anvil-component type="Button" name="forget_button" prop:text="Delete the recording" prop:role='["btn","btn-sm","btn-ghost","ic-trash"]'></anvil-component></div>
+      <audio anvil:dom-node="audio" hidden></audio>
+    </div>
+    <p class="small muted">It compares loudness over time, nothing else. It can&rsquo;t hear words such as &ldquo;um&rdquo;, and it can&rsquo;t tell whether you feel calm. Listen, and judge that yourself.</p>
+    <anvil-component type="Timer" name="tick" prop:interval="0"></anvil-component>
+  </section>
+  <section class="dsk-buyer">
+    <h2>A buyer who wants 20% off</h2>
+    <p>They like your work. They also want 20% off, something for free, and an earlier date, all at once. You have eight moves at the Deal Table, with your own numbers. Afterwards both sides&rsquo; cards are turned over.</p>
+    <div class="dsk-grid four">
+      <label class="ui-field "><span>What could they ask for free?</span><anvil-component type="TextBox" name="extra_box" prop:placeholder="A training session"></anvil-component></label>
+      <label class="ui-field "><span>What does that cost you?</span><anvil-component type="TextBox" name="extra_cost_box" prop:placeholder="$400"></anvil-component></label>
+      <label class="ui-field "><span>What does two weeks earlier cost you?</span><anvil-component type="TextBox" name="rush_box" prop:placeholder="$600"></anvil-component></label>
+      <label class="ui-field "><span>Your lowest price</span><anvil-component type="TextBox" name="floor_box" prop:placeholder="$5,000"></anvil-component><span class="small muted">Left empty: 15% under your price</span></label>
+    </div>
+    <div class="ui-row"><anvil-component type="Button" name="meet_button" prop:text="Meet the buyer" prop:role='["btn","btn-primary","ic-arrow"]'></anvil-component><anvil-component type="Button" name="plan_button" prop:text="Work out the trades first" prop:role='["btn"]'></anvil-component></div>
+    <p class="small muted">The buyer is a script that follows fixed rules, not an AI and not a forecast. To run it, these numbers go to our server and stay in your practice history, which you can delete on your desk.</p>
+  </section>
+</div>

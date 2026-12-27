@@ -46,9 +46,23 @@
       const hold = btn('Keep the deal'); if (hold) hold.click();
       await until(() => see($('.dcn-verdict')), 'cards');
     }
+    // two real deals on the desk: one with a next step, one without
+    window.UI_READY = false; location.hash = '#desk';
+    await until(() => window.UI_READY && see($('.dsk-add')), 'desk');
+    for (const d of [['Larch Court Hotel and Conference Centre', 'Fresh bread every morning, seven days a week', '6,700'], ['Quill and Co', 'A new website', '9500']]) {
+      const n = $$('.dsk-row').length, f = $$('.dsk-add input');
+      f.forEach((x, i) => type(x, d[i]));
+      $('.dsk-add .anvil-role-btn button').click();
+      await until(() => $$('.dsk-row').length === n + 1, 'deal added');
+    }
+    const row = $$('.dsk-row').find((x) => /Larch/.test(x.textContent)), deal = row.querySelector('a.nm').getAttribute('href').split('/')[1], box = row.querySelector('.nx input');
+    type(box, 'Ask Marta if the proposal arrived'); box.blur();
+    await sleep(1500);
+    $$('.dsk-low .anvil-role-btn-primary button')[0].click();
+    await until(() => $$('.dsk-hour').length === 8, 'the selling hour');
     window.UI_READY = false; location.hash = '#home';
     await until(() => window.UI_READY && $('.hm-top h1'), 'home again');
-    window.SEED = { home: '#home', dealdone: '#table/roastery', dealplay: '#table/agency', deals: '#table' };
+    window.SEED = { home: '#home', deskdeal: '#deal/' + deal + '/deal', deskprop: '#deal/' + deal + '/proposal', deskfollow: '#deal/' + deal + '/follow', dealdone: '#table/roastery', dealplay: '#table/agency', deals: '#table' };
     return window.SEED;
   } catch (e) {
     return { error: String(e && e.message || e) };

@@ -35,16 +35,20 @@ PAGES = {
     "loop": ("user", "Deal Day"),
     "table": (None, "The Deal Table"),
     "prep": (None, "Your own deal"),
+    "desk": (None, "The Deal Desk"),
+    "deal": (None, "Your deal"),
+    "rate": (None, "Work out your day rate"),
+    "walkin": (None, "Walk into a restaurant and sell"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
 NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("study", "Review", "cards"),
        ("plan", "Plan", "calendar")]
-NAV_MORE = [("table", "Deal Table", "scale"), ("labs", "Labs", "flask"), ("library", "Library", "book")]
-GUEST_NAV = [("table", "Deal Table", "scale"), ("tracks", "Programs", "columns"), ("labs", "Labs", "flask"),
-             ("library", "Library", "book"), ("cases", "Cases", "alert")]
+NAV_MORE = [("desk", "Deal Desk", "briefcase"), ("table", "Deal Table", "scale"), ("labs", "Labs", "flask")]
+GUEST_NAV = [("tracks", "Programs", "columns"), ("table", "Deal Table", "scale"), ("desk", "Deal Desk", "briefcase"),
+             ("labs", "Labs", "flask"), ("library", "Library", "book")]
 APP_NAME = "Dealcraft"
-_r: dict = {"after": "", "listening": False}
+_r: dict = {"after": "", "listening": False, "turn": 0}
 
 
 def _form(name):
@@ -112,6 +116,18 @@ def _form(name):
     if name == "prep":
         from .Pages.Prep import Prep
         return Prep
+    if name == "desk":
+        from .Pages.Desk import Desk
+        return Desk
+    if name == "deal":
+        from .Pages.Deal import Deal
+        return Deal
+    if name == "rate":
+        from .Pages.Rate import Rate
+        return Rate
+    if name == "walkin":
+        from .Pages.WalkIn import WalkIn
+        return WalkIn
     from .Pages.Admin import Admin
     return Admin
 
@@ -147,7 +163,11 @@ def show():
         name, args = "home", []
     window.document.title = PAGES[name][1] + " · " + APP_NAME
     window.UI_READY = False
+    _r["turn"] += 1
+    turn = _r["turn"]
     page = _form(name)(args=args)
+    if turn != _r["turn"]:  # someone went on while this page was still loading: the newer page stays
+        return
     anvil.open_form(page)
     shell = getattr(page, "layout", None)
     if shell is not None and hasattr(shell, "refresh"):

@@ -1,0 +1,53 @@
+<anvil-form layout="Dealcraft.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="dcn dsk">
+
+      <div class="ui-wrap">
+        <div class="dsk-head"><h1>Your desk</h1><p class="lead" anvil:dom-node="lead"></p></div>
+        <div anvil:name="guest_box" class="dsk-guest">
+          <div class="ui-row"><a class="ui-btn primary lg" href="#deal/draft/deal" anvil:dom-node="g_go">Start with one deal</a><a class="ui-btn lg" href="#auth/signup">Create a free account</a></div>
+          <p class="small muted">Without an account one deal is kept in this browser. With one you get a page for ten.</p>
+        </div>
+        <div class="ui-note dsk-bar" anvil:name="draft_bar"><p>A deal from before you signed in is still in this browser.</p><anvil-component type="Button" name="claim_button" prop:text="Put it on my desk" prop:role='["btn","btn-primary","btn-sm"]'></anvil-component><a class="ui-btn sm" href="#deal/draft/deal">Look at it</a></div>
+        <section class="dsk-pipe">
+          <div class="dsk-pipe-head"><h2 anvil:dom-node="pipe_head"></h2><p class="muted" anvil:dom-node="pipe_text"></p></div>
+          <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="Dealcraft.Items.DeskRow" prop:role='["dsk-rows"]'></anvil-component>
+          <div class="dsk-add" anvil:name="add_box">
+            <label class="ui-field "><span>Client</span><anvil-component type="TextBox" name="add_client" prop:placeholder="The company or person"></anvil-component></label><label class="ui-field "><span>What you are selling</span><anvil-component type="TextBox" name="add_work" prop:placeholder="A new website"></anvil-component></label><label class="ui-field "><span>Price</span><anvil-component type="TextBox" name="add_price" prop:placeholder="$6,000"></anvil-component></label>
+            <anvil-component type="Button" name="add_button" prop:text="Add the deal" prop:role='["btn","btn-primary","ic-plus"]'></anvil-component>
+          </div>
+        </section>
+        <div class="dsk-cols dsk-low" anvil:name="member_box">
+          <section>
+            <h2>This week&rsquo;s selling hour</h2>
+            <p anvil:dom-node="hour_text"></p>
+            <anvil-component type="RepeatingPanel" name="hour_panel" prop:item_template="Dealcraft.Items.HourRow" prop:role='["dsk-hours"]'></anvil-component>
+            <div class="ui-row"><anvil-component type="Button" name="hour_button" prop:text="Fill the list from my deals" prop:role='["btn","btn-primary"]'></anvil-component><anvil-component type="Button" name="clock_button" prop:text="Start one hour" prop:role='["btn","btn-sm","ic-clock"]'></anvil-component><span class="dsk-clock small" anvil:dom-node="clock" role="timer"></span></div>
+            <details class="dsk-more"><summary>How the list is made</summary><p class="small muted">Five messages go to leads and conversations, the quietest first. Two follow-ups go to the proposals that have waited longest. The ask goes to a deal you are negotiating, or to a client you won. Lines without a deal are filled with somebody new. A tick notes today as the day you were last in touch. Each week starts with an empty list.</p></details>
+            <anvil-component type="Timer" name="tick" prop:interval="0"></anvil-component>
+          </section>
+          <section>
+            <h2>Won and lost</h2>
+            <p anvil:dom-node="pat_text"></p>
+            <div anvil:name="pat_box" class="dsk-pat">
+              <p class="dsk-warn" anvil:dom-node="pat_few"></p>
+              <h3>Where they came from</h3><anvil-component type="RepeatingPanel" name="source_panel" prop:item_template="Dealcraft.Items.CountRow" prop:role='["dsk-counts"]'></anvil-component>
+              <h3>Why you lost</h3><anvil-component type="RepeatingPanel" name="lost_panel" prop:item_template="Dealcraft.Items.CountRow" prop:role='["dsk-counts"]'></anvil-component>
+              <h3>Why you won</h3><anvil-component type="RepeatingPanel" name="won_panel" prop:item_template="Dealcraft.Items.CountRow" prop:role='["dsk-counts"]'></anvil-component>
+            </div>
+            <details class="dsk-more" anvil:name="closed_box"><summary anvil:dom-node="closed_head"></summary><anvil-component type="RepeatingPanel" name="closed_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component></details>
+          </section>
+        </div>
+        <section class="dsk-also">
+          <h2>Around the deal</h2>
+          <p><a href="#rate">Work out your day rate</a>, <a href="#walkin">walk into a restaurant and sell</a>, or <a href="#prep">plan the trades of a negotiation</a>.</p>
+        </section>
+        <details class="dsk-more" anvil:name="data_box"><summary>Your data on this desk</summary>
+          <p>Only you can open these deals. There is no page where we, or anyone else, can read them. Download everything, or delete it, whenever you like.</p>
+          <anvil-component type="CheckBox" name="carry_box" prop:text="Type once: use a deal&rsquo;s details in the proposal, the practice and the follow-ups" prop:role='["px-check"]'></anvil-component>
+          <div class="ui-row"><anvil-component type="Button" name="csv_button" prop:text="Download for a spreadsheet" prop:role='["btn","btn-sm","ic-download"]'></anvil-component><anvil-component type="Button" name="json_button" prop:text="Download everything" prop:role='["btn","btn-sm","ic-download"]'></anvil-component><anvil-component type="Button" name="erase_button" prop:text="Delete my whole desk" prop:role='["btn","btn-sm","btn-danger","ic-trash"]'></anvil-component></div>
+        </details>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -52,6 +52,11 @@ class Admin(AdminTemplate):
         from ...Dialogs.ItemSales import ItemSales
         alert(ItemSales(), buttons=[], role="app-dialog", large=True)
 
+    @handle("case_button", "click")
+    def case_button_click(self, **event_args):
+        from ...Dialogs.CaseForm import CaseForm
+        alert(CaseForm(), buttons=[], role="app-dialog", large=True)
+
     @handle("plans_button", "click")
     def plans_button_click(self, **event_args):
         from ...Dialogs.PlanAdmin import PlanAdmin

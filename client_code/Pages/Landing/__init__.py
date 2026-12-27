@@ -83,7 +83,7 @@ class Landing(LandingTemplate):
 
     def _price(self):
         s = lifetime.status()
-        px.set_text(self.dom_nodes["faq_price"], "One payment, once, adds the other Deal Table opponents. There is no subscription, and what you earn stays yours either way."
+        px.set_text(self.dom_nodes["faq_price"], "One payment, once, adds the other Deal Table opponents and room for 30 open deals. There is no subscription, and what you earn stays yours either way."
                     if s.get("gate") else "What you earn stays yours.")
 
     @handle("code_box", "pressed_enter")

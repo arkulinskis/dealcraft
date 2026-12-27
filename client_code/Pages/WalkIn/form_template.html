@@ -1,0 +1,30 @@
+<anvil-form layout="Dealcraft.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="dcn dsk">
+
+      <div class="ui-wrap">
+        <h1>Walk into a restaurant and sell</h1>
+        <p class="lead">What to say from the door to the goodbye, and a log for the days you do it. Type two things and the script uses your words.</p>
+        <div class="dsk-grid dsk-two"><label class="ui-field "><span>Your first name</span><anvil-component type="TextBox" name="name_box" prop:placeholder="Sam"></anvil-component></label><label class="ui-field "><span>What it does for a restaurant, in one plain sentence</span><anvil-component type="TextBox" name="does_box" prop:placeholder="it lets guests book a table without a phone call"></anvil-component></label></div>
+        <anvil-component type="RepeatingPanel" name="script_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component>
+        <section><h2>When they say</h2><anvil-component type="RepeatingPanel" name="answers_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component></section>
+        <p class="small muted">A starting point to change, not a proven formula. Keep what works in your street and cross out the rest.</p>
+        <section anvil:name="case_box" class="dsk-case">
+          <h2 anvil:dom-node="case_title"></h2>
+          <div anvil:dom-node="case_body"></div>
+        </section>
+        <section class="dsk-log">
+          <h2>Your log, day by day</h2>
+          <p class="muted" anvil:dom-node="log_text"></p>
+          <a class="ui-btn primary" href="#auth/signup" anvil:name="join_link">Create a free account to keep a log</a>
+          <div anvil:name="log_box">
+            <div class="dsk-grid five"><label class="ui-field "><span>Day</span><anvil-component type="TextBox" name="day_box"></anvil-component></label><label class="ui-field "><span>Places you walked into</span><anvil-component type="TextBox" name="places_box"></anvil-component></label><label class="ui-field "><span>Owners you spoke to</span><anvil-component type="TextBox" name="owners_box"></anvil-component></label><label class="ui-field "><span>Said they would try it</span><anvil-component type="TextBox" name="trials_box"></anvil-component></label><label class="ui-field "><span>Paid</span><anvil-component type="TextBox" name="sold_box"></anvil-component></label></div>
+            <div class="dsk-cols"><label class="ui-field "><span>What did you learn?</span><anvil-component type="TextArea" name="learned_box" prop:placeholder="The owner is only there after 3" prop:role='["dsk-area"]'></anvil-component></label><label class="ui-field "><span>What will you change tomorrow?</span><anvil-component type="TextArea" name="tomorrow_box" prop:placeholder="Ask for the booking book first" prop:role='["dsk-area"]'></anvil-component></label></div>
+            <anvil-component type="Button" name="save_button" prop:text="Save the day" prop:role='["btn","btn-primary"]'></anvil-component>
+            <anvil-component type="RepeatingPanel" name="days_panel" prop:item_template="Dealcraft.Items.WalkRow" prop:role='["dsk-days-list"]'></anvil-component>
+          </div>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

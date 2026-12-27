@@ -9,8 +9,9 @@
 PRICE = 39
 APP_NAME = "Dealcraft"
 FREE = ["All eight programs, drills, exams and certificates", "Labs, case files, the Library, Pitch Clinic and Deal Day",
-        "Two Deal Table deals, two hands each", "Your own deal: the planner for a real negotiation"]
+        "Two Deal Table deals, two hands each, and a buyer for your own numbers", "Your own deal: the planner for a real negotiation",
+        "The Deal Desk: ten open deals, proposals, follow-ups, contract check, reviews, day rate"]
 PAID = ["Four more Deal Table opponents: software, distribution, buying and construction",
-        "A second hand at each of them, with other interests behind it"]
+        "A second hand at each of them, with other interests behind it", "Room for 30 open deals on the Deal Desk instead of ten"]
 CAPS = {}
 FREE_CAPS = {}

@@ -8,6 +8,7 @@ is flagged is_demo=True, so remove() deletes exactly what load() added.
 """
 import datetime as dt
 
+import anvil.tables as tables
 from anvil.tables import app_tables
 
 from . import common as C
@@ -34,10 +35,23 @@ def state():
 def ensure_loaded():
     """Call from the app's main data callables: loads the demo once, unless an admin removed it."""
     if state() == "never":
-        load()
+        _first_load()
 
 
+@tables.in_transaction
+def _first_load():
+    """Two first visits at the same moment: the one that saves second is tried again, sees the data and adds nothing."""
+    if state() == "never":
+        _load()
+
+
+@tables.in_transaction
 def load():
+    """Admin -> Demo data: replace the examples, all or nothing."""
+    return _load()
+
+
+def _load():
     from . import Curriculum as K
     remove(remember=False)
     now = C.now()

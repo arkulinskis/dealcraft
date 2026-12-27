@@ -1,0 +1,23 @@
+<div class="dsk-follow">
+  <div class="dsk-cols">
+    <div>
+      <h2>No reply after the quote</h2>
+      <p anvil:dom-node="lead"></p>
+      <anvil-component type="RepeatingPanel" name="list_panel" prop:item_template="Dealcraft.Items.DraftPick" prop:role='["dsk-picks"]'></anvil-component>
+    </div>
+    <div>
+      <p class="muted" anvil:dom-node="why"></p>
+      <label class="ui-field "><span>Subject</span><anvil-component type="TextBox" name="subject_box"></anvil-component></label>
+      <label class="ui-field"><span>Message</span><anvil-component type="TextArea" name="body_box" prop:role='["dsk-area", "dsk-mail"]'></anvil-component></label>
+      <p class="dsk-warn" anvil:dom-node="open" role="status"></p>
+      <div class="ui-row"><anvil-component type="Button" name="copy_button" prop:text="Copy the message" prop:role='["btn","btn-primary","ic-copy"]'></anvil-component><anvil-component type="Button" name="sent_button" prop:text="I sent it" prop:role='["btn","ic-check"]'></anvil-component></div>
+      <p class="small muted">Dealcraft never sends anything. &ldquo;I sent it&rdquo; only writes the next step and its date on your deal.</p>
+    </div>
+  </div>
+  <section class="dsk-law">
+    <h2>May you send it?</h2>
+    <p>A follow-up on a quote somebody asked you for is ordinary business. It can still count as a commercial message, and then rules apply. Keep it to the quote, say who you are, and stop when they say stop.</p>
+    <anvil-component type="RepeatingPanel" name="law_panel" prop:item_template="Dealcraft.Items.TableLine" prop:role='["dcn-lines"]'></anvil-component>
+    <p class="small muted">Read on 27 December 2026. A short summary, not legal advice. Each country has its own details, so ask a lawyer before you write to a whole list.</p>
+  </section>
+</div>

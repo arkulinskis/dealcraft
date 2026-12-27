@@ -28,11 +28,13 @@ from . import common as C
 from . import Curriculum as K
 from . import Learning as L
 from . import Lifetime
+from . import content_own
 from .content_tables import DEALS, DEAL_BY_ID, EXAMPLE
 
 TURNS, TIME, RECIPROCITY, FLOOR = 8, 0.06, 0.5, 0.08
 XP_DEAL = 30
 SESSION_KEY = "deal_table"
+OWN, OWN_KEPT = "own", 20   # the person's own buyer (#table/own); so many practice runs of it are kept
 EPS = 1e-6
 RULES = [
     "Each side adds up what every term is worth to it, and signs nothing below its own walk-away.",
@@ -44,8 +46,14 @@ RULES = [
 
 
 # ------------------------------------------------------------------------------------------- arithmetic
-def _dollars(x):
-    return int(round(x * 1000))
+def _dollars(x, d=None):
+    """Units -> whole dollars. A unit is $1,000, except in a person's own deal (content_own.py), where it is a fiftieth of the price."""
+    return int(round(x * (d or {}).get("unit", 1000)))
+
+
+def deal_of(st):
+    """The deal a run is about: one of DEALS, or the person's own, built again from the numbers kept in the run."""
+    return content_own.build(st["own"]) if st["deal"] == OWN else DEAL_BY_ID[st["deal"]]
 
 
 def _base(t):
@@ -115,12 +123,12 @@ def counter(deal, hand, pkg, demand, unlocked):
 
 
 # ------------------------------------------------------------------------------------------- one deal, as a plain dict
-def new_state(deal_id, hand):
-    d = DEAL_BY_ID[deal_id]
+def new_state(deal_id, hand, own=None):
+    d = content_own.build(own) if deal_id == OWN else DEAL_BY_ID[deal_id]
     h = d["hands"][hand]
     opening = {t["id"]: h["open"].get(t["id"], _base(t)) for t in d["terms"]}
     demand = surplus(d, hand, opening)[1]
-    return {"deal": deal_id, "hand": hand, "stage": "play", "turn": 0, "demand": demand, "first": demand, "best": None, "unlocked": False,
+    return {"deal": deal_id, "hand": hand, "own": own, "stage": "play", "turn": 0, "demand": demand, "first": demand, "best": None, "unlocked": False,
             "asked": [], "tested": [], "offers": [{"by": "them", "pkg": opening, "turn": 0}], "result": None, "nibble": None}
 
 
@@ -130,13 +138,13 @@ def _spent(st):
 
 def _event(st):
     """The latest thing they said that may be a tactic, if one came up at this point or earlier."""
-    evs = DEAL_BY_ID[st["deal"]]["hands"][st["hand"]].get("events") or []
+    evs = deal_of(st)["hands"][st["hand"]].get("events") or []
     seen = [i for i, e in enumerate(evs) if e["at"] <= st["turn"]]
     return (seen[-1], evs[seen[-1]]) if seen else (None, None)
 
 
 def play_ask(st, ask_id):
-    d = DEAL_BY_ID[st["deal"]]
+    d = deal_of(st)
     a = next((x for x in d["asks"] if x["id"] == ask_id), None)
     if a is None:
         return "That question isn't part of this deal."
@@ -170,7 +178,7 @@ def clean_package(d, st, pkg):
 
 
 def play_offer(st, pkg):
-    d, hand = DEAL_BY_ID[st["deal"]], st["hand"]
+    d, hand = deal_of(st), st["hand"]
     if st["stage"] != "play":
         return "The talking is over."
     if _spent(st) <= 0:
@@ -197,7 +205,7 @@ def play_offer(st, pkg):
 def _agree(st, pkg, how):
     st["how"] = how
     st["result"] = {"deal": True, "pkg": pkg, "extra_me": 0, "extra_them": 0}
-    st["stage"] = "nibble" if DEAL_BY_ID[st["deal"]]["hands"][st["hand"]].get("nibble") else "done"
+    st["stage"] = "nibble" if deal_of(st)["hands"][st["hand"]].get("nibble") else "done"
 
 
 def play_accept(st):
@@ -217,7 +225,7 @@ def play_walk(st):
 
 def trade_step(st):
     """The step you ask for in return for the extra: one option your way on the nibble's term, or None at the end of its rail."""
-    d = DEAL_BY_ID[st["deal"]]
+    d = deal_of(st)
     n = d["hands"][st["hand"]].get("nibble")
     t = next(x for x in d["terms"] if x["id"] == n["term"])
     i = st["result"]["pkg"][t["id"]]
@@ -231,7 +239,7 @@ def play_nibble(st, choice):
         return "There is nothing left to answer."
     if choice not in ("give", "hold", "trade"):
         return "Choose one of the three answers."
-    d, hand = DEAL_BY_ID[st["deal"]], st["hand"]
+    d, hand = deal_of(st), st["hand"]
     n, r = d["hands"][hand]["nibble"], dict(st["result"])
     out = choice
     if choice == "give":
@@ -252,12 +260,12 @@ def play_nibble(st, choice):
 # ------------------------------------------------------------------------------------------- what the page may see
 def deal_card(d):
     return {"id": d["id"], "title": d["title"], "who": d["who"], "role": d["role"], "minutes": d["minutes"], "setup": d["setup"], "you": d["you"],
-            "free": d["free"], "guest": d["guest"], "terms": len(d["terms"]) - 1}
+            "free": d["free"], "guest": d["guest"], "terms": len(d["terms"]) - 1, "own": bool(d.get("own")), "cur": d.get("cur") or "$", "unit": d.get("unit", 1000), "assumed": d.get("note") or ""}
 
 
-def _term_public(t):
+def _term_public(t, d):
     return {"id": t["id"], "name": t["name"], "short": t["short"], "hidden": bool(t.get("hidden")), "base": _base(t),
-            "options": [o[0] for o in t["options"]], "mine": [_dollars(o[1]) for o in t["options"]]}
+            "options": [o[0] for o in t["options"]], "mine": [_dollars(o[1], d) for o in t["options"]]}
 
 
 def rough(values):
@@ -276,7 +284,7 @@ def _rough_known(values):
 
 
 def public(st):
-    d, hand = DEAL_BY_ID[st["deal"]], st["hand"]
+    d, hand = deal_of(st), st["hand"]
     h = d["hands"][hand]
     module = K.MODULES.get(d["module"])
     asks = [{"id": a["id"], "q": a["q"], "asked": a["id"] in st["asked"], "answer": h["answers"][a["id"]] if a["id"] in st["asked"] else "",
@@ -286,10 +294,10 @@ def public(st):
         if a["id"] in st["asked"]:
             for tid in a["terms"]:
                 known[tid] = _rough_known(h["them"][tid])
-    out = {"deal": dict(deal_card(d), alternative=d["alternative"], walk=_dollars(d["walk"]), module=d["module"], module_title=module["title"] if module else ""),
+    out = {"deal": dict(deal_card(d), alternative=d["alternative"], walk=_dollars(d["walk"], d), module=d["module"], module_title=module["title"] if module else ""),
            "hand": hand, "intro": h["intro"], "stage": st["stage"], "turn": st["turn"], "turns": TURNS, "left": _spent(st), "unlocked": st["unlocked"],
-           "terms": [_term_public(t) for t in terms_of(d, st["unlocked"])], "asks": asks, "known": known, "how": st.get("how"),
-           "offers": [{"by": o["by"], "turn": o["turn"], "pkg": o["pkg"], "mine": _dollars(mine(d, o["pkg"]) - d["walk"])} for o in st["offers"]],
+           "terms": [_term_public(t, d) for t in terms_of(d, st["unlocked"])], "asks": asks, "known": known, "how": st.get("how"),
+           "offers": [{"by": o["by"], "turn": o["turn"], "pkg": o["pkg"], "mine": _dollars(mine(d, o["pkg"]) - d["walk"], d)} for o in st["offers"]],
            "event": None, "nibble": None}
     i, e = _event(st)
     if e is not None and st["stage"] == "play":
@@ -299,7 +307,7 @@ def public(st):
     if st["stage"] == "nibble":
         n = h["nibble"]
         t, j = trade_step(st)
-        out["nibble"] = {"line": n["line"], "cost": _dollars(n["cost"]),
+        out["nibble"] = {"line": n["line"], "cost": _dollars(n["cost"], d),
                          "trade": ("%s: %s" % (t["name"], t["options"][j][0])) if j is not None else ""}
     if st["stage"] == "done":
         out["debrief"] = debrief(st)
@@ -308,7 +316,7 @@ def public(st):
 
 def _moves(st):
     """What your own offers looked like, counted: price only, gifts without a return, the biggest single step."""
-    d = DEAL_BY_ID[st["deal"]]
+    d = deal_of(st)
     seq = [o["pkg"] for o in st["offers"] if o["by"] == "you"]
     first = d["terms"][0]["id"]
     gifts, only_first, big = 0, 0, 0.0
@@ -320,11 +328,11 @@ def _moves(st):
         if [t["id"] for t in ch] == [first]:
             only_first += 1
         big = max(big, -sum(diff))
-    return {"offers": len(seq), "gifts": gifts, "only_first": only_first, "biggest": _dollars(big), "first_term": d["terms"][0]["name"]}
+    return {"offers": len(seq), "gifts": gifts, "only_first": only_first, "biggest": _dollars(big, d), "first_term": d["terms"][0]["name"]}
 
 
 def debrief(st):
-    d, hand = DEAL_BY_ID[st["deal"]], st["hand"]
+    d, hand = deal_of(st), st["hand"]
     h, r = d["hands"][hand], st["result"]
     you, they = 0.0, 0.0
     if r["deal"]:
@@ -361,29 +369,29 @@ def debrief(st):
                 missed = {"id": a["id"], "q": a["q"], "answer": h["answers"][a["id"]], "gain": gain,
                           "terms": [t["name"] for t in d["terms"] if t["id"] in a["terms"]]}
         if missed:
-            missed["gain"] = _dollars(most) if r["deal"] else 0
+            missed["gain"] = _dollars(most, d) if r["deal"] else 0
     cards = []
     for t in d["terms"]:
         v = h["them"][t["id"]]
         cards.append({"id": t["id"], "name": t["name"], "short": t["short"], "hidden": bool(t.get("hidden")), "options": [o[0] for o in t["options"]],
-                      "mine": [_dollars(o[1]) for o in t["options"]], "them": [_dollars(x) for x in v],
+                      "mine": [_dollars(o[1], d) for o in t["options"]], "them": [_dollars(x, d) for x in v],
                       "got": r["pkg"][t["id"]] if r["deal"] else None, "better": top[0][t["id"]] if top else None,
                       "together": len(v) > 1 and v[-1] > v[0] and t["options"][-1][1] > t["options"][0][1]})
     # the outer edge: for each value to them, the best you could have had (drawn as the line in the chart)
     edge, best = [], None
     for p, m, th in sorted(every, key=lambda x: (-x[2], -x[1])):
         if m >= -EPS and th >= -EPS and (best is None or m > best + EPS):
-            edge.append([_dollars(th), _dollars(m)])
+            edge.append([_dollars(th, d), _dollars(m, d)])
             best = m
-    path = [{"by": o["by"], "turn": o["turn"], "you": _dollars(surplus(d, hand, o["pkg"])[0]), "them": _dollars(surplus(d, hand, o["pkg"])[1])} for o in st["offers"]]
+    path = [{"by": o["by"], "turn": o["turn"], "you": _dollars(surplus(d, hand, o["pkg"])[0], d), "them": _dollars(surplus(d, hand, o["pkg"])[1], d)} for o in st["offers"]]
     events = [{"name": e["name"], "kind": e["kind"], "line": e["line"], "lesson": e["lesson"], "probe": e["probe"], "tested": i in st["tested"]}
               for i, e in enumerate(h.get("events") or []) if e["at"] <= st["turn"]]
     n = h.get("nibble")
-    return {"deal": r["deal"], "you": _dollars(you), "them": _dollars(they), "joint": _dollars(you + they), "joint_best": _dollars(joint), "left": _dollars(left),
+    return {"deal": r["deal"], "you": _dollars(you, d), "them": _dollars(they, d), "joint": _dollars(you + they, d), "joint_best": _dollars(joint, d), "left": _dollars(left, d),
             "zone": bool(good), "zone_visible": visible, "cards": cards, "missed": missed, "edge": edge, "path": path, "events": events, "moves": _moves(st),
-            "walk": _dollars(d["walk"]), "limit": _dollars(h["limit"]), "better_you": _dollars(top[1]) if top else None,
+            "walk": _dollars(d["walk"], d), "limit": _dollars(h["limit"], d), "better_you": _dollars(top[1], d) if top else None,
             "good_asks": sum(1 for a in d["asks"] if a["terms"] and a["id"] in st["asked"]), "all_asks": sum(1 for a in d["asks"] if a["terms"]),
-            "nibble": {"line": n["line"], "answer": st["nibble"], "cost": _dollars(n["cost"])} if n and st["nibble"] else None,
+            "nibble": {"line": n["line"], "answer": st["nibble"], "cost": _dollars(n["cost"], d)} if n and st["nibble"] else None,
             "result_pkg": r["pkg"]}
 
 
@@ -429,13 +437,21 @@ def _current(me, d):
     return (rows[0], dict(rows[0]["state"])) if rows else (None, None)
 
 
+def _find(me, deal_id):
+    """A deal by its id; the person's own one only when they have a run of it."""
+    if deal_id == OWN:
+        _row, st = _current(me, {"id": OWN})
+        return deal_of(st) if st else None
+    return DEAL_BY_ID.get(deal_id) if isinstance(deal_id, str) else None
+
+
 def _claim(me):
     """A deal played before signing up joins the account, once."""
     st = _sess()
     if me is None or not st:
         return
     _keep(None)
-    if st["deal"] not in DEAL_BY_ID or (st["stage"] == "play" and st["turn"] == 0) or _runs(me, st["deal"]):
+    if (st["deal"] != OWN and st["deal"] not in DEAL_BY_ID) or (st["stage"] == "play" and st["turn"] == 0) or _runs(me, st["deal"]):
         return
     row = app_tables.deal_runs.add_row(user=me, deal=st["deal"], hand=st["hand"], state=st, started=C.now(), finished=None, outcome=None,
                                        gain=None, left=None, note="", is_demo=False)
@@ -474,37 +490,53 @@ def get_tables():
         x["open_run"] = any(r["deal"] == d["id"] and not r["finished"] for r in rows)
         x["locked"] = bool(me is not None and _allowed(me, d))
         out.append(x)
-    played = [{"id": r["deal"], "title": DEAL_BY_ID[r["deal"]]["title"], "hand": r["hand"], "deal": r["outcome"] == "deal", "gain": int(r["gain"] or 0),
-               "left": int(r["left"] or 0), "note": r["note"] or "", "finished": C.iso(r["finished"])} for r in rows if r["finished"] and r["deal"] in DEAL_BY_ID][:8]
+    played = [{"id": r["deal"], "title": "Your own buyer" if r["deal"] == OWN else DEAL_BY_ID[r["deal"]]["title"], "cur": ((r["state"] or {}).get("own") or {}).get("cur") or "$", "hand": r["hand"], "deal": r["outcome"] == "deal", "gain": int(r["gain"] or 0),
+               "left": int(r["left"] or 0), "note": r["note"] or "", "finished": C.iso(r["finished"])} for r in rows if r["finished"] and (r["deal"] in DEAL_BY_ID or r["deal"] == OWN)][:8]
     return {"deals": out, "signed_in": me is not None, "rules": RULES, "example": example(), "played": played}
 
 
 @anvil.server.callable
 def get_table(deal_id):
     """One deal: the newest run if there is one, else the briefing."""
-    d = DEAL_BY_ID.get(deal_id)
-    if d is None:
-        return C.fail("That deal doesn't exist.")
     me = C.me()
     _claim(me)
+    d = _find(me, deal_id)
+    if d is None:
+        return dict(C.fail("Your own buyer needs your numbers first." if deal_id == OWN else "That deal doesn't exist."), setup=deal_id == OWN)
     why = _allowed(me, d)
     row, st = _current(me, d)
     if why and st is None:
         return C.ok(locked=True, why=why, card=deal_card(d), signed_in=me is not None, run=None, rules=RULES)
     module = K.MODULES.get(d["module"])
     hands = sorted({r["hand"] for r in _runs(me, deal_id) if r["finished"]}) if me is not None else []
-    return C.ok(locked=False, card=dict(deal_card(d), alternative=d["alternative"], walk=_dollars(d["walk"]), module=d["module"], module_title=module["title"] if module else "",
-                                        term_list=[_term_public(t) for t in terms_of(d, False)]),
+    return C.ok(locked=False, card=dict(deal_card(d), alternative=d["alternative"], walk=_dollars(d["walk"], d), module=d["module"], module_title=module["title"] if module else "",
+                                        term_list=[_term_public(t, d) for t in terms_of(d, False)]),
                 signed_in=me is not None, run=public(st) if st else None, note=(row["note"] or "") if row is not None else "", hands_done=hands, rules=RULES)
 
 
 @anvil.server.callable
-def start_table(deal_id, hand="a"):
-    """Sit down at the table. Hand b (the same deal with other interests) opens once hand a is finished."""
-    d = DEAL_BY_ID.get(deal_id)
-    if d is None or hand not in ("a", "b"):
-        return C.fail("That deal doesn't exist.")
+def start_table(deal_id, hand="a", own=None):
+    """Sit down at the table. Hand b (the same deal with other interests) opens once hand a is finished.
+    deal_id "own": a buyer for the person's own numbers (own = the spec; without it the numbers of the last run)."""
     me = C.me()
+    if hand not in ("a", "b"):
+        return C.fail("That deal doesn't exist.")
+    spec = None
+    if deal_id == OWN:
+        if own is None:
+            _row, last = _current(me, {"id": OWN})
+            spec = last["own"] if last else None
+        else:
+            spec, err = content_own.clean_spec(own)
+            if err:
+                return C.fail(err)
+        if spec is None:
+            return C.fail("Type your numbers first.")
+        d = content_own.build(spec)
+    else:
+        d = DEAL_BY_ID.get(deal_id) if isinstance(deal_id, str) else None
+    if d is None:
+        return C.fail("That deal doesn't exist.")
     why = _allowed(me, d)
     if why:
         return C.fail(why)
@@ -515,12 +547,13 @@ def start_table(deal_id, hand="a"):
             return C.fail("Create a free account to play the second hand.")
         if not any(r["finished"] for r in _runs(me, deal_id)):
             return C.fail("Finish the first hand of this deal first.")
-    st = new_state(deal_id, hand)
+    st = new_state(deal_id, hand, spec)
     if me is None:
         _keep(st)
     else:
-        for r in _runs(me, deal_id):
-            if not r["finished"]:
+        runs = _runs(me, deal_id)
+        for r in runs:
+            if not r["finished"] or deal_id == OWN and r in runs[OWN_KEPT:]:
                 r.delete()
         app_tables.deal_runs.add_row(user=me, deal=deal_id, hand=hand, state=st, started=C.now(), finished=None, outcome=None, gain=None, left=None, note="", is_demo=False)
     return C.ok(run=public(st))
@@ -530,10 +563,10 @@ def start_table(deal_id, hand="a"):
 def table_move(deal_id, kind, value=None, turn=None, client_day=None):
     """One move: ask (question id), offer (package), test (event number), accept, walk, nibble (give | hold | trade).
     turn = the turn the page showed; a second click or a second tab with an older page changes nothing and gets the current state."""
-    d = DEAL_BY_ID.get(deal_id)
+    me = C.me()
+    d = _find(me, deal_id)
     if d is None:
         return C.fail("That deal doesn't exist.")
-    me = C.me()
     return _move(me, d, deal_id, kind, value, turn, client_day)
 
 
@@ -599,7 +632,7 @@ def latest(me):
         out["open"] = {"id": d["id"], "title": d["title"], "who": d["who"], "left": _spent(dict(open_run["state"]))}
     if done:
         st = dict(done[0]["state"])
-        d, b = DEAL_BY_ID[st["deal"]], debrief(st)
+        d, b = deal_of(st), debrief(st)
         out["last"] = {"id": d["id"], "title": d["title"], "who": d["who"], "deal": b["deal"], "you": b["you"], "left": b["left"], "cards": b["cards"],
                        "note": done[0]["note"] or "", "finished": C.iso(done[0]["finished"])}
     return out

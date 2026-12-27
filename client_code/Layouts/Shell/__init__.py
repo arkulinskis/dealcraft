@@ -14,8 +14,8 @@ LEGAL_LINE = ("© %d Dealcraft. A free, independent training program: its certif
 
 
 class Shell(ShellTemplate):
-    """The frame around every page: the top bar (members: menu + account button; visitors: Programs, Labs, Library,
-    Cases and Sign in / Start free), the account menu, the footer (three columns, the stamp, the legal line) and the phone
+    """The frame around every page: the top bar (members: menu + account button; visitors: Programs, the Deal Table and
+    Desk, Labs, Library and Sign in / Start free), the account menu, the footer (three columns, the stamp, the legal line) and the phone
     tab bar. Pages use it with <anvil-form layout="Dealcraft.Layouts.Shell">.
 
     Anvil keeps ONE Shell while pages come and go (open_form only swaps the "content" slot when the layout matches),
@@ -38,7 +38,8 @@ class Shell(ShellTemplate):
         self.menu.visible = False
         state.set_attr(self.brand, "href", "#home" if me else "#landing")
         header = (router.NAV + router.NAV_MORE) if me else router.GUEST_NAV
-        self.nav_panel.items = [{"page": p, "label": label, "icon": icon, "on": p == page} for p, label, icon in header]
+        at = {"deal": "desk", "rate": "desk", "walkin": "desk"}.get(page, page)
+        self.nav_panel.items = [{"page": p, "label": label, "icon": icon, "on": p == at} for p, label, icon in header]
         self.tab_panel.items = [{"page": p, "label": label, "icon": icon, "on": p == page}
                                 for p, label, icon in router.NAV] if me else []
         self.tab_profile.classes["on"] = page == "profile"

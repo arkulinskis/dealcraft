@@ -1,0 +1,37 @@
+<anvil-form layout="Dealcraft.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="dcn dsk">
+
+      <div class="ui-wrap">
+        <h1>Work out your day rate</h1>
+        <p class="lead">What you want to keep, your tax, your costs and the days nobody pays for give one number. No account needed. What you type stays in this browser.</p>
+        <div class="dsk-cols dsk-rate">
+          <div class="dsk-grid">
+            <label class="ui-field "><span>What you want to keep in a year, after tax</span><anvil-component type="TextBox" name="keep_box"></anvil-component></label>
+            <label class="ui-field "><span>What your business costs in a year</span><anvil-component type="TextBox" name="costs_box"></anvil-component></label>
+            <label class="ui-field "><span>Your own tax rate, %</span><anvil-component type="TextBox" name="tax_box"></anvil-component><span class="small muted">Income tax and social contributions together. Look at your last tax bill or ask your tax office.</span></label>
+            <label class="ui-field "><span>Days off in a year</span><anvil-component type="TextBox" name="off_box"></anvil-component><span class="small muted">Holidays, public holidays, sick days</span></label>
+            <label class="ui-field "><span>Days you work in a week</span><anvil-component type="TextBox" name="week_box"></anvil-component></label>
+            <label class="ui-field "><span>Of those, days nobody pays for</span><anvil-component type="TextBox" name="unpaid_box"></anvil-component><span class="small muted">Selling, invoices, learning</span></label>
+            <label class="ui-field "><span>Hours in a working day</span><anvil-component type="TextBox" name="hours_box"></anvil-component></label>
+            <label class="ui-field "><span>Currency</span><anvil-component type="TextBox" name="cur_box"></anvil-component></label>
+          </div>
+          <div>
+            <div role="status">
+              <p class="dsk-big" anvil:dom-node="day"></p>
+              <p anvil:dom-node="hour"></p>
+              <p class="dsk-warn" anvil:dom-node="errors"></p>
+            </div>
+            <div anvil:name="sum_box">
+              <h2>How it adds up</h2>
+              <dl class="dsk-sum" anvil:dom-node="sum"></dl>
+              <p class="dsk-off" anvil:dom-node="off"></p>
+            </div>
+            <div class="ui-row"><a class="ui-btn primary" href="#deal/draft/proposal" anvil:dom-node="use">Use it in a proposal</a><anvil-component type="Button" name="reset_button" prop:text="Show the example again" prop:role='["btn","btn-ghost"]'></anvil-component></div>
+            <p class="small muted">The lowest rate that gives you this income if you sell every paid day. A sum, not tax advice. <a href="/day-rate-calculator">The formula and three worked examples</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

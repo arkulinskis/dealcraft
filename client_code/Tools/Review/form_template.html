@@ -1,0 +1,15 @@
+<div class="dsk-review">
+  <div anvil:name="open_box">
+    <h2>How did it end?</h2>
+    <p>Three questions, once the deal is won or lost. They take two minutes, and after ten deals you can see where your clients come from and why deals fail.</p>
+    <div class="ui-row"><anvil-component type="Button" name="won_button" prop:text="I won it" prop:role='["btn","btn-primary"]'></anvil-component><anvil-component type="Button" name="lost_button" prop:text="I lost it" prop:role='["btn"]'></anvil-component></div>
+  </div>
+  <div anvil:name="ask_box" class="dsk-form">
+    <h2 anvil:dom-node="head"></h2>
+    <label class="ui-field "><span>1. What decided it?</span><anvil-component type="DropDown" name="why_box"></anvil-component></label>
+    <label class="ui-field "><span>In their words, if they told you</span><anvil-component type="TextArea" name="why_text_box" prop:role='["dsk-area"]'></anvil-component></label>
+    <label class="ui-field "><span>2. How did this client find you, or you them?</span><anvil-component type="DropDown" name="source_box"></anvil-component></label>
+    <label class="ui-field "><span>3. What will you do the same, or differently, next time?</span><anvil-component type="TextArea" name="again_box" prop:role='["dsk-area"]'></anvil-component></label>
+    <div class="ui-row"><a class="ui-btn primary" href="#desk">Back to your desk</a><anvil-component type="Button" name="reopen_button" prop:text="It isn&rsquo;t over: open it again" prop:role='["btn","btn-ghost"]'></anvil-component></div>
+  </div>
+</div>

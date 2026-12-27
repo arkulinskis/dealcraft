@@ -1,0 +1,19 @@
+<anvil-form layout="Dealcraft.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="dcn dsk">
+
+      <div class="ui-wrap">
+        <a class="dcn-back no-print" href="#desk"><i class="ic ic-back"></i>Your desk</a>
+        <div class="no-print">
+          <h1 anvil:dom-node="title"></h1>
+          <p class="dsk-meta" anvil:dom-node="meta"></p>
+          <div class="ui-note dsk-bar" anvil:name="draft_bar"><p anvil:dom-node="draft_text"></p><anvil-component type="Button" name="claim_button" prop:text="Move it into my account" prop:role='["btn","btn-sm"]'></anvil-component><a class="ui-btn sm" href="#auth/signup" anvil:name="join_link">Create a free account</a></div>
+          <div class="ui-note dsk-bar" anvil:name="carry_bar"><p anvil:dom-node="carry_text"></p><anvil-component type="Button" name="carry_yes" prop:text="Yes, type it once" prop:role='["btn","btn-primary","btn-sm"]'></anvil-component><anvil-component type="Button" name="carry_no" prop:text="No, keep them apart" prop:role='["btn","btn-sm"]'></anvil-component></div>
+          <nav class="ui-tabs dsk-tabs" aria-label="Tools for this deal" anvil:dom-node="tabs"></nav>
+        </div>
+        <anvil-component type="LinearPanel" name="host" prop:role='["dsk-host"]'></anvil-component>
+        <div class="ui-empty" anvil:name="gone_box"><h2>This deal can&rsquo;t be opened</h2><p anvil:dom-node="gone_text"></p><a class="ui-btn primary" href="#desk">Your desk</a></div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

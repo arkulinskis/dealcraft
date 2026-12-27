@@ -19,7 +19,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 _tmp = pathlib.Path(tempfile.mkdtemp())
 shutil.copytree(PROJECT / "server_code", _tmp / "app")
-shutil.copy(PROJECT / "client_code" / "redpen.py", _tmp / "app" / "redpen.py")  # a client module the server imports (one package in Anvil)
+for _name in ("redpen.py", "deskmath.py", "clauses.py"):  # client modules the server or a test imports (one package in Anvil)
+    shutil.copy(PROJECT / "client_code" / _name, _tmp / "app" / _name)
 (_tmp / "app" / "__init__.py").write_text("")
 os.environ["ANVIL_APP_YAML"] = str(PROJECT / "anvil.yaml")  # the mock's tables follow the app's own schema
 sys.path[:0] = [str(HERE / "mock"), str(_tmp)]
@@ -506,6 +507,97 @@ ok(call("delete_studio_doc", did))
 bad(call("get_studio_doc", did))
 assert len(call("list_studio_docs")["items"]) == 1
 
+# ---------------------------------------------------------------------------------- the Deal Desk
+import app.deskmath as D  # noqa: E402
+import app.clauses as CL  # noqa: E402
+
+# sums worked out by hand: 5% and 9.975% of 1,234.56 are 61.728 and 123.14736, each rounded to the cent
+assert D.add_up(123456, [("a", 5000), ("b", 9975)]) == ([("a", 6173), ("b", 12315)], 123456 + 6173 + 12315)
+assert [D.cents(x) for x in ("$4,000", "4k", "4.000,50", "1 250.5", "-5", "abc", "", "12,5")] == [400000, 400000, 400050, 125050, None, None, None, 1250]
+assert D.money(400050) == "$4,000.50" and D.money(400000, "EUR") == "4,000 EUR" and D.rate_thousandths("9.975%") == 9975 and D.rate_thousandths("100.1") is None
+pr = D.proposal({"o1_name": "A", "o1_what": "one", "o1_price": "4,000", "o2_what": "- two\n\n- three", "o3_price": "9000", "o3_what": "x", "price": "6,000", "deposit": "50", "valid": "30", "days": "14", "client": "C"},
+                {"tax1_name": "GST", "tax1_rate": "5", "tax2_name": "QST", "tax2_rate": "9.975"}, True, "2027-01-10")
+o = pr["options"][1]
+assert (o["price"], [t["cents"] for t in o["taxes"]], o["total"], o["deposit"], o["rest"]) == (600000, [30000, 59850], 689850, 344925, 344925), o
+assert o["what"] == ["two", "three"] and pr["terms"][-1] == "This proposal is open until February 9, 2027." and "Total: $6,898.50" in D.as_text(pr)
+assert all(x["deposit"] + x["rest"] == x["total"] == x["price"] + sum(t["cents"] for t in x["taxes"]) for x in pr["options"])
+assert D.proposal({"client": "C"}, {}, False, "2027-01-10")["client"] == "", "without consent nothing carries over"
+rv = [{"stage": "lost", "why": "price", "source": "cold"}] * 6 + [{"stage": "won", "why": "trust", "source": "referral"}] * 3
+assert D.pattern(rv)["lost_why"] == [] and D.pattern(rv)["n"] == 9, "nine reviews are too few"
+pt = D.pattern(rv + [{"stage": "won", "why": "fit", "source": "cold"}, {"stage": "won"}])
+assert pt["n"] == 10 and pt["won"] == 4 and pt["lost_why"] == [{"name": "Price or budget", "n": 6}] and pt["sources"][0] == {"name": "I wrote or called first", "n": 7, "won": 1}
+assert len(D.followups({})) == 5 and "[their first name]" in D.blanks(D.followups({})[0]["body"]) and D.blanks(D.followups({"contact": "Ana Ruiz", "name": "Sam", "work": "a site", "sent": "May 2"})[0]["body"]) == []
+sc = CL.scan("The Supplier shall indemnify the Client. The invoice is due 90 days after receipt. The sky is blue.")
+assert {"indemnity", "late"} <= {f["id"] for f in sc["found"]} and all("sky" not in f["sentence"] for f in sc["found"]), sc
+assert CL.scan("Hello there. Nothing to see in this text.")["found"] == []
+
+DAY = dt.date.today().isoformat()
+DESK = [("get_desk",), ("get_desk_deal", "x"), ("add_desk_deal", {"client": "x"}, "c1"), ("save_desk_deal", "x", {"client": "y"}), ("delete_desk_deal", "x"), ("save_desk_you", {"name": "x"}), ("plan_desk_hour",),
+        ("tick_desk_hour", "m1", True, DAY), ("get_walk_log",), ("save_walk_day", DAY, {"places": "1"}), ("delete_walk_day", "x"), ("export_desk",), ("erase_desk",), ("get_walkin_draft",), ("save_walkin_case", {}, True)]
+as_user(None)
+assert all(denied(*c) for c in DESK), [c[0] for c in DESK if not denied(*c)]
+as_user(ana)
+assert denied("get_walkin_draft") and denied("save_walkin_case", {}, True), "the case is for admins"
+one = ok(call("add_desk_deal", {"client": "Larch", "price": "6,000"}, "cid1", DAY))["deal"]
+assert ok(call("add_desk_deal", {"client": "Larch", "price": "6,000"}, "cid1", DAY))["deal"]["id"] == one["id"] and len(call("get_desk")["deals"]) == 1, "the same click twice"
+bad(call("add_desk_deal", {"price": "5"}, "cid2")); bad(call("add_desk_deal", {"client": "x", "hack": "1"}, "cid3")); bad(call("add_desk_deal", {"client": "x"}, None)); bad(call("add_desk_deal", "x", "cid4"))
+bad(call("save_desk_deal", one["id"], {"stage": "king"})); bad(call("save_desk_deal", one["id"], {"next_on": "2027-02-30"})); bad(call("save_desk_deal", one["id"], {}))
+s = ok(call("save_desk_deal", one["id"], {"client": "x" * 81, "note": "n" * 2001}, {"client": "Larch"}))["deal"]
+assert len(s["client"]) == 80 and len(s["note"]) == 2000, "capped"
+# two windows: different fields both stay, the same field comes back as a conflict and isn't overwritten
+ok(call("save_desk_deal", one["id"], {"next": "Call"}, {"next": ""}))
+r = ok(call("save_desk_deal", one["id"], {"next": "Write", "contact": "Marta"}, {"next": "", "contact": ""}))
+assert r["conflict"] == {"next": "Call"} and r["deal"]["next"] == "Call" and r["deal"]["contact"] == "Marta"
+assert ok(call("save_desk_deal", one["id"], {"next": "Write"}, {"next": "Call"}))["deal"]["next"] == "Write"
+as_user(bob)
+for c in (("get_desk_deal", one["id"]), ("save_desk_deal", one["id"], {"client": "mine"})):
+    bad(call(*c), "someone else's deal")
+call("delete_desk_deal", one["id"]); call("delete_walk_day", one["id"])
+assert call("get_desk")["deals"] == []
+as_user(ana)
+assert ok(call("get_desk_deal", one["id"]))["deal"]["contact"] == "Marta", "another member can't delete it"
+_gate = M["Lifetime"].unlocked
+M["Lifetime"].unlocked = lambda u: False   # as when the payment gate is on and nobody has paid
+for i in range(9):
+    ok(call("add_desk_deal", {"client": "D%d" % i}, "n%d" % i))
+bad(call("add_desk_deal", {"client": "eleven"}, "n10"), "ten open deals"); assert call("get_desk")["limit"] == 10
+lost = ok(call("save_desk_deal", one["id"], {"stage": "lost"}, {"stage": "lead"}))["deal"]
+assert lost["closed_on"] == DAY or lost["closed_on"]
+ok(call("add_desk_deal", {"client": "ten again"}, "n11")); bad(call("save_desk_deal", one["id"], {"stage": "lead"}, {"stage": "lost"}), "no room to reopen")
+M["Lifetime"].unlocked = _gate
+h = ok(call("plan_desk_hour"))["hour"]
+assert [x["kind"] for x in h["items"]] == ["message"] * 5 + ["follow-up"] * 2 + ["ask"]
+h2 = ok(call("tick_desk_hour", h["items"][0]["k"], True, h["week"]))["hour"]
+assert h2["items"][0]["done"] and ok(call("plan_desk_hour"))["hour"]["items"][0]["done"], "a tick stays when the list is filled again"
+bad(call("tick_desk_hour", "zz", True, h["week"])); bad(call("tick_desk_hour", "m1", True, "2020-01-06"))
+ok(call("save_walk_day", DAY, {"places": "4", "learned": "x" * 601})); bad(call("save_walk_day", DAY, {"places": "201"})); bad(call("save_walk_day", "nope", {"places": "1"}))
+r = ok(call("save_walk_day", DAY, {"places": "9", "owners": "2"}, {"places": "3"}))
+assert r["conflict"] == {"places": "4"} and r["day"]["owners"] == "2" and len(r["day"]["learned"]) == 600
+assert call("get_walk_log")["sums"] == {"places": 4, "owners": 2, "trials": 0, "sold": 0, "days": 1}
+ok(call("save_desk_you", {"name": "=cmd", "carry": "yes"})); bad(call("save_desk_you", {"carry": "maybe"})); bad(call("save_desk_you", {"is_admin": "1"}))
+ok(call("save_desk_deal", lost["id"], {"why_text": "=1+1"}))
+ex = ok(call("export_desk"))
+assert "'=1+1" in ex["csv"] and len(json.loads(ex["json"])["deals"]) == 11
+# your own buyer: both hands can be played from the person's numbers, in their currency
+bad(call("start_table", "own", "a", {"price": "0"})); bad(call("start_table", "own", "a", {"price": "10,000,001"}))
+assert call("get_table", "own").get("setup"), "no numbers yet"
+run = ok(call("start_table", "own", "a", {"work": "w" * 90, "price": "900", "cur": "EUR", "extra": "A training", "extra_cost": "40", "rush_cost": "60"}))["run"]
+assert run["deal"]["cur"] == "EUR" and run["deal"]["walk"] == 765 and "720 EUR (20% off)" in run["terms"][0]["options"], run["terms"][0]
+run = ok(call("table_move", "own", "walk", None, run["turn"]))["run"]
+assert run["stage"] == "done" and ok(call("start_table", "own", "b"))["run"]["hand"] == "b"
+as_user(bob)
+assert call("get_table", "own").get("setup"), "own numbers are per person"
+as_user(None)
+assert call("get_walkin_case") is None
+as_user(admin)
+ok(call("save_walkin_case", {"title": "T", "setup": "S", "days": "d" * 12001}, False)); assert call("get_walkin_case") is None, "hidden until shown"
+bad(call("save_walkin_case", {"title": "T"}, True)); assert len(call("get_walkin_draft")["case"]["days"]) == 12000
+ok(call("save_walkin_case", {"title": "T", "setup": "S", "days": "D"}, True)); as_user(None); assert call("get_walkin_case")["title"] == "T"
+as_user(admin); ok(call("save_walkin_case", {"title": "", "setup": "", "days": ""}, False))
+as_user(ana)
+assert call("get_dashboard")["desk"]["open"] == 10
+ok(call("erase_desk")); assert call("get_desk")["deals"] == [] and call("get_walk_log")["days"] == [] and call("get_desk")["you"] == {} and call("get_table", "own").get("setup")
+
 # ---------------------------------------------------------------------------------- Privacy & Terms
 if "legal_server" in M:
     as_user(ana)
@@ -519,7 +611,7 @@ if "legal_server" in M:
 PUBLIC = {"get_table_example", "get_tables", "get_table", "start_table", "table_move", "log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",
           "get_check", "reveal_check", "save_check", "get_check_result", "get_studio_briefs",
-          "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm"}
+          "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm", "get_walkin_case"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue
