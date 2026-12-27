@@ -40,8 +40,8 @@ def build(s):
     p = s["price"]
     unit = p / 50.0
     cur = s["cur"] or "$"
-    work = s["work"] or "the work"
-    extra = s["extra"] or "one extra session"
+    work = D.mid(s["work"] or "the work")
+    extra = D.mid(s["extra"] or "one extra session")
     who = s["buyer"] or "The buyer"
     xc, rc = s["extra_cost"] / unit, s["rush_cost"] / unit
 

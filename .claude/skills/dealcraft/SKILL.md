@@ -174,6 +174,17 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   one dict in DEALS: options run from their end to the learner's, values in thousands, one hidden term, two useless questions, and
   a hand a and b. First two deals are free; the others need Lifetime.unlocked(user, was_free=True). LAST DEAL of a guest joins the account.
 - **Your own deal** (#prep, Pages/Prep): DC.solve in dc-nd.js; nothing is sent to the server, the page says so: keep it true.
+- **The Deal Desk** (#desk, #deal/<id|draft>/<deal|proposal|practise|follow|contract|review>; Pages/Desk, Pages/Deal, Tools/*):
+  `deskbox.Box` is the deal a tool works on: "draft" = one deal in this browser (nothing sent), else a row of `desk_items`. Shared details
+  (deskmath.SHARED) carry over between tools only after the person said yes (`you.carry`); without it a tool keeps "<tool>.<field>".
+  Saves send changed fields with the value before (`base`); a field changed in another window comes back in `conflict` and is never
+  overwritten. New field: add it to deskmath.FIELDS with a limit. Sums: `deskmath.add_up/proposal` (whole cents, tax rounded per line);
+  the paper, Word and text all show that result. Follow-ups are copy only: the app never sends anything.
+- **Promises to keep true**: a pasted contract is not saved or sent (Tools/Contract); the trainer's sound stays in memory (DCD.voice in
+  dc-desk.js) and claims only silence, sentence length and gaps, no emotions; the pattern appears from ten reviews; tax rates are always typed.
+- **Your own buyer** (#table/own): content_own.py turns price, floor and two costs into a deal in the shape of content_tables, unit = price / 50.
+- **Day rate**: DCRate.calc in dc-rate.js serves #rate and /day-rate-calculator (RatePage.py). Hand examples in tools/testing/test_desk.js.
+- **Law rows** (Tools/Follow LAW, clauses.SOURCES) were read on 27 December 2026: open the sources again before changing them.
 - **Answers after writing:** get_challenge / get_exam never send the model answer or criteria; reveal_challenge / reveal_exam do, once an
   answer is written. Names are only ever typed ones (C.typed_name), never made from an email address.
 - **Pitch Clinic** (#studio): rules in client_code/redpen.py (pure Python, no re: Skulpt-safe; the server imports it

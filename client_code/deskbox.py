@@ -111,8 +111,13 @@ class Box:
         r = state.call("save_desk_deal", self.id, new, base, px.today())
         if not r:
             return False
-        self.deal = r["deal"]
+        self._take(r["deal"])
         return self._choose(r["conflict"], new) if r["conflict"] else True
+
+    def _take(self, deal):
+        """The server's answer. Two fields left right after each other are saved side by side, and the older answer may come last."""
+        if (deal.get("n") or 0) >= (self.deal.get("n") or 0):
+            self.deal = deal
 
     def _choose(self, conflict, mine):
         """Somebody (you, in another window) changed the same field: show both, keep one. Nothing is thrown away unseen."""
@@ -122,7 +127,7 @@ class Box:
                 r = state.call("save_desk_deal", self.id, {k: mine[k]}, {k: theirs}, px.today())
                 if not r:
                     return False
-                self.deal = r["deal"]
+                self._take(r["deal"])
         return True
 
     def put_you(self, changes):

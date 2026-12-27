@@ -59,6 +59,12 @@ custom components, RepeatingPanels).
   interests and a limit. Eight moves, then both sides' cards. Rules and arithmetic in `server_code/DealTables.py`, the deals in
   `server_code/content_tables.py`, the 3D table in `theme/assets/dc-nd.js` (three.js through `nd-stage.js`).
 - **Your own deal** (`#prep`): the same arithmetic on your real terms, computed and saved only in the browser.
+- **The Deal Desk** (`#desk`, `#deal/<id>/<tool>`): a person's real deals, typed once and used in a proposal builder (print, Word, text),
+  a price trainer with the microphone (measured in the browser), your own scripted buyer at the Deal Table (`#table/own`), follow-up drafts,
+  a contract check that never leaves the browser, and win and loss reviews. Ten open deals free, 30 with lifetime access. One deal works
+  without an account and stays in the browser. Rules and sums in `client_code/deskmath.py`, server in `server_code/Desk.py`.
+- **Day rate** (`#rate`, and the public page `/day-rate-calculator` from `server_code/RatePage.py`): one sum, in `theme/assets/dc-rate.js`.
+- **Walk into a restaurant and sell** (`#walkin`): a script, a private day-by-day log, and the owner's own case (Admin, "Walk-in case"), hidden until it is written and switched on.
 - **Pitch Clinic** (`#studio`): rule-based, sourced margin notes on a cold email (subject, opener, problem, proof,
   offer, ask, sign-off) or a mutual action plan (prove, decide, sign). Three practice briefs; "My own" stays on the device.
 - **Verify** (`#verify/<code>`) and **certificates** (`#certificate/<code>`), codes `DLC-<PROGRAM>-<YEAR>-<6>`.
@@ -81,7 +87,7 @@ Feedback: Prepsto link `dcxwbk2` ("Submit feedback" in the footer).
 4. **App Secrets**: create `admin_emails` = your email (never written in the code). Run it, sign in with **Continue with
    Google** using that email (it becomes the admin), then **Publish**.
 5. Admin status report (users, rows, errors): `/_/api/admin/status` while signed in as an admin.
-6. Lifetime access ($39 once, four more Deal Table opponents; optional): everything stays free until you add the App Secret `stripe_secret_key`.
+6. Lifetime access ($39 once, four more Deal Table opponents and 30 open deals; optional): everything stays free until you add the App Secret `stripe_secret_key`.
 
 <!-- libraries:start -->
 ## Libraries and outside services

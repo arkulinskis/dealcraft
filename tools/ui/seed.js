@@ -56,7 +56,7 @@
       await until(() => $$('.dsk-row').length === n + 1, 'deal added');
     }
     const row = $$('.dsk-row').find((x) => /Larch/.test(x.textContent)), deal = row.querySelector('a.nm').getAttribute('href').split('/')[1], box = row.querySelector('.nx input');
-    type(box, 'Ask Marta if the proposal arrived'); box.blur();
+    type(box, 'Ask Marta if the proposal arrived'); box.dispatchEvent(new FocusEvent('blur')); box.blur();   // headless Chrome sends no blur by itself
     await sleep(1500);
     $$('.dsk-low .anvil-role-btn-primary button')[0].click();
     await until(() => $$('.dsk-hour').length === 8, 'the selling hour');

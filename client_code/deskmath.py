@@ -344,6 +344,12 @@ def sort_open(deals, day):
     return sorted([d for d in deals if is_open(d)], key=key)
 
 
+def mid(text):
+    """The person's words inside a sentence: "A new website" -> "a new website"; names and short forms stay as typed."""
+    first = text.split(" ")[0] if text else ""
+    return text[:1].lower() + text[1:] if first in ("A", "An", "The", "Our", "Your", "One", "Two", "Three", "Some", "New") else text
+
+
 def _who(d):
     return d.get("contact") or d.get("client") or "them"
 
@@ -365,7 +371,7 @@ def hour_plan(deals, day):
     neg, sent, won = quiet_first(("neg",)), quiet_first(("sent",)), [d for d in deals if d.get("stage") == "won"]
     asked = neg[0] if neg else sent[0] if len(sent) > 2 else None
     for d in quiet_first(("lead", "talk"))[:5]:
-        put("message", "%s: %s" % (d.get("client") or "Your lead", d["next"] if d.get("next") else "write to %s and suggest one next step" % _who(d)), d, "deal")
+        put("message", "%s: %s" % (d.get("client") or d.get("work") or "Your lead", d["next"] if d.get("next") else "write to %s and suggest one next step" % _who(d)), d, "deal")
     new = ["Someone new who has the problem you solve: one message about their problem, not about you", "Someone you worked with before: ask what they are busy with now",
            "Someone new: name one thing you noticed about their business", "Someone who liked or answered something of yours: thank them and ask one question",
            "Someone new: ask who deals with this problem in their company"]
@@ -373,15 +379,15 @@ def hour_plan(deals, day):
         put("message", new[len([x for x in out if x["kind"] == "message"])])
     for d in [x for x in sent if x is not asked][:2]:
         n = days_between(d.get("sent_on") or "", day)
-        put("follow-up", "%s: follow up on your proposal%s" % (d.get("client") or "Your deal", ", sent %s ago" % _n(n, "day") if n and n > 0 else ""), d, "follow")
+        put("follow-up", "%s: follow up on your proposal%s" % (d.get("client") or d.get("work") or "Your deal", ", sent %s ago" % _n(n, "day") if n and n > 0 else ""), d, "follow")
     old = ["Someone who said \u201cnot now\u201d: ask if now is better", "Someone you met more than a month ago: send one useful thing"]
     while len([x for x in out if x["kind"] == "follow-up"]) < 2:
         put("follow-up", old[len([x for x in out if x["kind"] == "follow-up"])])
     if asked:
-        put("ask", "%s: ask %s for a yes, a no, or a date to decide" % (asked.get("client") or "Your deal", _who(asked)), asked, "follow")
+        put("ask", "%s: ask %s for a yes, a no, or a date to decide" % (asked.get("client") or d.get("work") or "Your deal", _who(asked)), asked, "follow")
     elif won:
         d = won[0]
-        put("ask", "%s: ask %s who else has the same problem" % (d.get("client") or "Your client", _who(d)), d, "deal")
+        put("ask", "%s: ask %s who else has the same problem" % (d.get("client") or d.get("work") or "Your client", _who(d)), d, "deal")
     else:
         put("ask", "Ask one happy client or colleague to introduce you to one person")
     return out
@@ -393,7 +399,7 @@ def followups(d):
     who = d.get("contact") or "[their first name]"
     first = who.split(" ")[0] if not who.startswith("[") else who
     me = d.get("name") or "[your name]"
-    work = d.get("work") or "[the work]"
+    work = mid(d.get("work") or "[the work]")
     sent = d.get("sent") or "[the date]"
     outcome = (d.get("outcome") or "[what it will change for them]").split("\n")[0].rstrip(".")
     price = d.get("price") or "[your price]"
@@ -449,8 +455,13 @@ def pattern(deals):
         return out
 
     def count(stage):
-        got = [(len([d for d in rows if d["stage"] == stage and d["why"] == k]), name) for k, name in WHY]
-        return [{"name": name, "n": n} for n, name in sorted(got, key=lambda x: -x[0]) if n]
+        got = []
+        for k, name in WHY:
+            n = len([d for d in rows if d["stage"] == stage and d["why"] == k])
+            if n:
+                got.append((n, name))
+        got.sort(key=lambda x: -x[0])
+        return [{"name": name, "n": n} for n, name in got]
     out["lost_why"], out["won_why"] = count("lost"), count("won")
     for k, name in SOURCE:
         mine = [d for d in rows if d.get("source") == k]
@@ -468,6 +479,7 @@ def pattern(deals):
 
 def walk_sums(days):
     """The walk-in log added up. days = [{places, owners, trials, sold}] with number texts."""
-    out = {k: sum(int(d.get(k) or 0) for d in days) for k in ("places", "owners", "trials", "sold")}
-    out["days"] = len(days)
+    out = {"days": len(days)}
+    for k in ("places", "owners", "trials", "sold"):   # no generator inside a comprehension: Skulpt can't compile it
+        out[k] = sum([int(d.get(k) or 0) for d in days])
     return out

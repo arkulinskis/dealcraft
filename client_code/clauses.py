@@ -148,6 +148,15 @@ def sentences(text):
     return out
 
 
+def _first(low, rules):
+    """The words of the first rule that this sentence meets, or None. (Loops, not a generator in a generator: Skulpt can't compile those.)"""
+    for r in rules:
+        hit = _match(low, r)
+        if hit:
+            return hit
+    return None
+
+
 def scan(text):
     """{"found": [{id, sentence, words}], "missing": [names], "sentences": n}: at most three sentences for each clause."""
     ss = [(s, s.lower().replace("\u2019", "'").replace("\u2011", "-").replace("\u2013", "-")) for s in sentences(text)]
@@ -155,13 +164,19 @@ def scan(text):
     for c in CLAUSES:
         n = 0
         for s, low in ss:
-            hit = next((h for h in (_match(low, r) for r in c["find"]) if h), None)
+            hit = _first(low, c["find"])
             if hit:
                 found.append({"id": c["id"], "sentence": s, "words": hit})
                 n += 1
                 if n == 3:
                     break
-    missing = [m["name"] for m in MISSING if not any(_match(low, r) for _s, low in ss for r in m["find"])]
+    missing = []
+    for m in MISSING:
+        for _s, low in ss:
+            if _first(low, m["find"]):
+                break
+        else:
+            missing.append(m["name"])
     return {"found": found, "missing": missing, "sentences": len(ss)}
 
 

@@ -49,7 +49,7 @@
     ok($$('.px-pcard').length === 8 && $$('.lp .px-case').length === 3 && $$('.lp .lb-card').length === 5, 'landing: 8 programs, 5 labs and 3 case files from the server');
     ok($('#watch .ytf-cover[data-yt-film="UXXuJFEhLfw"] img') && $('#watch .ytf-cover[data-yt-film="rRUgepAvXV4"] img') && !$('#watch iframe'), 'landing: Watch section with pitch + how-to on local covers, nothing loaded from YouTube before the press');
     ok($$('.lp-vs-row').length === 6 && $('[data-lk-open]'), 'landing: busy vs effective table and Privacy & Terms link');
-    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#table,#tracks,#labs,#library,#cases', 'header: visitors get the Deal Table, Programs, Labs, Library, Cases');
+    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#tracks,#table,#desk,#labs,#library', 'header: visitors get Programs, the Deal Table, the Deal Desk, Labs, Library');
 
     // ---- members-only page sends visitors to sign in, then back
     await page('#credentials', () => true);

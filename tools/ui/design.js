@@ -10,9 +10,9 @@
    The master copy is APP_MAKER/design/design.js; apps copy it into tools/ui/. Add the app's pages to PUBLIC/MEMBER.
    Resolves to {ok, log}. Keep log lines ASCII (the Windows console). */
 (async function () {
-  const PUBLIC = ['#landing', '#auth/signup', '#tracks', '#tracks/neg', '#module/neg-prep', '#cases', '#cases/disneypixar',
+  const PUBLIC = ['#landing', '#deal/draft/deal', '#deal/draft/proposal', '#deal/draft/practise', '#deal/draft/follow', '#deal/draft/contract', '#deal/draft/review', '#rate', '#walkin', '#desk', '#auth/signup', '#tracks', '#tracks/neg', '#module/neg-prep', '#cases', '#cases/disneypixar',
                   '#verify/DLC-NEG-2026-T4WX9N', '#certificate/DLC-CDM-2026-D9RV3C', '#library', '#labs', '#labs/funnel', '#labs/tam', '#labs/zopa', '#labs/unit', '#labs/forecast', '#check', '#studio', '#studio/practice/warehouse', '#studio/own/plan'];
-  const MEMBER = ['#home', '#loop', '#tracks/core', '#module/core-value', '#study/core-pipeline', '#challenge/ch-neg-prep', '#exam/core',
+  const MEMBER = ['#home', '#desk', '#walkin', '#loop', '#tracks/core', '#module/core-value', '#study/core-pipeline', '#challenge/ch-neg-prep', '#exam/core',
                   '#credentials', '#profile', '#plan'];
   const OVERUSED = ['inter', 'roboto', 'plus jakarta sans', 'geist', 'space grotesk', 'fraunces'];
   const phone = window.innerWidth < 600;

@@ -105,7 +105,7 @@ def get_desk(client_day=None):
     me = C.require_user()
     day = L.today(client_day)
     deals = [_deal(r) for r in _rows(me, "deal")]
-    return C.ok(deals=[{k: v for k, v in d.items() if k in ("id", "client", "contact", "work", "price", "stage", "next", "next_on", "sent_on", "touched", "made", "why", "source", "closed_on", "cur")} for d in deals],
+    return C.ok(deals=[{k: v for k, v in d.items() if k in ("id", "client", "contact", "work", "price", "stage", "next", "next_on", "sent_on", "touched", "made", "why", "source", "closed_on", "cur", "n")} for d in deals],
                 you=_you(me), hour=_hour(me["desk"] or {}, day), pattern=D.pattern(deals), limit=_limit(me), day=day.isoformat())
 
 
@@ -189,7 +189,7 @@ def _save(me, deal_id, new, base, day, limit):
             return C.fail("Your desk keeps %d closed deals. Download and delete some first." % D.CLOSED_MAX)
         data["closed_on"] = "" if opened else day
     if data != cur:
-        data["touched"] = day
+        data["touched"], data["n"] = day, int(cur.get("n") or 0) + 1   # n: a browser with several saves under way keeps the newest answer
         row.update(data=data, open=opened, updated=C.now())
     return C.ok(deal=dict(data, id=row.get_id()), conflict=conflict)
 
